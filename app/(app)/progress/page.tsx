@@ -1,3 +1,4 @@
+import { TIMED_CATEGORIES } from '@/lib/cardio-target';
 import { TrendingUp } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
@@ -68,7 +69,7 @@ export default async function ProgressPage(
         // The lifting selector/recap only makes sense for weight x reps work;
         // cardio exercises (issue #133) have no load chart to show here (a
         // dedicated conditioning view is the follow-up, issue #135).
-        category: { not: 'CARDIO' },
+        category: { notIn: [...TIMED_CATEGORIES] },
         sets: {
           some: {
             isWarmup: false,
@@ -193,7 +194,7 @@ export default async function ProgressPage(
       durationSec: true,
       distanceM: true,
       sessionId: true,
-      exercise: { select: { muscleGroup: true, usesBodyweight: true } },
+      exercise: { select: { muscleGroup: true, usesBodyweight: true, category: true } },
       session: { select: { startedAt: true } },
     },
   });
@@ -399,7 +400,11 @@ export default async function ProgressPage(
   // new axis never shows an empty chart unprompted.
   const hasCardioSets =
     (await db.set.count({
-      where: { durationSec: { not: null }, session: { userId: auth.userId } },
+      where: {
+        durationSec: { not: null },
+        session: { userId: auth.userId },
+        exercise: { category: { not: 'MOBILITY' } },
+      },
     })) > 0;
   const conditioningWeeks = hasCardioSets
     ? weeklyConditioning(
@@ -411,6 +416,7 @@ export default async function ProgressPage(
             isWarmup: s.isWarmup,
             sessionId: s.sessionId,
             sessionStartedAt: s.session.startedAt,
+            category: s.exercise.category,
           })),
         { windowWeeks: 8 },
       )
@@ -426,7 +432,7 @@ export default async function ProgressPage(
     where: {
       isWarmup: false,
       session: { userId: auth.userId },
-      exercise: { category: { not: 'CARDIO' } },
+      exercise: { category: { notIn: [...TIMED_CATEGORIES] } },
     },
     // Oldest first so that on a tie (same load / e1RM) exerciseRecords keeps
     // the EARLIEST date, matching its documented "first to reach it" behavior:

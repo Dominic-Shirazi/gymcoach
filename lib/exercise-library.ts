@@ -6,7 +6,7 @@ import { fitsGym, gymGear, type GymGear } from '@/lib/equipment-fit';
 import { getExerciseMedia } from '@/lib/exercise-media';
 import type { LibraryExercise } from '@/lib/exercise-library-import';
 
-// The free-exercise-db library (data/exercise-library.json): about 750
+// The free-exercise-db library (data/exercise-library.json): about 870
 // exercises anyone can browse and add to their own catalog. Nothing is
 // copied into a user's exercises until they pick one, so catalogs stay
 // short and existing exercises and history are never touched.

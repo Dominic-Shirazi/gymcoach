@@ -1,4 +1,5 @@
 import type { Exercise, Prisma, Session, Set } from '@/lib/prisma-client';
+import { isTimedCategory } from '@/lib/cardio-target';
 import { db } from '@/lib/db';
 import { ApiError } from '@/lib/api';
 import { findAchievingSet, setAchievesGoal } from '@/lib/goals';
@@ -141,7 +142,7 @@ export async function logOwnedSet(userId: string, sessionId: string, data: SetIn
   if (categoryError) {
     throw new ApiError(400, categoryError);
   }
-  const isCardio = exercise.category === 'CARDIO';
+  const isCardio = isTimedCategory(exercise.category);
 
   // Block of a repeated exercise (issue #429): stored only when the
   // session's workout holds this exercise more than once, normalized into
@@ -253,8 +254,8 @@ export async function updateOwnedSet(
     if (set.session.finishedAt) {
       throw new ApiError(400, 'Session already finished.');
     }
-    if (set.exercise.category === 'CARDIO') {
-      throw new ApiError(400, 'Cardio sets cannot be edited with strength fields.');
+    if (isTimedCategory(set.exercise.category)) {
+      throw new ApiError(400, 'Cardio sets and holds cannot be edited with strength fields.');
     }
 
     await lockExerciseGoal(tx, userId, set.exerciseId);

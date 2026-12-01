@@ -20,9 +20,9 @@ const home: GymGear = {
 const lib = (id: string) => getLibraryExercise(id)!;
 
 describe('exercise library', () => {
-  it('ships the dataset without stretches, pinned to a commit', () => {
-    expect(library.exercises.length).toBeGreaterThan(700);
-    expect(library.exercises.some((x) => x.category === 'stretching')).toBe(false);
+  it('ships the whole dataset, stretches as MOBILITY, pinned to a commit', () => {
+    expect(library.exercises.length).toBeGreaterThan(850);
+    expect(library.exercises.filter((x) => x.category === 'MOBILITY').length).toBeGreaterThan(100);
     expect(library.source.commit).toMatch(/^[0-9a-f]{40}$/);
   });
 

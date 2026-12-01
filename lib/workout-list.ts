@@ -21,6 +21,10 @@ export function estimateMinutes(rows: readonly EstimateRow[]): number {
     if (row.exercise.category === 'CARDIO' && row.targetDurationSec != null) {
       return sum + row.targetDurationSec;
     }
+    // A timed hold: each set is one hold, then rest.
+    if (row.exercise.category === 'MOBILITY' && row.targetDurationSec != null) {
+      return sum + row.targetSets * (row.targetDurationSec + row.restSec);
+    }
     return sum + row.targetSets * (WORK_SEC_PER_SET + row.restSec);
   }, 0);
   return Math.ceil(sec / 60);

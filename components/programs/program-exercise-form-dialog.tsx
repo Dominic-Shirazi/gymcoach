@@ -47,11 +47,14 @@ import {
   distanceUnitLabel,
   maxTargetDistance,
   durationSecToMinutesInput,
-  isCardioExercise,
+  isTimedExercise,
   distanceInputToM,
   minutesInputToDurationSec,
 } from '@/lib/cardio-target';
 import { useDistanceUnit } from '@/components/shared/distance-unit-provider';
+
+const HOLD_MIN_SEC = 5;
+const HOLD_MAX_SEC = 600;
 
 interface CreateProps {
   open: boolean;
@@ -136,6 +139,12 @@ export function ProgramExerciseFormDialog(props: Props) {
     props.mode === 'edit'
       ? distanceMToInput(props.programExercise.targetDistanceM, distanceUnit)
       : '';
+  // A timed hold (MOBILITY) is prescribed as sets of a hold in seconds.
+  const initialHoldSec =
+    props.mode === 'edit' && props.programExercise.targetDurationSec != null
+      ? String(props.programExercise.targetDurationSec)
+      : '30';
+  const [holdSec, setHoldSec] = useState(initialHoldSec);
   const [durationMin, setDurationMin] = useState(initialDurationMin);
   const [distanceKm, setDistanceKm] = useState(initialDistanceKm);
   const [cardioSubmitted, setCardioSubmitted] = useState(false);
@@ -165,6 +174,7 @@ export function ProgramExerciseFormDialog(props: Props) {
       form.reset(initial);
       setDurationMin(initialDurationMin);
       setDistanceKm(initialDistanceKm);
+      setHoldSec(initialHoldSec);
       setCardioSubmitted(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -182,7 +192,11 @@ export function ProgramExerciseFormDialog(props: Props) {
   // the strength fields are hidden for it and the two cardio fields shown.
   const watchedExerciseId = form.watch('exerciseId');
   const selectedExercise = findExercise(watchedExerciseId);
-  const isCardio = selectedExercise ? isCardioExercise(selectedExercise) : false;
+  const isHold = selectedExercise?.category === 'MOBILITY';
+  const isCardio = selectedExercise ? isTimedExercise(selectedExercise) && !isHold : false;
+  const holdSeconds = /^\d{1,3}$/.test(holdSec.trim()) ? Number(holdSec) : null;
+  const holdValid = holdSeconds != null && holdSeconds >= HOLD_MIN_SEC && holdSeconds <= HOLD_MAX_SEC;
+  const holdInvalid = cardioSubmitted && !holdValid;
   const durationSec = minutesInputToDurationSec(durationMin);
   // A field left as it was shown keeps the stored meters: a 5000 m target
   // reads "3.11" in miles, and saving the row again must not turn it into the
@@ -208,8 +222,8 @@ export function ProgramExerciseFormDialog(props: Props) {
     // ones shown again must not be the cardio placeholders. Cardio takes the
     // repo rule (one continuous effort is one set, lib/freestyle), strength
     // the defaults of a new row.
-    const wasCardio = previous ? isCardioExercise(previous) : false;
-    const nowCardio = isCardioExercise(exo);
+    const wasCardio = previous ? isTimedExercise(previous) : false;
+    const nowCardio = isTimedExercise(exo);
     if (nowCardio && !wasCardio) {
       const targets = addedExerciseTargets(exo);
       form.setValue('targetSets', targets.targetSets);
@@ -239,7 +253,11 @@ export function ProgramExerciseFormDialog(props: Props) {
       values.exerciseId === props.programExercise.exerciseId &&
       durationMin.trim() === '' &&
       distanceKm.trim() === '';
-    if (isCardio && !untouchedLegacyCardio) {
+    if (isHold) {
+      setCardioSubmitted(true);
+      if (!holdValid) return;
+      cardioTarget = { targetDurationSec: holdSeconds!, targetDistanceM: null };
+    } else if (isCardio && !untouchedLegacyCardio) {
       setCardioSubmitted(true);
       if (durationSec === null || distanceM === undefined) return;
       cardioTarget = { targetDurationSec: durationSec, targetDistanceM: distanceM };
@@ -314,7 +332,40 @@ export function ProgramExerciseFormDialog(props: Props) {
             )}
           </div>
 
-          {isCardio ? (
+          {isHold ? (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="targetSets">{t('sets')}</Label>
+                <Input
+                  id="targetSets"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={20}
+                  {...form.register('targetSets')}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="targetHoldSec">{t('holdSeconds')}</Label>
+                <Input
+                  id="targetHoldSec"
+                  type="number"
+                  inputMode="numeric"
+                  min={HOLD_MIN_SEC}
+                  max={HOLD_MAX_SEC}
+                  step="1"
+                  value={holdSec}
+                  onChange={(e) => setHoldSec(e.target.value)}
+                  aria-invalid={holdInvalid ? true : undefined}
+                />
+                {holdInvalid && (
+                  <p className="text-sm text-destructive">
+                    {t('holdSecondsError', { min: HOLD_MIN_SEC, max: HOLD_MAX_SEC })}
+                  </p>
+                )}
+              </div>
+            </div>
+          ) : isCardio ? (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="targetDurationMin">{t('cardioDuration')}</Label>

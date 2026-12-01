@@ -115,6 +115,8 @@ export const programs = {
     cardioDuration: '时长（分钟）',
     cardioDistance: '距离（{unit}，选填）',
     cardioDurationError: '请输入以分钟为单位的时长，最多 1440。',
+    holdSeconds: '保持（秒）',
+    holdSecondsError: '请输入 {min} 到 {max} 秒的保持时间。',
     cardioDistanceError: '请输入不超过 {max} {unit}的距离，或留空。',
     cardioNoTarget: '有氧运动 - 未设置目标',
   },

@@ -72,13 +72,19 @@ function shoulderHead(name: string): MuscleGroup {
   return 'SHOULDERS_FRONT';
 }
 
-// Stretches are left out: GymCoach logs sets of load and reps or cardio
-// time, and a hold logged as reps reads wrong in history.
-export function toLibraryExercise(x: DatasetExercise): LibraryExercise | null {
-  if (x.category === 'stretching') return null;
+// Stretches are MOBILITY: each set is one timed hold, logged as a duration,
+// with a short rest between holds.
+export function toLibraryExercise(x: DatasetExercise): LibraryExercise {
   const cardio = x.category === 'cardio';
+  const stretch = x.category === 'stretching';
   const primary = x.primaryMuscles[0] ?? '';
-  const category: ExerciseCategory = cardio ? 'CARDIO' : x.mechanic === 'isolation' ? 'ISOLATION' : 'COMPOUND';
+  const category: ExerciseCategory = cardio
+    ? 'CARDIO'
+    : stretch
+      ? 'MOBILITY'
+      : x.mechanic === 'isolation'
+        ? 'ISOLATION'
+        : 'COMPOUND';
   const equipmentType: EquipmentType = cardio ? 'CARDIO' : (EQUIPMENT[x.equipment ?? 'body only'] ?? 'OTHER');
   const heavy = x.category === 'powerlifting' || x.category === 'olympic weightlifting' || x.category === 'strongman';
   return {
@@ -88,8 +94,8 @@ export function toLibraryExercise(x: DatasetExercise): LibraryExercise | null {
     equipmentType,
     category,
     muscleGroup: primary === 'shoulders' ? shoulderHead(x.name) : (MUSCLES[primary] ?? 'OTHER'),
-    usesBodyweight: equipmentType === 'BODYWEIGHT',
-    defaultRestSec: cardio ? 60 : heavy ? 180 : category === 'COMPOUND' ? 120 : 75,
+    usesBodyweight: equipmentType === 'BODYWEIGHT' && !stretch,
+    defaultRestSec: stretch ? 15 : cardio ? 60 : heavy ? 180 : category === 'COMPOUND' ? 120 : 75,
     level: x.level,
     primaryMuscles: x.primaryMuscles,
     secondaryMuscles: x.secondaryMuscles,

@@ -20,7 +20,7 @@ import {
   formatTargetDistance,
   formatTargetDuration,
   hasCardioTarget,
-  isCardioExercise,
+  isTimedExercise,
   kmInputToDistanceM,
   maxTargetDistance,
   minutesInputToDurationSec,
@@ -28,11 +28,11 @@ import {
 
 // Cardio target of a programmed exercise (issue #558, slice 1).
 
-describe('isCardioExercise', () => {
+describe('isTimedExercise', () => {
   it('is true only for the CARDIO category', () => {
-    expect(isCardioExercise({ category: 'CARDIO' })).toBe(true);
-    expect(isCardioExercise({ category: 'COMPOUND' })).toBe(false);
-    expect(isCardioExercise({ category: 'ISOLATION' })).toBe(false);
+    expect(isTimedExercise({ category: 'CARDIO' })).toBe(true);
+    expect(isTimedExercise({ category: 'COMPOUND' })).toBe(false);
+    expect(isTimedExercise({ category: 'ISOLATION' })).toBe(false);
   });
 });
 

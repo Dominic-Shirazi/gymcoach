@@ -28,6 +28,7 @@ export const exerciseCategoryMessageKeys = {
   COMPOUND: 'compound',
   ISOLATION: 'isolation',
   CARDIO: 'cardio',
+  MOBILITY: 'mobility',
 } as const satisfies Record<ExerciseCategory, string>;
 
 export const equipmentTypeMessageKeys = {

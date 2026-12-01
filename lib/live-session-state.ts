@@ -1,4 +1,5 @@
 import type { WeightUnit } from '@/lib/prisma-client';
+import { isTimedCategory } from '@/lib/cardio-target';
 import { db } from '@/lib/db';
 import { ApiError } from '@/lib/api';
 import { getLastPerformances, type LastPerformance } from '@/lib/last-performance';
@@ -202,7 +203,7 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
     const key = rowBlockKey(pe, rowBlocks);
     const done = setsByKey.get(key) ?? [];
     const setNumber = (done.at(-1)?.setNumber ?? 0) + 1;
-    const isCardio = pe.exercise.category === 'CARDIO';
+    const isCardio = isTimedCategory(pe.exercise.category);
     let strength: { weight: number; reps: number; rir: number | null } | null = null;
     if (!isCardio) {
       const loadConstraints = gymLoadConstraintsFor(session.gym, pe);

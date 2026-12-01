@@ -34,7 +34,13 @@ describe('toLibraryExercise', () => {
     expect(map({ images: ['X/0.jpg'] })?.frames).toBe(1);
   });
 
-  it('leaves stretches out', () => {
-    expect(map({ category: 'stretching' })).toBeNull();
+  it('maps stretches to MOBILITY holds with a short rest', () => {
+    expect(map({ category: 'stretching', equipment: 'body only', mechanic: null })).toMatchObject({
+      category: 'MOBILITY',
+      equipmentType: 'BODYWEIGHT',
+      usesBodyweight: false,
+      defaultRestSec: 15,
+    });
+    expect(map({ category: 'stretching', equipment: 'foam roll' })).toMatchObject({ category: 'MOBILITY', equipmentType: 'OTHER', equipment: 'foam roll' });
   });
 });

@@ -94,6 +94,7 @@ export const exercises = {
     compound: 'Wielostawowe',
     isolation: 'Izolowane',
     cardio: 'Cardio',
+    mobility: 'Mobilność',
   },
   equipmentTypes: {
     dumbbell: 'Hantle',

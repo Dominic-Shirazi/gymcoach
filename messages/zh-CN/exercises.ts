@@ -89,6 +89,7 @@ export const exercises = {
     compound: '复合动作',
     isolation: '孤立动作',
     cardio: '有氧运动',
+    mobility: '灵活性',
   },
   equipmentTypes: {
     dumbbell: '哑铃',

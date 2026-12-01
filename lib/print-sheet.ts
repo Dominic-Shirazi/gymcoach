@@ -10,7 +10,7 @@ import { buildSupersetView, type SupersetItem } from '@/lib/supersets';
 import {
   formatCardioTarget,
   formatCardioTargetParts,
-  isCardioExercise,
+  isTimedExercise,
   type CardioTargetFormatOptions,
 } from '@/lib/cardio-target';
 
@@ -119,7 +119,7 @@ export function buildPrintSheet(
   const view = buildSupersetView(exercises);
   const rows = view.ordered.map<PrintSheetRow>((pe) => {
     const cardio =
-      pe.exercise.category != null && isCardioExercise({ category: pe.exercise.category });
+      pe.exercise.category != null && isTimedExercise({ category: pe.exercise.category });
     return {
       id: pe.id,
       name: pe.exercise.name,

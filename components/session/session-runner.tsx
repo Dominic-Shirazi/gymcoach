@@ -72,6 +72,7 @@ import {
   selectedExerciseIndex,
   sessionExercisePath,
 } from '@/lib/session-exercise-navigation';
+import { isTimedCategory } from '@/lib/cardio-target';
 
 export interface SerializedLastPerformance {
   sessionStartedAt: string;
@@ -1192,7 +1193,7 @@ export function SessionRunner({
           usesBodyweight={currentTarget.exercise.usesBodyweight}
         />
 
-        {currentPE.exercise.category === 'CARDIO' ? (
+        {isTimedCategory(currentPE.exercise.category) ? (
           <SetsList
             programExercise={currentTarget}
             sets={currentSets}

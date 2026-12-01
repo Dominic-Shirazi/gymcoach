@@ -26,7 +26,7 @@ import { exerciseRecords, type ExerciseRecord } from '@/lib/records';
 import { getLlmProvider, LlmError } from '@/lib/llm';
 import { stripLeadingReasoning } from '@/lib/llm/reasoning';
 import { blockIndexByRow, occurrenceCounts, rowBlockKey, setBlockKey } from '@/lib/exercise-blocks';
-import { coachCardioTarget } from '@/lib/cardio-target';
+import { coachCardioTarget, TIMED_CATEGORIES } from '@/lib/cardio-target';
 
 // ============================================================
 // Structured payload sent to the coach
@@ -369,6 +369,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
             name: true,
             muscleGroup: true,
             usesBodyweight: true,
+            category: true,
           },
         },
         session: { select: { startedAt: true } },
@@ -387,6 +388,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
       isWarmup: s.isWarmup,
       sessionId: s.sessionId,
       sessionStartedAt: s.session.startedAt,
+      category: s.exercise.category,
     })),
     { windowWeeks: 2, now },
   );
@@ -401,6 +403,7 @@ export async function buildCoachPayload(userId: string): Promise<CoachPayload> {
       maxHr: s.maxHr,
       isWarmup: s.isWarmup,
       sessionStartedAt: s.session.startedAt,
+      category: s.exercise.category,
     })),
     { now },
   );
@@ -728,7 +731,7 @@ async function fetchRecordsSummary(
     where: {
       isWarmup: false,
       session: { userId },
-      exercise: { category: { not: 'CARDIO' } },
+      exercise: { category: { notIn: [...TIMED_CATEGORIES] } },
     },
     // Oldest first so a tie (same load / e1RM) keeps the EARLIEST date in
     // exerciseRecords, matching the records board's "first to reach it".

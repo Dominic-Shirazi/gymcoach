@@ -118,6 +118,8 @@ export const programs = {
     cardioDuration: 'Süre (dk)',
     cardioDistance: 'Mesafe ({unit}, isteğe bağlı)',
     cardioDurationError: 'Dakika cinsinden bir süre girin, en fazla 1440.',
+    holdSeconds: 'Tutma (saniye)',
+    holdSecondsError: '{min} ile {max} saniye arasında bir tutma süresi girin.',
     cardioDistanceError: 'En fazla {max} {unit} olan bir mesafe girin veya alanı boş bırakın.',
     cardioNoTarget: 'Kardiyo - hedef belirlenmedi',
   },

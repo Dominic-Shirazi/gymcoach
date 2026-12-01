@@ -31,6 +31,30 @@
    "frames": 2
   },
   {
+   "id": "90_90_Hamstring",
+   "name": "90/90 Hamstring",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "Lie on your back, with one leg extended straight out.",
+    "With the other leg, bend the hip and knee to 90 degrees. You may brace your leg with your hands if necessary. This will be your starting position.",
+    "Extend your leg straight into the air, pausing briefly at the top. Return the leg to the starting position.",
+    "Repeat for 10-20 repetitions, and then switch to the other leg."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Ab_Crunch_Machine",
    "name": "Ab Crunch Machine",
    "equipment": "machine",
@@ -73,6 +97,49 @@
     "Now place the ab roller on the floor in front of you so that you are on all your hands and knees (as in a kneeling push up position). This will be your starting position.",
     "Slowly roll the ab roller straight forward, stretching your body into a straight position. Tip: Go down as far as you can without touching the floor with your body. Breathe in during this portion of the movement.",
     "After a pause at the stretched position, start pulling yourself back to the starting position as you breathe out. Tip: Go slowly and keep your abs tight at all times."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Adductor",
+   "name": "Adductor",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie face down with one leg on a foam roll.",
+    "Rotate the leg so that the foam roll contacts against your inner thigh. Shift as much weight onto the foam roll as can be tolerated.",
+    "While trying to relax the muscles if the inner thigh, roll over the foam between your hip and knee, holding points of tension for 10-30 seconds. Repeat with the other leg."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Adductor_Groin",
+   "name": "Adductor/Groin",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with your feet raised towards the ceiling.",
+    "Have your partner hold your feet or ankles. Abduct your legs as far as you can. This will be your starting position.",
+    "Attempt to squeeze your legs together for 10 or more seconds, while your partner prevents you from doing so.",
+    "Now, relax the muscles in your legs as your partner pushes your feet apart, stretching as far as is comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
    ],
    "frames": 2
   },
@@ -123,6 +190,29 @@
     "Go back to the initial position as you breathe in.",
     "Crunch to the opposite side as you cycle your legs and bring closer your left elbow to your right knee and exhale.",
     "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "All_Fours_Quad_Stretch",
+   "name": "All Fours Quad Stretch",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "quadriceps"
+   ],
+   "instructions": [
+    "Start off on your hands and knees, then lift your leg off the floor and hold the foot with your hand.",
+    "Use your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.",
+    "Focus on extending your hips, thrusting them towards the floor. Hold for 10-20 seconds and then switch sides."
    ],
    "frames": 2
   },
@@ -404,6 +494,68 @@
    "frames": 2
   },
   {
+   "id": "Ankle_Circles",
+   "name": "Ankle Circles",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Use a sturdy object like a squat rack to hold yourself.",
+    "Lift the right leg in the air (just around 2 inches from the floor) and perform a circular motion with the big toe. Pretend that you are drawing a big circle with it. Tip: One circle equals 1 repetition. Breathe normally as you perform the movement.",
+    "When you are done with the right foot, then repeat with the left leg."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Ankle_On_The_Knee",
+   "name": "Ankle On The Knee",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "From a lying position, bend your knees and keep your feet on the floor.",
+    "Place your ankle of one foot on your opposite knee.",
+    "Grasp the thigh or knee of the bottom leg and pull both of your legs into the chest. Relax your neck and shoulders. Hold for 10-20 seconds and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Anterior_Tibialis-SMR",
+   "name": "Anterior Tibialis-SMR",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Begin seated on the ground with your legs bent and your feet on the floor.",
+    "Using a Muscle Roller or a rolling pin, apply pressure to the muscles on the outside of your shins. Work from just below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Anti-Gravity_Press",
    "name": "Anti-Gravity Press",
    "equipment": "barbell",
@@ -426,6 +578,29 @@
     "Lay on the bench face down. With a pronated grip, pick the barbell up from the floor. Flex the elbows, performing a reverse curl to bring the bar near your chest. This will be your starting position.",
     "To begin, press the barbell out in front of your head by extending your elbows. Keep your arms parallel to the ground throughout the movement.",
     "Return to the starting position and repeat to complete the set."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Arm_Circles",
+   "name": "Arm Circles",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.",
+    "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
+    "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
    ],
    "frames": 2
   },
@@ -1560,6 +1735,30 @@
    "frames": 2
   },
   {
+   "id": "Behind_Head_Chest_Stretch",
+   "name": "Behind Head Chest Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CHEST",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Sit upright on the floor with your partner behind you.",
+    "Place your hands behind your hand, and push your elbows back as far as you can. Your partner should hold your elbows. This will be your starting position.",
+    "Gently attempt to pull your elbows forward with your hands still behind your head for 10 or more seconds. Your partner should prevent your elbows from moving.",
+    "Now, relax your muscles and have your partner gently pull the elbows back as far as it comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Bench_Dips",
    "name": "Bench Dips",
    "equipment": "body only",
@@ -2447,6 +2646,26 @@
    "frames": 2
   },
   {
+   "id": "Brachialis-SMR",
+   "name": "Brachialis-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your side, with your upper arm against the foam roller. The upper arm should be more or less aligned with your body, with the outside of the bicep pressed against the foam roller.",
+    "Raise your hips off of the floor, supporting your weight on your arm and on your feet. Hold for 10-30 seconds, and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Bradford_Rocky_Presses",
    "name": "Bradford/Rocky Presses",
    "equipment": "barbell",
@@ -3215,6 +3434,48 @@
    "frames": 2
   },
   {
+   "id": "Calf_Stretch_Elbows_Against_Wall",
+   "name": "Calf Stretch Elbows Against Wall",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand facing a wall from a couple feet away.",
+    "Lean against the wall, placing your weight on your forearms.",
+    "Attempt to keep your heels on the ground. Hold for 10-20 seconds. You may move further or closer the wall, making it more or less difficult, respectively."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Calf_Stretch_Hands_Against_Wall",
+   "name": "Calf Stretch Hands Against Wall",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand facing a wall from several feet away. Stagger your stance, placing one foot forward.",
+    "Lean forward and rest your hands on the wall, keeping your heel, hip and head in a straight line.",
+    "Attempt to keep your heel on the ground. Hold for 10-20 seconds and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Calf-Machine_Shoulder_Shrug",
    "name": "Calf-Machine Shoulder Shrug",
    "equipment": "machine",
@@ -3233,6 +3494,26 @@
     "Raise your shoulders up towards your ears as you exhale and hold the contraction for a full second.",
     "Slowly return to the starting position as you inhale.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Calves-SMR",
+   "name": "Calves-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Begin seated on the floor. Place a foam roller underneath your lower leg. Your other leg can either be crossed over the opposite or be placed on the floor, supporting some of your weight. This will be your starting position.",
+    "Place your hands to your side or just behind you, and press down to raise your hips off of the floor, placing much of your weight against your calf muscle. Roll from below the knee to above the ankle, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
    ],
    "frames": 2
   },
@@ -3317,6 +3598,30 @@
    "frames": 2
   },
   {
+   "id": "Cat_Stretch",
+   "name": "Cat Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "middle back",
+    "traps"
+   ],
+   "instructions": [
+    "Position yourself on the floor on your hands and knees.",
+    "Pull your belly in and round your spine, lower back, shoulders, and neck, letting your head drop.",
+    "Hold for 15 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Catch_and_Overhead_Throw",
    "name": "Catch and Overhead Throw",
    "equipment": "medicine ball",
@@ -3387,6 +3692,53 @@
    "frames": 2
   },
   {
+   "id": "Chair_Leg_Extended_Stretch",
+   "name": "Chair Leg Extended Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "adductors"
+   ],
+   "instructions": [
+    "Sit upright in a chair and grip the seat on the sides.",
+    "Raise one leg, extending the knee, flexing the ankle as you do so.",
+    "Slowly move that leg outward as far as you can, and then back to the center and down.",
+    "Repeat for your other leg."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Chair_Lower_Back_Stretch",
+   "name": "Chair Lower Back Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "lower back"
+   ],
+   "instructions": [
+    "Sit upright on a chair.",
+    "Bend to one side with your arm over your head. You can hold onto the chair with your free hand.",
+    "Hold for 10 seconds, and repeat for your other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Chair_Squat",
    "name": "Chair Squat",
    "equipment": "machine",
@@ -3411,6 +3763,52 @@
     "Slowly lower the bar by bending the knees as you maintain a straight posture with the head up. Continue down until the angle between the upper and lower leg breaks 90 degrees.",
     "Begin to raise the bar as you exhale by pushing the floor with the heels of your feet, extending the knees and returning to the starting position.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Chair_Upper_Body_Stretch",
+   "name": "Chair Upper Body Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "chest"
+   ],
+   "instructions": [
+    "Sit on the edge of a chair, gripping the back of it.",
+    "Straighten your arms, keeping your back straight, and pull your upper body forward so you feel a stretch. Hold for 20-30 seconds."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Chest_And_Front_Of_Shoulder_Stretch",
+   "name": "Chest And Front Of Shoulder Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CHEST",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Start off by standing with your legs together, holding a bodybar or a broomstick.",
+    "Take a slightly wider than shoulder width grip on the pole and hold it in front of you with your palms facing down.",
+    "Carefully lift the pole up and behind your head."
    ],
    "frames": 2
   },
@@ -3512,6 +3910,73 @@
     "Begin in an athletic stance with the knees bent, hips back, and back flat. Hold the medicine ball near your legs. This will be your starting position.",
     "While taking your first step draw the medicine ball into your chest.",
     "As you take the second step, explosively push the ball forward, immediately sprinting for 10 yards after the release. If you are really fast, you can catch your own pass!"
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Chest_Stretch_on_Stability_Ball",
+   "name": "Chest Stretch on Stability Ball",
+   "equipment": "exercise ball",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CHEST",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Get on your hands and knees next to an exercise ball.",
+    "Place your elbows on top of the ball, keeping your arm out to your side. This will be your starting position.",
+    "Lower your torso towards the floor, keeping your elbow on top of the ball. Hold the stretch for 20-30 seconds, and repeat with the other arm."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Childs_Pose",
+   "name": "Child's Pose",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "middle back"
+   ],
+   "instructions": [
+    "Get on your hands and knees, walk your hands in front of you.",
+    "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
+    "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Chin_To_Chest_Stretch",
+   "name": "Chin To Chest Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "OTHER",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "neck"
+   ],
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "Get into a seated position on the floor.",
+    "Place both hands at the rear of your head, fingers interlocked, thumbs pointing down and elbows pointing straight ahead. Slowly pull your head down to your chest. Hold for 20-30 seconds."
    ],
    "frames": 2
   },
@@ -4162,6 +4627,33 @@
    "frames": 2
   },
   {
+   "id": "Crossover_Reverse_Lunge",
+   "name": "Crossover Reverse Lunge",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "abductors",
+    "glutes",
+    "hamstrings",
+    "quadriceps"
+   ],
+   "instructions": [
+    "Stand with your feet shoulder width apart. This will be your starting position.",
+    "Perform a rear lunge by stepping back with one foot and flexing the hips and front knee. As you do so, rotate your torso across the front leg.",
+    "After a brief pause, return to the starting position and repeat on the other side, continuing in an alternating fashion."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Crucifix",
    "name": "Crucifix",
    "equipment": "other",
@@ -4277,6 +4769,31 @@
     "Now press the dumbbells by extending at the elbows, straightening your arms overhead.",
     "Return to the starting position as you breathe in by reversing the steps.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Dancers_Stretch",
+   "name": "Dancer's Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "abductors",
+    "glutes"
+   ],
+   "instructions": [
+    "Sit up on the floor.",
+    "Cross your right leg over your left, keeping the knee bent. Your left leg is straight and down on the floor.",
+    "Place your left arm on your right leg and your right hand on the floor.",
+    "Rotate your upper body to the right, and hold for 10-20 seconds. Switch sides."
    ],
    "frames": 2
   },
@@ -5774,6 +6291,71 @@
    "frames": 2
   },
   {
+   "id": "Dynamic_Back_Stretch",
+   "name": "Dynamic Back Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand with your feet shoulder width apart. This will be your starting position.",
+    "Keeping your arms straight, swing them straight up in front of you 5-10 times, increasing the range of motion each time until your arms are above your head."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Dynamic_Chest_Stretch",
+   "name": "Dynamic Chest Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CHEST",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "middle back"
+   ],
+   "instructions": [
+    "Stand with your hands together, arms extended directly in front of you. This will be your starting position.",
+    "Keeping your arms straight, quickly move your arms back as far as possible and back in again, similar to an exaggerated clapping motion. Repeat 5-10 times, increasing speed as you do so."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Elbow_Circles",
+   "name": "Elbow Circles",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "Sit or stand with your feet slightly apart.",
+    "Place your hands on your shoulders with your elbows at shoulder level and pointing out.",
+    "Slowly make a circle with your elbows. Breathe out as you start the circle and breathe in as you complete the circle."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Elbow_to_Knee",
    "name": "Elbow to Knee",
    "equipment": "body only",
@@ -5791,6 +6373,29 @@
     "Lie on the floor, crossing your right leg across your bent left knee. Clasp your hands behind your head, beginning with your shoulder blades on the ground. This will be your starting position.",
     "Perform the motion by flexing the spine and rotating your torso to bring the left elbow to the right knee.",
     "Return to the starting position and repeat the movement for the desired number of repetitions before switching sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Elbows_Back",
+   "name": "Elbows Back",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CHEST",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "chest"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Stand up straight.",
+    "Place both hands on your lower back, fingers pointing downward and elbows out.",
+    "Then gently pull your elbows back aiming to touch them together."
    ],
    "frames": 2
   },
@@ -6348,6 +6953,26 @@
    "frames": 2
   },
   {
+   "id": "Foot-SMR",
+   "name": "Foot-SMR",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "This exercise stretches the fascia of the muscles in the feet. Start off seated with your shoes removed. Using a foot roller or a similar object, such as a small section of pvc pipe, place your foot against the roller across the arch of your foot. This will be your starting position.",
+    "Press down firmly, rolling across the arch of your foot. Hold for 10-30 seconds, and then switch feet."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Forward_Drag_with_Press",
    "name": "Forward Drag with Press",
    "equipment": "other",
@@ -6426,6 +7051,30 @@
     "Now pressing mainly with the ball of your feet, jump straight up in the air as high as possible, using the thighs like springs. Exhale during this portion of the movement.",
     "When you touch the floor again, immediately squat down and jump again.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Frog_Hops",
+   "name": "Frog Hops",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Stand with your hands behind your head, and squat down keeping your torso upright and your head up. This will be your starting position.",
+    "Jump forward several feet, avoiding jumping unnecessarily high. As your feet contact the ground, absorb the impact through your legs, and jump again. Repeat this action 5-10 times."
    ],
    "frames": 2
   },
@@ -6632,6 +7281,26 @@
     "Slowly raise the dumbbells straight up until they are slightly above your shoulders, while keeping your elbows locked. Squeeze at the top for a second and make sure you breathe out during this portion of the movement. Tip: Keep your head resting down against the bench and your legs on the floor at all times.",
     "Lower the arms back to the starting position as you inhale.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Front_Leg_Raises",
+   "name": "Front Leg Raises",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand next to a chair or other support, holding on with one hand.",
+    "Swing your leg forward, keeping the leg straight. Continue with a downward swing, bringing the leg as far back as your flexibility allows. Repeat 5-10 times, and then switch legs."
    ],
    "frames": 2
   },
@@ -6957,6 +7626,48 @@
    "frames": 2
   },
   {
+   "id": "Groin_and_Back_Stretch",
+   "name": "Groin and Back Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit on the floor with your knees bent and feet together.",
+    "Interlock your fingers behind your head. This will be your starting position.",
+    "Curl downwards, bringing your elbows to the inside of your thighs. After a brief pause, return to the starting position with your head up and your back straight. Repeat for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Groiners",
+   "name": "Groiners",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Begin in a pushup position on the floor. This will be your starting position.",
+    "Using both legs, jump forward landing with your feet next to your hands. Keep your head up as you do so.",
+    "Return to the starting position and immediately repeat the movement, continuing for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Hack_Squat",
    "name": "Hack Squat",
    "equipment": "machine",
@@ -7033,6 +7744,48 @@
     "As you breathe out, push the dumbbells up using your pectoral muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly. Tip: It should take at least twice as long to go down than to come up.",
     "Repeat the movement for the prescribed amount of repetitions.",
     "When you are done, place the dumbbells back in your thighs and then on the floor. This is the safest manner to dispose of the dumbbells."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Hamstring_Stretch",
+   "name": "Hamstring Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
+    "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
+    "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Hamstring-SMR",
+   "name": "Hamstring-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "In a seated position, extend your legs over a foam roll so that it is position on the back of the upper legs. Place your hands to the side or behind you to help support your weight. This will be your starting position.",
+    "Using your hands, lift your hips off of the floor and shift your weight on the foam roll to one leg. Relax the hamstrings of the leg you are stretching.",
+    "Roll over the foam from below the hip to above the back of the knee, pausing at points of tension for 10-30 seconds. Repeat for the other leg."
    ],
    "frames": 2
   },
@@ -7329,6 +8082,29 @@
    "frames": 2
   },
   {
+   "id": "Hip_Circles_prone",
+   "name": "Hip Circles (prone)",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "adductors"
+   ],
+   "instructions": [
+    "Position yourself on your hands and knees on the ground. Maintaining good posture, raise one bent knee off of the ground. This will be your starting position.",
+    "Keeping the knee in a bent position, rotate the femur in an arc, attempting to make a big circle with your knee.",
+    "Perform this slowly for a number of repetitions, and repeat on the other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Hip_Extension_with_Bands",
    "name": "Hip Extension with Bands",
    "equipment": "bands",
@@ -7396,6 +8172,53 @@
     "Adjust your position so that the band is directly over your hips. Bend your knees and place your feet flat on the floor. Your hands can be on the floor or holding the band in position.",
     "Keeping your shoulders on the ground, drive through your heels to raise your hips, pushing into the band as high as you can.",
     "Pause at the top of the motion, and return to the starting position."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Hug_A_Ball",
+   "name": "Hug A Ball",
+   "equipment": "exercise ball",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes"
+   ],
+   "instructions": [
+    "Seat yourself on the floor.",
+    "Straddle an exercise ball between both legs and lower your hips down toward the floor.",
+    "Hug your arms around the ball to support your body. Adjust your legs so that your feet are flat on the floor and your knees line up over your ankles. Keep a good grip on the ball so it doesn't roll away from you and send you back onto your buttocks."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Hug_Knees_To_Chest",
+   "name": "Hug Knees To Chest",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "instructions": [
+    "Lie down on your back and pull both knees up to your chest.",
+    "Hold your arms under the knees, not over (that would put to much pressure on your knee joints).",
+    "Slowly pull the knees toward your shoulders. This also stretches your buttocks muscles."
    ],
    "frames": 2
   },
@@ -7477,6 +8300,50 @@
     "Start bending forward slowly at the waist as far as you can while keeping your back flat. Inhale as you perform this movement. Keep moving forward until you almost touch the floor or you feel a nice stretch on the hamstrings (whichever comes first). Tip: Never round the back as you perform this exercise.",
     "Slowly raise your torso back to the initial position as you exhale. Tip: Avoid the temptation to arch your back past a straight line. Also, do not swing the torso at any time in order to protect the back from injury.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Iliotibial_Tract-SMR",
+   "name": "Iliotibial Tract-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lay on your side, with the bottom leg placed onto a foam roller between the hip and the knee. The other leg can be crossed in front of you.",
+    "Place as much of your weight as is tolerable onto your bottom leg; there is no need to keep your bottom leg in contact with the ground. Be sure to relax the muscles of the leg you are stretching.",
+    "Roll your leg over the foam from you hip to your knee, pausing for 10-30 seconds at points of tension. Repeat with the opposite leg."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Inchworm",
+   "name": "Inchworm",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand with your feet close together. Keeping your legs straight, stretch down and put your hands on the floor directly in front of you. This will be your starting position.",
+    "Begin by walking your hands forward slowly, alternating your left and your right. As you do so, bend only at the hip, keeping your legs straight.",
+    "Keep going until your body is parallel to the ground in a pushup position.",
+    "Now, keep your hands in place and slowly take short steps with your feet, moving only a few inches at a time.",
+    "Continue walking until your feet are by hour hands, keeping your legs straight as you do so."
    ],
    "frames": 2
   },
@@ -7915,6 +8782,46 @@
    "frames": 2
   },
   {
+   "id": "Intermediate_Groin_Stretch",
+   "name": "Intermediate Groin Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with your legs extended. Loop a belt, rope, or band around one of your feet, and swing that leg as far to the side as you can. This will be your starting position.",
+    "Pull gently on the belt to create tension in your groin and hamstring muscles. Hold for 10-20 seconds, and repeat on the other side."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Intermediate_Hip_Flexor_and_Quad_Stretch",
+   "name": "Intermediate Hip Flexor and Quad Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie face down on the floor, with a rope, belt, or band looped around one foot.",
+    "Flex the knee and extend the hip of the leg to be stretched, using both hands to pull on the belt. Your knee and your hip should come off of the floor, creating tension in the hip flexors and quadriceps. Hold the stretch for 10-20 seconds, and repeat on the other leg."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Internal_Rotation_with_Band",
    "name": "Internal Rotation with Band",
    "equipment": "bands",
@@ -8012,6 +8919,27 @@
    "frames": 2
   },
   {
+   "id": "Iron_Crosses_stretch",
+   "name": "Iron Crosses (stretch)",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie face down on the floor, with your arms extended out to your side, palms pressed to the floor. This will be your starting position.",
+    "To begin, flex one knee and bring that leg across the back of your body, attempting to touch it to the ground near the opposite hand.",
+    "Promptly return the leg to the starting postion, and quickly repeat with the other leg. Continue alternating for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Isometric_Chest_Squeezes",
    "name": "Isometric Chest Squeezes",
    "equipment": "body only",
@@ -8106,6 +9034,26 @@
     "Begin by shifting your body weight as far to one side as possible, allowing the elbow on that side to flex as you lower your body.",
     "Reverse the motion by extending the flexed arm, pushing yourself up and then dropping to the other side.",
     "Repeat for the desired number of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "IT_Band_and_Glute_Stretch",
+   "name": "IT Band and Glute Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Loop a belt, rope, or band around one of your feet, and swing that leg across your body to the opposite side, keeping the leg extended as you lay on the ground. This will be your starting position.",
+    "Keeping your foot off of the floor, pull on the belt, using the tension to pull the toes up. Hold for 10-20 seconds, and repeat on the other side."
    ],
    "frames": 2
   },
@@ -8805,6 +9753,53 @@
    "frames": 2
   },
   {
+   "id": "Knee_Across_The_Body",
+   "name": "Knee Across The Body",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "abductors",
+    "lower back"
+   ],
+   "instructions": [
+    "Lie down on the floor with your right leg straight. Bend your left leg and lower it across your body, holding the knee down toward the floor with your right hand. (The knee doesn't need to touch the floor if you're tight.)",
+    "Place your left arm comfortably beside you and turn your head to the left. Imagine you have a weight tied to your tailbone. let your tailbone fall back toward the floor as your chest reaches in the opposite direction to stretch your lower back. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Knee_Circles",
+   "name": "Knee Circles",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "quadriceps"
+   ],
+   "instructions": [
+    "Stand with your legs together and hands by your waist.",
+    "Now move your knees in a circular motion as you breathe normally.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Knee_Tuck_Jump",
    "name": "Knee Tuck Jump",
    "equipment": "body only",
@@ -8931,6 +9926,26 @@
    "frames": 2
   },
   {
+   "id": "Kneeling_Forearm_Stretch",
+   "name": "Kneeling Forearm Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "FOREARMS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "forearms"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Start by kneeling on a mat with your palms flat and your fingers pointing back toward your knees.",
+    "Slowly lean back keeping your palms flat on the floor until you feel a stretch in your wrists and forearms. Hold for 20-30 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Kneeling_High_Pulley_Row",
    "name": "Kneeling High Pulley Row",
    "equipment": "cable",
@@ -8951,6 +9966,28 @@
     "Select the appropriate weight using a pulley that is above your head. Attach a rope to the cable and kneel a couple of feet away, holding the rope out in front of you with both arms extended. This will be your starting position.",
     "Initiate the movement by flexing the elbows and fully retracting your shoulders, pulling the rope toward your upper chest with your elbows out.",
     "After pausing briefly, slowly return to the starting position."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Kneeling_Hip_Flexor",
+   "name": "Kneeling Hip Flexor",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "quadriceps"
+   ],
+   "instructions": [
+    "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
+    "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
    ],
    "frames": 2
   },
@@ -9196,6 +10233,26 @@
    "frames": 2
   },
   {
+   "id": "Latissimus_Dorsi-SMR",
+   "name": "Latissimus Dorsi-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "While lying on the floor, place a foam roll under your back and to one side, just behind your arm pit. This will be your starting position.",
+    "Keep the arm of the side being stretched behind and to the side of you as you shift your weight onto your lats, keeping your upper body off of the ground. Hold for 10-30 seconds, and switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Leg_Extensions",
    "name": "Leg Extensions",
    "equipment": "machine",
@@ -9312,6 +10369,27 @@
     "Lie on the floor with one kettlebell in place on your chest, holding it by the handle. Extend leg on working side over leg on non-working side.Your free arm can be extended out to your side for support.",
     "Press the kettlebll into a locked out position.",
     "Lower the weight until the elbow touches the ground, keeping the kettlebell above the elbow. Repeat for the desired number of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Leg-Up_Hamstring_Stretch",
+   "name": "Leg-Up Hamstring Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie flat on your back, bend one knee, and put that foot flat on the floor to stabilize your spine.",
+    "Extend the other leg in the air. If you're tight, you wont be able to straighten it. That's okay. Extend the knee so that the sole of the lifted foot faces the ceiling (or as close as you can get it).",
+    "Slowly straighten the legs as much as possible and then pull the leg toward your nose. Switch sides."
    ],
    "frames": 2
   },
@@ -9642,6 +10720,26 @@
    "frames": 2
   },
   {
+   "id": "Looking_At_Ceiling",
+   "name": "Looking At Ceiling",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Kneel on the floor, holding your heels with both hands.",
+    "Lift your buttocks up and forward while bringing your head back to look up at the ceiling, to give an arch in your back."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Low_Cable_Crossover",
    "name": "Low Cable Crossover",
    "equipment": "cable",
@@ -9717,6 +10815,46 @@
    "frames": 2
   },
   {
+   "id": "Lower_Back_Curl",
+   "name": "Lower Back Curl",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your stomach with your arms out to your sides. This will be your starting position.",
+    "Using your lower back muscles, extend your spine lifting your chest off of the ground. Do not use your arms to push yourself up. Keep your head up during the movement. Repeat for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Lower_Back-SMR",
+   "name": "Lower Back-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "In a seated position, place a foam roll under your lower back. Cross your arms in front of you and protract your shoulders. This will be your starting position.",
+    "Raise your hips off of the floor and lean back, keeping your weight on your lower back. Now shift your weight slightly to one side, keeping your weight off of the spine and on the muscles to the side of it. Roll over your lower back, holding points of tension for 10-30 seconds. Repeat on the other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Lunge_Pass_Through",
    "name": "Lunge Pass Through",
    "equipment": "kettlebells",
@@ -9766,6 +10904,27 @@
     "Lower your back knee nearly to the ground, flexing the knees and lowering your hips as you do so.",
     "At the bottom of the descent, immediately reverse direction. Explosively drive through the heel of your front foot with light pressure from your back foot. Jump up and reverse the position of your legs.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Lying_Bent_Leg_Groin",
+   "name": "Lying Bent Leg Groin",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with your knees bent and the soles of the feet pressed together. Have your partner hold your knees. This will be your starting position.",
+    "Attempt to squeeze your knees together, while your partner prevents any movement from occurring.",
+    "After 10-20 seconds, relax your muscles as your partner gently pushes your knees towards the floor. Be sure to inform your helper when the stretch is adequate to prevent injury or overstretching."
    ],
    "frames": 2
   },
@@ -9891,6 +11050,28 @@
    "frames": 2
   },
   {
+   "id": "Lying_Crossover",
+   "name": "Lying Crossover",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with your legs extended.",
+    "Cross one leg over your body with the knee bent, attempting to touch the knee to the ground. Your partner should kneel beside you, holding your shoulder down with one hand and controlling the crossed leg with the other. this will be your starting position.",
+    "Attempt to raise the bent knee off of the ground as your partner prevents any actual movement.",
+    "After 10-20 seconds, relax the leg as your partner gently presses the knee towards the floor. Repeat with the other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Lying_Dumbbell_Tricep_Extension",
    "name": "Lying Dumbbell Tricep Extension",
    "equipment": "dumbbell",
@@ -9956,6 +11137,53 @@
     "While keeping the plate secure on your forehead slowly lower your head back in a semi-circular motion as you breathe in.",
     "Raise your head back up to the starting position in a semi-circular motion as you breathe out. Hold the contraction for a second.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Lying_Glute",
+   "name": "Lying Glute",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "abductors"
+   ],
+   "instructions": [
+    "Lie on your back with your partner kneeling beside you.",
+    "Flex the hip of one leg, raising it off of the floor. Rotate the leg so the foot is over the opposite hip, the lower leg perpendicular to your body. Your partner should hold the knee and ankle in place. This will be your starting position.",
+    "Attempt to push your leg towards your partner, who should be preventing any actual movement of the leg.",
+    "After 10-20 seconds, completely relax as your partner gently pushes the ankle and knee towards your chest. Be sure to inform your helper when the stretch is adequate to prevent injury or overstretching."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Lying_Hamstring",
+   "name": "Lying Hamstring",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "Lie on your back with your legs extended. Your partner should be kneeling beside you. Raise one leg up towards the ceiling and have your partner hold the ankle. Your partner can use their shoulder to brace your leg if necessary. This will be your starting position.",
+    "With your partner holding your leg in place, attempt to flex the knee, contracting the hamstrings for 10-20 seconds.",
+    "Then relax your leg, allowing your partner to gently push the leg towards your head. Be sure to inform your helper when the stretch is adequate to prevent injury or overstretching. Switch sides once complete."
    ],
    "frames": 2
   },
@@ -10051,6 +11279,28 @@
     "Now raise the arm with the dumbbell to the side until your elbow is at shoulder height and your arm is roughly parallel to the floor as you exhale. Tip: Maintain your arm perpendicular to the torso while keeping your arm extended throughout the movement. Also, keep the contraction at the top for a second.",
     "Slowly lower the dumbbell to the starting position as you inhale.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Lying_Prone_Quadriceps",
+   "name": "Lying Prone Quadriceps",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lay face down on the floor with your partner kneeling beside you. Flex one knee and raise that leg off the ground, attempting to touch your glutes with your foot. Your partner should hold the knee and ankle. This will be your starting position.",
+    "Attempt to extend your knee while your partner prevents any actual movement.",
+    "After 10-20 seconds, relax your muscles as your partner gently pushes the foot towards your glutes, further stretching the quadriceps and hip flexors.",
+    "After 10-20 seconds, switch sides."
    ],
    "frames": 2
   },
@@ -10368,6 +11618,30 @@
    "frames": 2
   },
   {
+   "id": "Middle_Back_Stretch",
+   "name": "Middle Back Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_THICKNESS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "lats",
+    "lower back"
+   ],
+   "instructions": [
+    "Stand so your feet are shoulder width apart and your hands are on your hips.",
+    "Twist at your waist until you feel a stretch. Hold for 10 to 15 seconds, then twist to the other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Mixed_Grip_Chin",
    "name": "Mixed Grip Chin",
    "equipment": "other",
@@ -10657,6 +11931,26 @@
    "frames": 2
   },
   {
+   "id": "Neck-SMR",
+   "name": "Neck-SMR",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "OTHER",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "neck"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Using a muscle roller or a rolling pin, place the roller behind your head and against your neck. Make sure that you do not place the roller directly against the spine, but turned slightly so that the roller is pressed against the muscles to either side of the spine. This will be your starting position.",
+    "Starting at the top of your neck, slowly roll down the muscles of your neck, pausing at points of tension for 10-30 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Oblique_Crunches",
    "name": "Oblique Crunches",
    "equipment": "body only",
@@ -10726,6 +12020,68 @@
     "Begin with a barbell supported on top of the traps. The chest should be up, and the head facing forward. Adopt a hip width stance with the feet turned out as needed.",
     "Descend by flexing the knees, refraining from moving the hips back as much as possible. This requires that the knees travel forward; ensure that they stay aligned with the feet. The goal is to keep the torso as upright as possible. Continue all the way down, keeping the weight on the front of the heel.",
     "At the moment the upper legs contact the lower, reverse the motion, driving the weight upward."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "On_Your_Side_Quad_Stretch",
+   "name": "On Your Side Quad Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Start off by lying on your right side, with your right knee bent at a 90-degree angle resting on the floor in front of you (this stabilizes the torso).",
+    "Bend your left knee behind you and hold your left foot with your left hand. To stretch your hip flexor, press your left hip forward as you push your left foot back into your hand. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "On-Your-Back_Quad_Stretch",
+   "name": "On-Your-Back Quad Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on a flat bench or step, and hang one leg and arm over the side.",
+    "Bend the knee and hold the top of the foot. As you do this, be careful not to arch your lower back.",
+    "Pull the belly button to the spine to stay in neutral. Press your foot down and into your hand. To add the hip stretch, lift the hip of the leg you're holding up toward the ceiling.",
+    "Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "One_Arm_Against_Wall",
+   "name": "One Arm Against Wall",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "From a standing position, place a bent arm against a wall or doorway.",
+    "Slowly lean toward your arm until you feel a stretch in your lats."
    ],
    "frames": 2
   },
@@ -10908,6 +12264,78 @@
     "Repeat until you have performed your set repetitions.",
     "Switch arms and repeat the movement.",
     "Switch arms again and repeat the movement."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "One_Half_Locust",
+   "name": "One Half Locust",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "abdominals",
+    "biceps",
+    "chest"
+   ],
+   "instructions": [
+    "Lie facedown on the floor.",
+    "Put your left hand under your left hipbone to pad your hip and pubic bone.",
+    "Bend your right knee so you can hold the foot in your right hand.",
+    "Lift the foot in the air and simultaneously lift your shoulders off the floor. This also stretches the right hip flexor and the chest and shoulders. Switch sides. If it doesn't bother your back, you can try it with both arms and legs at the same time."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "One_Handed_Hang",
+   "name": "One Handed Hang",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "instructions": [
+    "Grab onto a chinup bar with one hand, using a pronated grip. Keep your feet on the floor or a step. Allow the majority of your weight to hang from that hand, while keeping your feet on the ground. Hold for 10-20 seconds and switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "One_Knee_To_Chest",
+   "name": "One Knee To Chest",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "lower back"
+   ],
+   "instructions": [
+    "Start off by lying on the floor.",
+    "Extend one leg straight and pull the other knee to your chest. Hold under the knee joint to protect the kneecap.",
+    "Gently tug that knee toward your nose.",
+    "Switch sides. This stretches the buttocks and lower back of the bent leg and the hip flexor of the straight leg."
    ],
    "frames": 2
   },
@@ -11601,6 +13029,29 @@
    "frames": 2
   },
   {
+   "id": "Overhead_Lat",
+   "name": "Overhead Lat",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "instructions": [
+    "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your tricep and wrist. This will be your starting position.",
+    "Attempt to pull your upper arm to your side as your partner prevents you from doing actually doing so.",
+    "After 10-20 seconds, relax the arm and allow your partner to further stretch the lat by applying gentle pressure to the tricep. Hold for 10-20 seconds, and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Overhead_Slam",
    "name": "Overhead Slam",
    "equipment": "medicine ball",
@@ -11651,6 +13102,54 @@
     "Slowly lower the weight by bending your knees until your thighs are parallel to the ground while inhaling. Tip: Keep your back straight while performing this exercise to avoid any injuries and your arms should remain extended and over your head at all times.",
     "Now use your feet and legs to help bring the weight back up to the starting position while exhaling.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Overhead_Stretch",
+   "name": "Overhead Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [
+    "chest",
+    "forearms",
+    "lats",
+    "triceps"
+   ],
+   "instructions": [
+    "Standing straight up, lace your fingers together and open your palms to the ceiling. Keep your shoulders down as you extend your arms up.",
+    "To create a full torso stretch, pull your tailbone down and stabilize your torso as you do this. Stretch the muscles on both the front and the back of the torso."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Overhead_Triceps",
+   "name": "Overhead Triceps",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "TRICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [
+    "lats"
+   ],
+   "instructions": [
+    "Sit upright on the floor with your partner behind you. Raise one arm straight up, and flex the elbow, attempting to touch your hand to your back. Your parner should hold your elbow and wrist. This will be your starting position.",
+    "Attempt to extend the arm straight into the air as your partner prevents you from doing actually doing so.",
+    "After 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure to the wrist. Hold for 10-20 seconds, and then switch sides."
    ],
    "frames": 2
   },
@@ -11839,6 +13338,67 @@
    "frames": 2
   },
   {
+   "id": "Pelvic_Tilt_Into_Bridge",
+   "name": "Pelvic Tilt Into Bridge",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie down with your feet on the floor, heels directly under your knees.",
+    "Lift only your tailbone to the ceiling to stretch your lower back. (Don't lift the entire spine yet.) Pull in your stomach.",
+    "To go into a bridge, lift the entire spine except the neck."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Peroneals_Stretch",
+   "name": "Peroneals Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+    "With the leg extended and the heel off of the ground, pull on the belt so that the foot is inverted, with the inside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Peroneals-SMR",
+   "name": "Peroneals-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lay on your side, supporting your weight on your forearm and on a foam roller placed on the outside of your lower leg. Your upper leg can either be on top of your lower leg, or you can cross it in front of you. This will be your starting position.",
+    "Raise your hips off of the ground and begin to roll from below the knee to above the ankle on the side of your leg, pausing at points of tension for 10-30 seconds. Repeat on the other leg."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Physioball_Hip_Bridge",
    "name": "Physioball Hip Bridge",
    "equipment": "exercise ball",
@@ -11888,6 +13448,26 @@
     "You can take a standard bench grip, or shoulder width to focus on the triceps. The bar, wrist, and elbow should stay in line at all times. Focus on squeezing the bar and trying to pull it apart.",
     "Drive the bar up with as much force as possible. The elbows should be tucked in until lockout.",
     "Return the bar to the pins, pausing before beginning the next repetition."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Piriformis-SMR",
+   "name": "Piriformis-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit with your buttocks on top of a foam roll. Bend your knees, and then cross one leg so that the ankle is over the knee. This will be your starting position.",
+    "Shift your weight to the side of the crossed leg, rolling over the buttocks until you feel tension in your upper glute. You may assist the stretch by using one hand to pull the bent knee towards your chest. Hold this position for 10-30 seconds, and then switch sides."
    ],
    "frames": 2
   },
@@ -12057,6 +13637,26 @@
     "At the bottom, reverse the motion by pushing yourself up through elbow extension as quickly as possible. Attempt to push your upper body up until your hands leave the ground.",
     "Return to the starting position and repeat the exercise.",
     "For added difficulty, add claps into the movement while you are air borne."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Posterior_Tibialis_Stretch",
+   "name": "Posterior Tibialis Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "In a seated position, loop a belt, rope, or band around one foot. This will be your starting position.",
+    "With the leg extended and the heel off of the ground, pull on the belt so that the foot is everted, with the outside of the foot being pulled towards you. Hold for 10-20 seconds, and then switch sides."
    ],
    "frames": 2
   },
@@ -12679,6 +14279,68 @@
    "frames": 2
   },
   {
+   "id": "Pyramid",
+   "name": "Pyramid",
+   "equipment": "exercise ball",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Start off by rolling your torso forward onto the ball so your hips rest on top of the ball and become the highest point of your body.",
+    "Rest your hands and feet on the floor. Your arms and legs can be slightly bent or straight, depending on the size of the ball, your flexibility, and the length of your limbs. This also helps develop stabilizing strength in your torso and shoulders."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Quad_Stretch",
+   "name": "Quad Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lay on your side. Loop a belt, rope, or band around your top foot. Flex the knee and extend your hip, attempting to touch your glutes with your foot, and holding the belt with your hands. This will be your starting position.",
+    "With the belt being held over the shoulder or overhead, gently pull to increase the stretch in the quadriceps. Hold for 10-20 seconds, and then switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Quadriceps-SMR",
+   "name": "Quadriceps-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lay facedown on the floor with your weight supported by your hands or forearms. Place a foam roll underneath one leg on the quadriceps, and keep the foot off of the ground. Make sure to relax the leg as much as possible. This will be your starting position.",
+    "Shifting as much weight onto the leg to be stretched as is tolerable, roll over the foam from above the knee to below the hip, holding points of tension for 10-30 seconds. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Quick_Leap",
    "name": "Quick Leap",
    "equipment": "other",
@@ -12777,6 +14439,26 @@
     "Set up in a power rack with the bar on the pins. The pins should be set to the desired point; just below the knees, just above, or in the mid thigh position. Position yourself against the bar in proper deadlifting position. Your feet should be under your hips, your grip shoulder width, back arched, and hips back to engage the hamstrings. Since the weight is typically heavy, you may use a mixed grip, a hook grip, or use straps to aid in holding the weight.",
     "With your head looking forward, extend through the hips and knees, pulling the weight up and back until lockout. Be sure to pull your shoulders back as you complete the movement.",
     "Return the weight to the pins and repeat."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Rear_Leg_Raises",
+   "name": "Rear Leg Raises",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Place yourself on your hands knees on an exercise mat. Your head should be looking forward and the bend of the knees should create a 90-degree angle between the hamstrings and the calves. This will be your starting position.",
+    "Extend one leg up and behind you. The knee and hip should both extend. Repeat for 5-10 repetitions, and then switch sides."
    ],
    "frames": 2
   },
@@ -13274,6 +14956,28 @@
    "frames": 2
   },
   {
+   "id": "Rhomboids-SMR",
+   "name": "Rhomboids-SMR",
+   "equipment": "foam roll",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_THICKNESS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "Lay down with your back on the floor. Place a foam roll underneath your upper back, and cross your arms in front of you, protracting your shoulders. This will be your starting position.",
+    "Raise your hips off of the ground, placing your weight onto the foam roll. Shift your weight to one side at a time, rolling over your middle and upper back. Pause at points of tension for 10-30 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Rickshaw_Carry",
    "name": "Rickshaw Carry",
    "equipment": "other",
@@ -13581,6 +15285,30 @@
    "frames": 2
   },
   {
+   "id": "Round_The_World_Shoulder_Stretch",
+   "name": "Round The World Shoulder Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "biceps",
+    "chest"
+   ],
+   "instructions": [
+    "Stand up straight with your legs together, holding a bodybar or broomstick.",
+    "Hold the pole behind your hips with a wider than shoulder width grip. Your palms should be down and your thumbs facing out.",
+    "Slowly lift your arms up behind your head. Don't force it if it gets hard to lift further."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Rowing_Stationary",
    "name": "Rowing, Stationary",
    "equipment": "machine",
@@ -13605,6 +15333,29 @@
     "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
     "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
     "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Runners_Stretch",
+   "name": "Runner's Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "It's easiest to get into this stretch if you start standing up, put one leg behind you, and slowly lower your torso down to the floor.",
+    "Keep the front heel on the floor (if it lifts up, scoot your other leg further back).",
+    "Place your hands on either side of your front leg. To get more out of this stretch, push your butt up toward the ceiling, and then gradually lower it back toward the floor. You'll Stretch the hip flexor of the back leg and the hamstring and buttocks of the front."
    ],
    "frames": 2
   },
@@ -13711,6 +15462,29 @@
     "Take a pronated grip on a pull-up bar.",
     "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
     "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Scissor_Kick",
+   "name": "Scissor Kick",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "To begin, lie down with your back pressed against the floor or on an exercise mat (optional). Your arms should be fully extended to the sides with your palms facing down. Note: The arms should be stationary the entire time.",
+    "With a slight bend at the knees, lift your legs up so that your heels are about 6 inches off the ground. This is the starting position.",
+    "Now lift your left leg up to about a 45 degree angle while your right leg is lowered until the heel is about 2-3 inches from the ground.",
+    "Switch movements by raising your right leg up and lowering your left leg. Remember to breathe while performing this exercise.",
+    "Repeat for the recommended amount of repetitions."
    ],
    "frames": 2
   },
@@ -13884,6 +15658,30 @@
    "frames": 2
   },
   {
+   "id": "Seated_Biceps",
+   "name": "Seated Biceps",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "instructions": [
+    "Sit on the floor with your knees bent and your partner standing behind you. Extend your arms straight behind you with your palms facing each other. Your partner will hold your wrists for you. This will be the starting position.",
+    "Attempt to flex your elbows, while your partner prevents any actual movement.",
+    "After 10-20 seconds, relax your arms while your partner gently pulls your wrists up to stretch your biceps. Be sure to let your partner know when the stretch is appropriate to prevent injury or overstretching."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Seated_Cable_Rows",
    "name": "Seated Cable Rows",
    "equipment": "cable",
@@ -13955,6 +15753,31 @@
     "Slowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.",
     "Raise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Calf_Stretch",
+   "name": "Seated Calf Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "lower back"
+   ],
+   "instructions": [
+    "Sit up straight on an exercise mat.",
+    "Bend one knee and put that foot on the floor to stabilize the torso.",
+    "Straighten your other leg and flex your ankle.",
+    "Using a band, towel, or your hand if you can reach, pull the toes toward you. Hold for 10 to 20 seconds, then switch sides."
    ],
    "frames": 2
   },
@@ -14127,6 +15950,74 @@
    "frames": 2
   },
   {
+   "id": "Seated_Floor_Hamstring_Stretch",
+   "name": "Seated Floor Hamstring Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.",
+    "Lean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Front_Deltoid",
+   "name": "Seated Front Deltoid",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "instructions": [
+    "Sit upright on the floor with your legs bent, your partner standing behind you. Stick your arms straight out to your sides, with your palms facing the ground. Attempt to move them as far behind you as possible, as your assistant holds your wrists. This will be your starting position.",
+    "Keeping your elbows straight, attempt to move your arms to the front, with your partner gently restraining you to prevent any actual movement for 10-20 seconds.",
+    "Now, relax your muscles and allow your partner to gently increase the stretch on the shoulders and chest. Hold for 10 to 20 seconds."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Glute",
+   "name": "Seated Glute",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "glutes"
+   ],
+   "secondaryMuscles": [
+    "adductors"
+   ],
+   "instructions": [
+    "In a seated position with your knees bent, cross one ankle over the opposite knee. Your partner will stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+    "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+    "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Seated_Good_Mornings",
    "name": "Seated Good Mornings",
    "equipment": "barbell",
@@ -14147,6 +16038,51 @@
     "Remove the bar from the rack, creating a tight arch in your lower back. Keep your head facing forward. With your back, shoulders, and core tight, push your knees and butt out and you begin your descent. Sit back with your hips until you are seated on the box. This will be your starting position.",
     "Keeping the bar tight, bend forward at the hips as much as possible. If you set the pins to what would be parallel, you not only have a safety if you fail, but know when to stop.",
     "Pause just above the pins and reverse the motion until your torso it upright."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Hamstring",
+   "name": "Seated Hamstring",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "expert",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "In a seated position with your legs extended, have your partner stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+    "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+    "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Hamstring_and_Calf_Stretch",
+   "name": "Seated Hamstring and Calf Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "Loop a belt, rope, or band around one foot. Sit down with both legs extended . This will be your starting position.",
+    "Leaning forward slightly, pull on the belt to draw the toes of your foot back. Hold this position for 10-20 seconds and then repeat with the other leg."
    ],
    "frames": 2
   },
@@ -14292,6 +16228,28 @@
     "Lower the dumbbell as far as possible as you keep a tight grip on the dumbbell. Inhale as you perform this movement.",
     "Now curl the dumbbell as high as possible as you contract the forearms and as you exhale. Keep the contraction for a second before you lower again. Tip: The only movement should happen at the wrist.",
     "Perform for the recommended amount of repetitions, switch arms and repeat the movement."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Seated_Overhead_Stretch",
+   "name": "Seated Overhead Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit up straight on an exercise mat.",
+    "Touch the soles of your feet together with your feet six to eight inches in front of your hips.",
+    "Place one hand on the floor beside you and your other hand behind your head.",
+    "Lift your elbow to the ceiling as you incline your torso to the other side. Hold for 10 to 20 seconds, then switch sides."
    ],
    "frames": 2
   },
@@ -14464,6 +16422,28 @@
    "frames": 2
   },
   {
+   "id": "Shoulder_Circles",
+   "name": "Shoulder Circles",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "With shoulders relaxed and arms resting loosely at your sides (or in your lap if you're seated), gently roll your shoulders forward, up, back, and down.",
+    "Reverse direction. You can do this exercise alternating shoulders or both at the same time."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Shoulder_Press_-_With_Bands",
    "name": "Shoulder Press - With Bands",
    "equipment": "bands",
@@ -14483,6 +16463,46 @@
     "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles and lift them so that the hands are at shoulder height at each side.",
     "Rotate the wrists so that the palms of your hands are facing forward. Your elbows should be bent, with the upper arms and forearms in line to the torso. This is your starting position.",
     "As you exhale, lift the handles up until your arms are fully extended overhead."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Shoulder_Raise",
+   "name": "Shoulder Raise",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "lats"
+   ],
+   "instructions": [
+    "Relax your arms to your sides and raise your shoulders up toward your ears, then back down."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Shoulder_Stretch",
+   "name": "Shoulder Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Reach your left arm across your body and hold it straight."
    ],
    "frames": 2
   },
@@ -14597,6 +16617,70 @@
    "frames": 2
   },
   {
+   "id": "Side_Leg_Raises",
+   "name": "Side Leg Raises",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand next to a chair, which you may hold onto as a support. Stand on one leg. This will be your starting position.",
+    "Keeping your leg straight, raise it as far out to the side as possible, and swing it back down, allowing it to cross the opposite leg.",
+    "Repeat this swinging motion 5-10 times, increasing the range of motion as you do so."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Side_Lying_Groin_Stretch",
+   "name": "Side Lying Groin Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "adductors"
+   ],
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "instructions": [
+    "Start off by lying on your right side and bend your right knee in front of you to stabilize the torso.",
+    "Rest your head on your right hand or shoulder. Lift your left leg upward and hold it by the back of the knee (easier) or the foot (harder).",
+    "Pull your left knee in toward your left shoulder and simultaneously press your foot or knee down to the floor. To intensify this stretch, straighten your left leg. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Side_Neck_Stretch",
+   "name": "Side Neck Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "OTHER",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "neck"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Start with your shoulders relaxed, gently tilt your head towards your shoulder.",
+    "Assist stretch with a gentle pull on the side of the head."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Side_Standing_Long_Jump",
    "name": "Side Standing Long Jump",
    "equipment": null,
@@ -14674,6 +16758,49 @@
     "Now, pull your torso up while leaning to the right hand side until the bar almost touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
     "After a second of contraction, inhale as you go back to the starting position.",
     "Repeat steps 3-6 until you have performed the prescribed amount of repetitions for each side."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Side_Wrist_Pull",
+   "name": "Side Wrist Pull",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "forearms",
+    "lats"
+   ],
+   "instructions": [
+    "This stretch works best standing. Cross your left arm over the midline of your body and hold the left wrist in your right hand down at the level of your hips. Start the stretch with a bent left arm.",
+    "Slowly straighten, pull, and lift it up to shoulder height, as pictured. Feel this stretch originate in your back, not your shoulders, and don't pull too hard on the shoulders joint. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Side-Lying_Floor_Stretch",
+   "name": "Side-Lying Floor Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_WIDTH",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lats"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "First lie on your left side, bending your left knee in front of you to stabilize your torso (use your abdominal muscles as well to hold you upright).",
+    "Straighten your right leg and rest the right foot on the floor behind your left. Straighten your right arm over your head and gently pull on your right wrist to stretch the entire right side of the body. Switch sides."
    ],
    "frames": 2
   },
@@ -14995,6 +17122,31 @@
     "Stand to the side of a box with your inside foot on top of it, close to the edge.",
     "Begin by swinging the arms upward as you push through the top leg, jumping upward as high as possible. Attempt to drive the opposite knee upward.",
     "Land in the same position that you started, using your inside leg to decelerate the impact."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Sit_Squats",
+   "name": "Sit Squats",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "abductors",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Stand with your feet shoulder width apart. This will be your starting position.",
+    "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+    "Continue until you have squatted a portion of the way down, but are above parallel, and quickly reverse the motion until you return to the starting position. Repeat for 5-10 repetitions."
    ],
    "frames": 2
   },
@@ -16041,6 +18193,33 @@
    "frames": 2
   },
   {
+   "id": "Spinal_Stretch",
+   "name": "Spinal Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_THICKNESS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "lats",
+    "lower back",
+    "neck",
+    "traps"
+   ],
+   "instructions": [
+    "Sit in a chair so your back is straight and your feet planted on the floor.",
+    "Interlace your fingers behind your head, elbows out and your chin down.",
+    "Twist your upper body to one side about 3 times as far as you can. Then lean forward and twist your torso to reach your elbow to the floor on the inside of your knee.",
+    "Return to upright position and then repeat for your other side."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Split_Clean",
    "name": "Split Clean",
    "equipment": "barbell",
@@ -16182,6 +18361,30 @@
     "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
     "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.",
     "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Split_Squats",
+   "name": "Split Squats",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "quadriceps"
+   ],
+   "instructions": [
+    "Being in a standing position. Jump into a split leg position, with one leg forward and one leg back, flexing the knees and lowering your hips slightly as you do so.",
+    "As you descend, immediately reverse direction, standing back up and jumping, reversing the position of your legs. Repeat 5-10 times on each leg."
    ],
    "frames": 2
   },
@@ -16498,6 +18701,29 @@
    "frames": 2
   },
   {
+   "id": "Standing_Biceps_Stretch",
+   "name": "Standing Biceps Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "BICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "biceps"
+   ],
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "instructions": [
+    "Clasp your hands behind your back with your palms together, straighten arms and then rotate them so your palms face downward.",
+    "Raise your arms up and hold until you feel a stretch in your biceps."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Standing_Bradford_Press",
    "name": "Standing Bradford Press",
    "equipment": "barbell",
@@ -16792,6 +19018,27 @@
    "frames": 2
   },
   {
+   "id": "Standing_Elevated_Quad_Stretch",
+   "name": "Standing Elevated Quad Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Start by standing with your back about two to three feet away from a bench or step.",
+    "Lift one leg behind you and rest your foot on the step,either on your instep or the ball of your foot, whichever you find most comfortable.",
+    "Keep your supporting knee slightly bent and avoid letting that knee extend out beyond your toes. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Standing_Front_Barbell_Raise_Over_Head",
    "name": "Standing Front Barbell Raise Over Head",
    "equipment": "barbell",
@@ -16811,6 +19058,94 @@
     "Lift the barbell up until it is directly over your head while exhaling. Make sure to keep your elbows slightly bent when performing each repetition.",
     "Once you feel the contraction, begin to lower the barbell back down to the starting position as you inhale.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Gastrocnemius_Calf_Stretch",
+   "name": "Standing Gastrocnemius Calf Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "instructions": [
+    "Place your right heel on a step with your knee extended and lean forward to grab your right toe with your right hand. Your left knee should be slightly bent and your back should be straight.",
+    "Support your weight on your left leg and place your left hand on your left thigh.",
+    "Pull your right toes toward your knee until you feel a stretch in your calf."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Hamstring_and_Calf_Stretch",
+   "name": "Standing Hamstring and Calf Stretch",
+   "equipment": "other",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Being by looping a belt, band, or rope around one foot. While standing, place that foot forward.",
+    "Bend your back leg, while keeping the front one straight. Now raise the toes of your front foot off of the ground and lean forward.",
+    "Using the belt, pull on the top of the foot to increase the stretch in the calf. Hold for 10-20 seconds and repeat with the other foot."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Hip_Circles",
+   "name": "Standing Hip Circles",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "adductors"
+   ],
+   "instructions": [
+    "Begin standing on one leg, holding to a vertical support.",
+    "Raise the unsupported knee to 90 degrees. This will be your starting position.",
+    "Open the hip as far as possible, attempting to make a big circle with your knee.",
+    "Perform this movement slowly for a number of repetitions, and repeat on the other side."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Hip_Flexors",
+   "name": "Standing Hip Flexors",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "QUADS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "quadriceps"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand up straight with the spine vertical, the left foot slightly in front of the right.",
+    "Bend both knees and lift the back heel off the floor as you press the right hip forward. You can't get a thorough, deep stretch in this position, however, because it's hard to relax the hip flexor and stand on it at the same time. Switch sides."
    ],
    "frames": 2
   },
@@ -16836,6 +19171,28 @@
     "Hold the contracted position for a second as you squeeze the biceps.",
     "Slowly begin to bring the dumbbells back to the starting position as your breathe in. Remember to rotate the wrists as you lower the weight in order to switch back to a neutral grip.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Lateral_Stretch",
+   "name": "Standing Lateral Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Take a slightly wider than hip distance stance with your knees slightly bent.",
+    "Place your right hand on your right hip to support the spine.",
+    "Raise your left arm in a vertical line and place your left hand behind your head. Keep it there as you incline your torso to the right.",
+    "Keep your weight evenly distributed between both legs (don't lean into your left hip). Switch sides."
    ],
    "frames": 2
   },
@@ -17166,6 +19523,29 @@
    "frames": 2
   },
   {
+   "id": "Standing_Pelvic_Tilt",
+   "name": "Standing Pelvic Tilt",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "instructions": [
+    "Start off with your feet hip-distance apart.",
+    "Bend your knees slightly to keep them soft and springy.",
+    "You may want to move your pelvis forward and backward and back few times before holding the tailbone forward in this stretch."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Standing_Rope_Crunch",
    "name": "Standing Rope Crunch",
    "equipment": "cable",
@@ -17184,6 +19564,48 @@
     "Stand with your back to the cable tower. Take the rope with both hands over your shoulders, holding it to your upper chest. This will be your starting position.",
     "Perform the movement by flexing the spine, crunching the weight down as far as you can.",
     "Hold the peak contraction for a moment before returning to the starting position."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Soleus_And_Achilles_Stretch",
+   "name": "Standing Soleus And Achilles Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "CALVES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "calves"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand with your feet hip-distance apart, one foot slightly in front of the other.",
+    "Bend both knees, keeping your back heel on the floor. Switch sides."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Standing_Toe_Touches",
+   "name": "Standing Toe Touches",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "instructions": [
+    "Stand with some space in front and behind you.",
+    "Bend at the waist, keeping your legs straight, until you can relax and let your upper body hang down in front of you. Let your arms and hands hang down naturally. Hold for 10 to 20 seconds."
    ],
    "frames": 2
   },
@@ -17383,6 +19805,29 @@
     "Keeping the knees stationary, lower the dumbbells to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement",
     "Start bringing your torso up straight again by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Stomach_Vacuum",
+   "name": "Stomach Vacuum",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "To begin, stand straight with your feet shoulder width apart from each other. Place your hands on your hips. This is the starting position.",
+    "Now slowly inhale as much air as possible and then start to exhale as much as possible while bringing your stomach in as much as possible and hold this position. Try to visualize your navel touching your backbone.",
+    "One isometric contraction is around 20 seconds. During the 20 second hold, try to breathe normally. Then inhale and bring your stomach back to the starting position.",
+    "Once you have practiced this exercise, try to perform this exercise for longer than 20 seconds. Tip: You can work your way up to 40-60 seconds.",
+    "Repeat for the recommended amount of sets."
    ],
    "frames": 2
   },
@@ -17602,6 +20047,31 @@
     "Take a breath, and then lower your hips, looking forward with your head with your chest up. Drive through the floor, spreading your feet apart, with your weight on the back half of your feet. Extend through the hips and knees.",
     "As the bar passes through the knees, lean back and drive the hips into the bar, pulling your shoulder blades together.",
     "Return the weight to the ground by bending at the hips and controlling the weight on the way down."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Superman",
+   "name": "Superman",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "LOWER_BACK",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "lower back"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, lie straight and face down on the floor or exercise mat. Your arms should be fully extended in front of you. This is the starting position.",
+    "Simultaneously raise your arms, legs, and chest off of the floor and hold this contraction for 2 seconds. Tip: Squeeze your lower back to get the best results from this exercise. Remember to exhale during this movement. Note: When holding the contracted position, you should look like superman when he is flying.",
+    "Slowly begin to lower your arms, legs and chest back down to the starting position while inhaling.",
+    "Repeat for the recommended amount of repetitions prescribed in your program."
    ],
    "frames": 2
   },
@@ -17886,6 +20356,29 @@
    "frames": 2
   },
   {
+   "id": "The_Straddle",
+   "name": "The Straddle",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "adductors",
+    "calves"
+   ],
+   "instructions": [
+    "Begin in a seated, upright position. Start by extending your legs in front of you in a V.",
+    "With your hands on the floor, lean forward as far as possible. Hold for 10 to 20 seconds."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Thigh_Abductor",
    "name": "Thigh Abductor",
    "equipment": "machine",
@@ -17966,6 +20459,50 @@
    "frames": 2
   },
   {
+   "id": "Toe_Touchers",
+   "name": "Toe Touchers",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "To begin, lie down on the floor or an exercise mat with your back pressed against the floor. Your arms should be lying across your sides with the palms facing down.",
+    "Your legs should be touching each other. Slowly elevate your legs up in the air until they are almost perpendicular to the floor with a slight bend at the knees. Your feet should be parallel to the floor.",
+    "Move your arms so that they are fully extended at a 45 degree angle from the floor. This is the starting position.",
+    "While keeping your lower back pressed against the floor, slowly lift your torso and use your hands to try and touch your toes. Remember to exhale while perform this part of the exercise.",
+    "Slowly begin to lower your torso and arms back down to the starting position while inhaling. Remember to keep your arms straight out pointing towards your toes.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Torso_Rotation",
+   "name": "Torso Rotation",
+   "equipment": "exercise ball",
+   "equipmentType": "OTHER",
+   "category": "MOBILITY",
+   "muscleGroup": "ABS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "abdominals"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand upright holding an exercise ball with both hands. Extend your arms so the ball is straight out in front of you. This will be your starting position.",
+    "Rotate your torso to one side, keeping your eyes on the ball as you move. Now, rotate back to the opposite direction. Repeat for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Trail_Running_Walking",
    "name": "Trail Running/Walking",
    "equipment": null,
@@ -18033,6 +20570,27 @@
     "Now, while keeping your upper arms stationary, exhale and use your triceps to lift the weights until the arm is fully extended. Focus on moving the forearm.",
     "After a brief pause at the top contraction, inhale and slowly lower the dumbbells back down to the starting position.",
     "Repeat the movement for the prescribed amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Tricep_Side_Stretch",
+   "name": "Tricep Side Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "TRICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Bring right arm across your body and over your left shoulder, holding your elbow with your left hand, until you feel a stretch in your tricep. Then repeat for your other arm."
    ],
    "frames": 2
   },
@@ -18124,6 +20682,27 @@
     "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
     "After a second hold at the contracted position, bring the V-Bar slowly up to the starting point. Breathe in as you perform this step.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Triceps_Stretch",
+   "name": "Triceps Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "TRICEPS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "triceps"
+   ],
+   "secondaryMuscles": [
+    "lats"
+   ],
+   "instructions": [
+    "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
    ],
    "frames": 2
   },
@@ -18297,6 +20876,50 @@
    "frames": 2
   },
   {
+   "id": "Upper_Back_Stretch",
+   "name": "Upper Back Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "BACK_THICKNESS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "middle back"
+   ],
+   "secondaryMuscles": [
+    "middle back"
+   ],
+   "instructions": [
+    "Clasp fingers together with your thumbs pointing down, round your shoulders as you reach your hands forward."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Upper_Back-Leg_Grab",
+   "name": "Upper Back-Leg Grab",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "lower back",
+    "middle back"
+   ],
+   "instructions": [
+    "While seated, bend forward to hug your thighs from underneath with both arms.",
+    "Keep your knees together and your legs extended out as you bring your chest down to your knees. You can also stretch your middle back by pulling your back away from your knees as your hugging them."
+   ],
+   "frames": 2
+  },
+  {
    "id": "Upright_Barbell_Row",
    "name": "Upright Barbell Row",
    "equipment": "barbell",
@@ -18365,6 +20988,29 @@
     "Use your side shoulders to lift the handles as you exhale. The handles should be close to the body as you move them up. Continue to lift the handles until they nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the handles, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.",
     "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
     "Repeat for the recommended amount of repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Upward_Stretch",
+   "name": "Upward Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "SHOULDERS_FRONT",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "shoulders"
+   ],
+   "secondaryMuscles": [
+    "chest",
+    "lats"
+   ],
+   "instructions": [
+    "Extend both hands straight above your head, palms touching.",
+    "Slowly push your hands up and back, keeping your back straight."
    ],
    "frames": 2
   },
@@ -18955,6 +21601,77 @@
     "Begin by quickly raising one knee as high as you can. Do not swing your body or your legs. 3",
     "Immediately reverse the motion, returning that leg to the starting position. Simultaneously raise the opposite knee as high as possible.",
     "Continue alternating between legs until the set is complete."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Windmills",
+   "name": "Windmills",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "GLUTES",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "instructions": [
+    "Lie on your back with your arms extended out to the sides and your legs straight. This will be your starting position.",
+    "Lift one leg and quickly cross it over your body, attempting to touch the ground near the opposite hand.",
+    "Return to the starting position, and repeat with the opposite leg. Continue to alternate for 10-20 repetitions."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Worlds_Greatest_Stretch",
+   "name": "World's Greatest Stretch",
+   "equipment": null,
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "HAMSTRINGS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "intermediate",
+   "primaryMuscles": [
+    "hamstrings"
+   ],
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "quadriceps"
+   ],
+   "instructions": [
+    "This is a three-part stretch. Begin by lunging forward, with your front foot flat on the ground and on the toes of your back foot. With your knees bent, squat down until your knee is almost touching the ground. Keep your torso erect, and hold this position for 10-20 seconds.",
+    "Now, place the arm on the same side as your front leg on the ground, with the elbow next to the foot. Your other hand should be placed on the ground, parallel to your lead leg, to help support you during this portion of the stretch.",
+    "After 10-20 seconds, place your hands on either side of your front foot. Raise the toes of the front foot off of the ground, and straighten your leg. You may need to reposition your rear leg to do so. Hold for 10-20 seconds, and then repeat the entire sequence for the other side."
+   ],
+   "frames": 2
+  },
+  {
+   "id": "Wrist_Circles",
+   "name": "Wrist Circles",
+   "equipment": "body only",
+   "equipmentType": "BODYWEIGHT",
+   "category": "MOBILITY",
+   "muscleGroup": "FOREARMS",
+   "usesBodyweight": false,
+   "defaultRestSec": 15,
+   "level": "beginner",
+   "primaryMuscles": [
+    "forearms"
+   ],
+   "secondaryMuscles": [],
+   "instructions": [
+    "Start by standing straight with your feet being shoulder width apart from each other. Elevate your arms to the side of you until they are fully extended and parallel to the floor at a height that is evenly aligned with your shoulders. Tip: Your torso and arms should form the letter \"T: Your palms should be facing down. This is the starting position.",
+    "Keeping your entire body stationary except for the wrists, begin to rotate both wrists forward in a circular motion. Tip: Pretend that you are trying to draw circles by using your hands as the brush. Breathe normally as you perform this exercise.",
+    "Repeat for the recommended amount of repetitions."
    ],
    "frames": 2
   },
