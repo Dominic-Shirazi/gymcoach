@@ -120,6 +120,8 @@ export const programs = {
     cardioDuration: 'Czas (min)',
     cardioDistance: 'Dystans ({unit}, opcjonalnie)',
     cardioDurationError: 'Podaj czas w minutach, maksymalnie 1440.',
+    holdSeconds: 'Utrzymanie (sekundy)',
+    holdSecondsError: 'Podaj czas utrzymania od {min} do {max} sekund.',
     cardioDistanceError: 'Podaj dystans do {max} {unit} lub zostaw pole puste.',
     cardioNoTarget: 'Cardio - brak ustawionego celu',
   },

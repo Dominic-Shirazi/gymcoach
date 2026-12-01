@@ -1,7 +1,7 @@
 import type { Exercise, Prisma, SessionExercise } from '@/lib/prisma-client';
 import { db } from '@/lib/db';
 import { ApiError } from '@/lib/api';
-import { isCardioExercise } from '@/lib/cardio-target';
+import { isTimedExercise } from '@/lib/cardio-target';
 import { addedExerciseTargets, toRunnerExercises, type RunnerExercise } from '@/lib/freestyle';
 
 // The exercise list of one session, and the changes a lifter makes to it while
@@ -155,7 +155,7 @@ function swappedFields(
   exercise: Exercise,
   sent?: Targets,
 ) {
-  const sameKind = isCardioExercise(row.exercise) === isCardioExercise(exercise);
+  const sameKind = isTimedExercise(row.exercise) === isTimedExercise(exercise);
   const targets = sent
     ? sent
     : sameKind
@@ -167,7 +167,7 @@ function swappedFields(
           restSec: row.restSec,
         }
       : addedExerciseTargets(exercise);
-  const cardio = isCardioExercise(exercise);
+  const cardio = isTimedExercise(exercise);
   return {
     exerciseId: exercise.id,
     targetSets: targets.targetSets,

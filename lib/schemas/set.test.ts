@@ -115,4 +115,11 @@ describe('validateSetForCategory', () => {
     expect(validateSetForCategory('CARDIO', { durationSec: 750 })).toBeNull();
     expect(validateSetForCategory('CARDIO', { durationSec: 750, distanceM: 2500 })).toBeNull();
   });
+
+  it('takes a timed hold (MOBILITY) as a duration only', () => {
+    expect(validateSetForCategory('MOBILITY', { durationSec: 30 })).toBeNull();
+    expect(validateSetForCategory('MOBILITY', {})).toMatch(/duration/i);
+    expect(validateSetForCategory('MOBILITY', { durationSec: 30, distanceM: 10 })).toMatch(/duration only/i);
+    expect(validateSetForCategory('MOBILITY', { durationSec: 30, avgHr: 90 })).toMatch(/duration only/i);
+  });
 });

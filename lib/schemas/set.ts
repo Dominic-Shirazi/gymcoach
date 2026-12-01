@@ -67,7 +67,8 @@ export type SetUpdateInput = z.infer<typeof setUpdateSchema>;
 
 // Cross-field rule the schema alone cannot express: duration/distance are
 // accepted only on CARDIO exercises (so strength data stays clean), and a
-// cardio set requires a duration. Returns an error message or null when valid.
+// cardio set requires a duration. A MOBILITY set is a timed hold: a duration,
+// nothing else. Returns an error message or null when valid.
 export function validateSetForCategory(
   category: ExerciseCategory,
   data: Pick<SetInput, 'durationSec' | 'distanceM' | 'avgHr' | 'maxHr'>,
@@ -75,6 +76,13 @@ export function validateSetForCategory(
   if (category === 'CARDIO') {
     if (data.durationSec == null) {
       return 'A cardio set requires a duration.';
+    }
+    return null;
+  }
+  if (category === 'MOBILITY') {
+    if (data.durationSec == null) return 'A hold requires a duration.';
+    if (data.distanceM != null || data.avgHr != null || data.maxHr != null) {
+      return 'A hold takes a duration only.';
     }
     return null;
   }

@@ -1,3 +1,4 @@
+import { TIMED_CATEGORIES } from '@/lib/cardio-target';
 import { db } from './db';
 import { createTranslator } from 'next-intl';
 import { applyBodyweight, exerciseProgress, isStalled, isoWeekStart } from './stats';
@@ -178,7 +179,7 @@ export async function getHomeInsight(
       isWarmup: false,
       completedAt: { gte: since },
       session: { userId },
-      exercise: { category: { not: 'CARDIO' } },
+      exercise: { category: { notIn: [...TIMED_CATEGORIES] } },
     },
     orderBy: { completedAt: 'asc' },
     select: {
@@ -255,7 +256,7 @@ export async function getHomeInsight(
       where: {
         isWarmup: false,
         session: { userId },
-        exercise: { category: { not: 'CARDIO' } },
+        exercise: { category: { notIn: [...TIMED_CATEGORIES] } },
       },
       orderBy: { session: { startedAt: 'asc' } },
       select: {

@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { isTimedCategory } from '@/lib/cardio-target';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { db } from '@/lib/db';
@@ -626,7 +627,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
     {
       title: 'Search the exercise library',
       description:
-        "Searches the free-exercise-db library (about 750 exercises, public domain; stretches left out) that the trainee can add to their catalog with add_library_exercise. Filters: words of the name, muscleGroup, category, equipmentType, the dataset's own equipment tag (kettlebells, bands, medicine ball, exercise ball, other...), and fitsActiveGym to keep only what the active gym's equipment allows. Each hit says inCatalog (the trainee's exerciseId when they already have it). Beginner exercises first.",
+        "Searches the free-exercise-db library (about 870 exercises, public domain; stretches are category MOBILITY, logged as timed holds) that the trainee can add to their catalog with add_library_exercise. Filters: words of the name, muscleGroup, category, equipmentType, the dataset's own equipment tag (kettlebells, bands, medicine ball, exercise ball, other...), and fitsActiveGym to keep only what the active gym's equipment allows. Each hit says inCatalog (the trainee's exerciseId when they already have it). Beginner exercises first.",
       inputSchema: {
         query: z.string().trim().max(80).optional(),
         muscleGroup: z.enum(muscleGroupValues).optional(),
@@ -1248,7 +1249,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
     {
       title: 'Log a set',
       description:
-        "Logs a completed set on the current exercise (or programExerciseId) as the trainee reported it, then returns the new state. Strength: weight (trainee's unit) and reps, optional rir. Cardio: durationSec, optional distanceM. Never invent values the trainee did not give.",
+        "Logs a completed set on the current exercise (or programExerciseId) as the trainee reported it, then returns the new state. Strength: weight (trainee's unit) and reps, optional rir. Cardio: durationSec, optional distanceM. Mobility (a timed hold such as a stretch): durationSec of the hold, one set per hold. Never invent values the trainee did not give.",
       inputSchema: {
         sessionId: sessionIdSchema,
         programExerciseId: programExerciseIdSchema,
@@ -1272,7 +1273,8 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
       requireWrite(principal);
       const state = await liveState(sessionId);
       const row = liveRow(state, programExerciseId);
-      const isCardio = row.category === 'CARDIO';
+      const isCardio = isTimedCategory(row.category);
+      const hold = row.category === 'MOBILITY';
       if (!isCardio && (input.weight == null || input.reps == null)) {
         throw new Error('A strength set needs weight and reps.');
       }
@@ -1285,7 +1287,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         reps: isCardio ? 1 : input.reps,
         rir: isCardio ? null : (input.rir ?? null),
         durationSec: isCardio ? (input.durationSec ?? null) : null,
-        distanceM: isCardio ? (input.distanceM ?? null) : null,
+        distanceM: isCardio && !hold ? (input.distanceM ?? null) : null,
         isWarmup: input.isWarmup ?? false,
         isDropSet: input.isDropSet ?? false,
         notes: input.notes ?? null,
@@ -1323,7 +1325,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
       const unit = await liveUnit();
       const { parsed, providerError } = await aiParseSetWithFailure(text, {
         exerciseName: row.name,
-        kind: row.category === 'CARDIO' ? 'cardio' : 'strength',
+        kind: isTimedCategory(row.category) ? 'cardio' : 'strength',
         unit,
       });
       if (providerError) {
@@ -1346,8 +1348,10 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
               weight: 0,
               reps: 1,
               durationSec: parsed.durationSec,
-              distanceM: parsed.distanceM ?? null,
-              avgHr: parsed.avgHr ?? null,
+              // A hold (MOBILITY) is a duration only.
+              ...(row.category === 'MOBILITY'
+                ? {}
+                : { distanceM: parsed.distanceM ?? null, avgHr: parsed.avgHr ?? null }),
             }),
         notes: text,
       });

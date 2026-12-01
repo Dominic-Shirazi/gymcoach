@@ -189,7 +189,7 @@ function resolveReturnMode(
   exerciseGapDays: number | null,
   muscleGapDays: number | null,
 ): ReturnMode {
-  if (category === 'CARDIO') return 'normal';
+  if (category === 'CARDIO' || category === 'MOBILITY') return 'normal';
   // No exercise history is not evidence of a break. A newly introduced
   // movement stays on normal upstream progression even if the same muscle
   // has older history from other exercises.

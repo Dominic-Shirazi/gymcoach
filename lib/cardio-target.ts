@@ -30,10 +30,20 @@ export interface CardioTargetFields {
   targetDistanceM?: number | null;
 }
 
-// True when the exercise is prescribed and logged as cardio: the same test
-// the live session uses to swap weight and reps for duration and distance.
-export function isCardioExercise(exercise: { category: ExerciseCategory }): boolean {
-  return exercise.category === 'CARDIO';
+// Categories prescribed and logged by time instead of weight and reps:
+// cardio, and timed holds such as stretches (MOBILITY). A hold has no
+// distance and is not conditioning, so the cardio stats leave it out.
+export const TIMED_CATEGORIES = ['CARDIO', 'MOBILITY'] as const satisfies readonly ExerciseCategory[];
+
+export function isTimedCategory(category: ExerciseCategory): boolean {
+  return category === 'CARDIO' || category === 'MOBILITY';
+}
+
+// True when the exercise is prescribed and logged by time: the same test
+// the live session uses to swap weight and reps for duration (and distance
+// on cardio).
+export function isTimedExercise(exercise: { category: ExerciseCategory }): boolean {
+  return isTimedCategory(exercise.category);
 }
 
 // True when the row carries a usable cardio target (a duration).
@@ -224,7 +234,7 @@ export function coachCardioTarget(
   exercise: { category: ExerciseCategory },
   target: CardioTargetFields,
 ): { targetDurationMin?: number; targetDistanceKm?: number } {
-  if (!isCardioExercise(exercise) || !hasCardioTarget(target)) return {};
+  if (!isTimedExercise(exercise) || !hasCardioTarget(target)) return {};
   return {
     targetDurationMin: +(target.targetDurationSec! / 60).toFixed(1),
     ...(target.targetDistanceM != null && target.targetDistanceM > 0

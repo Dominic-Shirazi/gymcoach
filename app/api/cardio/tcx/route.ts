@@ -27,7 +27,8 @@ export async function GET(req: Request) {
         id: true,
         startedAt: true,
         sets: {
-          where: { durationSec: { not: null } },
+          // Timed holds (MOBILITY) are not part of the activity.
+          where: { durationSec: { not: null }, exercise: { category: { not: 'MOBILITY' } } },
           orderBy: { setNumber: 'asc' },
           select: {
             durationSec: true,

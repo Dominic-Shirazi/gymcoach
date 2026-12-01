@@ -25,6 +25,12 @@ describe('estimateMinutes', () => {
     ).toBe(Math.ceil((3 * 135 + 2 * 105 + 600) / 60));
   });
 
+  it('counts a timed hold as its sets of hold plus rest', () => {
+    expect(
+      estimateMinutes([{ targetSets: 2, restSec: 15, targetDurationSec: 30, exercise: { category: 'MOBILITY' } }]),
+    ).toBe(Math.ceil((2 * 45) / 60));
+  });
+
   it('is 0 for an empty workout', () => {
     expect(estimateMinutes([])).toBe(0);
   });

@@ -532,6 +532,39 @@ describe('GymCoach MCP live session', () => {
     expect(ambiguous.candidates.sort()).toEqual(['Cable fly high', 'Cable fly low']);
   });
 
+  it('logs a stretch from the library as timed holds, kept out of conditioning', async () => {
+    const { user, workout } = await seed('mcp-live-hold@test.dev');
+    const client = await connect(user.id);
+    const added = (await call(client, 'add_library_exercise', { confirmed: true, libraryId: '90_90_Hamstring' })) as unknown as {
+      exercise: { id: string; category: string; defaultRestSec: number };
+    };
+    expect(added.exercise).toMatchObject({ category: 'MOBILITY', defaultRestSec: 15 });
+    await db.programExercise.create({
+      data: {
+        workoutId: workout.id,
+        exerciseId: added.exercise.id,
+        order: 2,
+        targetSets: 2,
+        targetRepsMin: 1,
+        targetRepsMax: 1,
+        targetRIR: 0,
+        restSec: 15,
+        targetDurationSec: 30,
+      },
+    });
+    await call(client, 'start_session', { workoutId: workout.id });
+    await call(client, 'skip_exercise', {});
+    await call(client, 'skip_exercise', {});
+    type Live = { nextSet: { exerciseName: string; durationSec: number | null } | null };
+    const before = (await call(client, 'get_session_state')) as unknown as Live;
+    expect(before.nextSet).toMatchObject({ exerciseName: '90/90 Hamstring', durationSec: 30 });
+
+    // A hold is a duration: a distance said with it is not kept.
+    await call(client, 'log_set', { durationSec: 30, distanceM: 5 });
+    const set = await db.set.findFirstOrThrow({ where: { exerciseId: added.exercise.id } });
+    expect(set).toMatchObject({ durationSec: 30, distanceM: null, reps: 1, weight: 0 });
+  });
+
   it('refuses a strength set without weight and reps instead of inventing them', async () => {
     const { user, workout } = await seed('mcp-live-partial@test.dev');
     const client = await connect(user.id);

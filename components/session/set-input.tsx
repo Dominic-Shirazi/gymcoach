@@ -31,6 +31,7 @@ import {
   cardioTargetLoggerInputs,
   distanceMToInput,
   distanceUnitLabel,
+  isTimedCategory,
   maxTargetDistance,
 } from '@/lib/cardio-target';
 import { useDistanceUnit } from '@/components/shared/distance-unit-provider';
@@ -300,7 +301,9 @@ export function SetInput({
   // Cardio mode (issue #133): the logger swaps weight/reps for duration and
   // optional distance. The set is stored with weight = 0 / reps = 1 (the API
   // normalizes them too) and the UI never shows those fields for CARDIO.
-  const isCardio = programExercise.exercise.category === 'CARDIO';
+  const isCardio = isTimedCategory(programExercise.exercise.category);
+  // A timed hold (MOBILITY) is logged by its duration alone.
+  const isHold = programExercise.exercise.category === 'MOBILITY';
   const durationSec = parseDurationToSec(form.durationInput);
   const durationInvalid = form.durationInput.trim() !== '' && durationSec === null;
   const distanceValue = parseFloat(form.distanceInput);
@@ -334,7 +337,7 @@ export function SetInput({
             reps: 1,
             rir: null,
             durationSec: durationSec!,
-            distanceM,
+            distanceM: isHold ? null : distanceM,
             isWarmup: false,
             isDropSet: false,
             notes: form.notes.trim() || null,
@@ -469,8 +472,8 @@ export function SetInput({
               )}
             </div>
 
-            {/* Distance (optional) */}
-            <div className="space-y-1">
+            {/* Distance (optional; a hold has none) */}
+            <div className={isHold ? 'hidden' : 'space-y-1'}>
               <Label
                 htmlFor="cardio-distance"
                 className="text-xs uppercase tracking-wide text-muted-foreground"
@@ -716,7 +719,7 @@ function computeInitial(
   // target (issue #558) the way strength inputs start from their targets,
   // otherwise leave the inputs empty. The weight/reps machinery below is
   // strength-only.
-  if (pe.exercise.category === 'CARDIO') {
+  if (isTimedCategory(pe.exercise.category)) {
     const lastCardio = existingSets.filter((s) => s.durationSec != null).at(-1);
     const fromTarget = cardioTargetLoggerInputs(pe, distanceUnit);
     return {

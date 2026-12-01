@@ -17,6 +17,7 @@ import { formatCardioSet, formatPace, formatSpeed, type DistanceUnit } from '@/l
 import { useDistanceUnit } from '@/components/shared/distance-unit-provider';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import { blockIndexByRow, occurrenceCounts, rowBlockKey, setBlockKey } from '@/lib/exercise-blocks';
+import { isTimedCategory } from '@/lib/cardio-target';
 
 // Prior (previous-session) non-warmup sets per exerciseId, used as the PR
 // baseline. Same source as the in-session badge (getLastPerformances): a PR
@@ -131,7 +132,7 @@ export function SessionSummary({
     const key = rowBlockKey(pe, rowBlocks);
     const exoSets = sets.filter((s) => setBlockKey(s, occurrences) === key && !s.isWarmup);
     const targetSets = pe.targetSets;
-    const isCardio = pe.exercise.category === 'CARDIO';
+    const isCardio = isTimedCategory(pe.exercise.category);
     return {
       pe,
       doneSets: exoSets.length,

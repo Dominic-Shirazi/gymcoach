@@ -94,6 +94,7 @@ export const exercises = {
     compound: 'Polyarticulaire',
     isolation: 'Isolation',
     cardio: 'Cardio',
+    mobility: 'Mobilité',
   },
   equipmentTypes: {
     dumbbell: 'Haltères',

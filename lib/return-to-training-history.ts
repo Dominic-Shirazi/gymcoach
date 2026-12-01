@@ -1,3 +1,4 @@
+import { TIMED_CATEGORIES } from '@/lib/cardio-target';
 import type {
   Exercise,
   Gym,
@@ -195,7 +196,7 @@ export async function getReturnToTrainingRecommendations({
             reps: { gt: 0 },
             completedAt: { lt: now },
             session: { userId, finishedAt: { not: null }, ...excludedSession },
-            exercise: { muscleGroup, category: { not: 'CARDIO' } },
+            exercise: { muscleGroup, category: { notIn: [...TIMED_CATEGORIES] } },
           },
           orderBy: { completedAt: 'desc' },
           select: { session: { select: { startedAt: true } } },
@@ -212,7 +213,7 @@ export async function getReturnToTrainingRecommendations({
         session: { userId, finishedAt: { not: null }, ...excludedSession },
         exercise: {
           muscleGroup: { in: muscleGroups },
-          category: { not: 'CARDIO' },
+          category: { notIn: [...TIMED_CATEGORIES] },
         },
       },
       select: {

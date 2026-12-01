@@ -22,7 +22,7 @@ import type { SerializedLastPerformance } from './session-runner';
 import { useExerciseName } from '@/components/shared/use-exercise-name';
 import type { GymLoadConstraints } from '@/lib/gym-loads';
 import { ExerciseMediaDialog } from '@/components/exercises/exercise-media-dialog';
-import { formatCardioTarget } from '@/lib/cardio-target';
+import { formatCardioTarget, isTimedCategory } from '@/lib/cardio-target';
 
 // Last-session reference line for a cardio exercise (issue #176): duration and
 // distance via the shared cardio formatter, with average heart rate appended
@@ -87,7 +87,7 @@ export function ExerciseCard({
   // Cardio exercises (issue #133) are duration/distance based: the weight x
   // reps targets, load suggestion and last-performance load make no sense for
   // them, so those blocks are hidden.
-  const isCardio = exo.category === 'CARDIO';
+  const isCardio = isTimedCategory(exo.category);
   // Cardio target of the workout row (issue #558): shown instead of the set
   // count when the program prescribes a duration (and distance).
   const distanceUnit = useDistanceUnit();

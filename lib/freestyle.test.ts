@@ -68,6 +68,17 @@ describe('addedExerciseTargets (issue #388)', () => {
       restSec: 60,
     });
   });
+
+  it('gives a timed hold two holds', () => {
+    expect(addedExerciseTargets({ id: 'hamstring', category: 'MOBILITY', defaultRestSec: 15 })).toEqual({
+      exerciseId: 'hamstring',
+      targetSets: 2,
+      targetRepsMin: 1,
+      targetRepsMax: 1,
+      targetRIR: 0,
+      restSec: 15,
+    });
+  });
 });
 
 describe('toRunnerExercises (issue #388)', () => {

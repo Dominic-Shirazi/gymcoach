@@ -1,4 +1,4 @@
-import type { Set } from '@/lib/prisma-client';
+import type { ExerciseCategory, Set } from '@/lib/prisma-client';
 import { isCardioSet } from '@/lib/cardio';
 
 // ============================================================
@@ -482,6 +482,8 @@ export function weeklyConditioning(
     isWarmup: boolean;
     sessionId: string;
     sessionStartedAt: Date;
+    // A MOBILITY set is a timed hold, not conditioning.
+    category?: ExerciseCategory | null;
   }[],
   options: { windowWeeks?: number; now?: Date } = {},
 ): ConditioningWeekPoint[] {
@@ -495,7 +497,7 @@ export function weeklyConditioning(
   }
   const byWeek = new Map<string, Bucket>();
   for (const s of sets) {
-    if (s.isWarmup || !isCardioSet(s)) continue;
+    if (s.isWarmup || !isCardioSet(s) || s.category === 'MOBILITY') continue;
     const key = isoWeekKey(s.sessionStartedAt);
     let bucket = byWeek.get(key);
     if (!bucket) {
@@ -562,6 +564,7 @@ export function dailyConditioning(
     maxHr?: number | null;
     isWarmup: boolean;
     sessionStartedAt: Date;
+    category?: ExerciseCategory | null;
   }[],
   options: { now?: Date } = {},
 ): ConditioningDayPoint[] {
@@ -572,7 +575,7 @@ export function dailyConditioning(
 
   const byDay = new Map<string, HeartRateBucket & { seconds: number; meters: number }>();
   for (const s of sets) {
-    if (s.isWarmup || !isCardioSet(s)) continue;
+    if (s.isWarmup || !isCardioSet(s) || s.category === 'MOBILITY') continue;
     if (s.sessionStartedAt < weekStart || s.sessionStartedAt >= weekEnd) continue;
     const day = s.sessionStartedAt.toISOString().slice(0, 10);
     let bucket = byDay.get(day);

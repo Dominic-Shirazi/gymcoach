@@ -93,6 +93,7 @@ export const exercises = {
     compound: 'Базовое',
     isolation: 'Изолирующее',
     cardio: 'Кардио',
+    mobility: 'Мобильность',
   },
   equipmentTypes: {
     dumbbell: 'Гантели',

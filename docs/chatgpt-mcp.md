@@ -64,7 +64,7 @@ Read tools:
 - `get_exercise_guide` (how to do one exercise: the trainee's notes, and for
   exercises in the built-in picture set the free-exercise-db steps, primary and
   secondary muscles and two picture frames; `approximate` marks a close variant)
-- `search_exercise_library` (about 750 free-exercise-db exercises the trainee can
+- `search_exercise_library` (about 870 free-exercise-db exercises, stretches as MOBILITY holds, the trainee can
   add: filter by name, muscle group, category, equipment type or the dataset's
   equipment tag such as `kettlebells` or `bands`; `fitsActiveGym` keeps what the
   active gym's equipment allows; `inCatalog` gives the exerciseId when already added)

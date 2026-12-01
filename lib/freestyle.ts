@@ -10,12 +10,14 @@ export type FreestyleRow = SessionExercise & { exercise: Exercise };
 export type RunnerExercise = ProgramExercise & { exercise: Exercise };
 
 // Targets for an exercise added while training. Cardio follows the repo rule:
-// one continuous effort is one set, logged as duration and distance.
+// one continuous effort is one set, logged as duration and distance. A timed
+// hold (MOBILITY) is two holds, one set each, logged as a duration.
 export function addedExerciseTargets(exercise: Pick<Exercise, 'id' | 'category' | 'defaultRestSec'>) {
-  const cardio = exercise.category === 'CARDIO';
+  const hold = exercise.category === 'MOBILITY';
+  const cardio = exercise.category === 'CARDIO' || hold;
   return {
     exerciseId: exercise.id,
-    targetSets: cardio ? 1 : 4,
+    targetSets: hold ? 2 : cardio ? 1 : 4,
     targetRepsMin: cardio ? 1 : 8,
     targetRepsMax: cardio ? 1 : 12,
     targetRIR: cardio ? 0 : 2,

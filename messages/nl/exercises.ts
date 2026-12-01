@@ -96,6 +96,7 @@ export const exercises = {
     compound: 'Samengesteld',
     isolation: 'Isolatie',
     cardio: 'Cardio',
+    mobility: 'Mobiliteit',
   },
   equipmentTypes: {
     dumbbell: 'Dumbbells',

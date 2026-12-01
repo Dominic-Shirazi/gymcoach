@@ -694,6 +694,16 @@ describe('weeklyConditioning (issue #135)', () => {
     expect(current.sessions).toBe(2);
   });
 
+  it('leaves timed holds (MOBILITY) out of conditioning', () => {
+    const points = weeklyConditioning(
+      [run(), run({ sessionId: 's2', durationSec: 60, distanceM: null, category: 'MOBILITY' })],
+      { windowWeeks: 1, now: NOW },
+    );
+    expect(points[0]!.minutes).toBe(30);
+    expect(points[0]!.sessions).toBe(1);
+    expect(dailyConditioning([run({ category: 'MOBILITY' })], { now: NOW })).toEqual([]);
+  });
+
   it('handles duration-only sets (distance stays 0)', () => {
     const points = weeklyConditioning([run({ distanceM: null })], {
       windowWeeks: 1,

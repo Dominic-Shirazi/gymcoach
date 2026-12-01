@@ -14,7 +14,7 @@ if (!process.argv[2] || !fs.existsSync(file)) throw new Error('Pass the path to 
 
 const commit = execFileSync('git', ['-C', sourceRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const dataset = JSON.parse(fs.readFileSync(file, 'utf8')) as DatasetExercise[];
-const exercises = dataset.flatMap((x) => toLibraryExercise(x) ?? []).sort((a, b) => a.name.localeCompare(b.name));
+const exercises = dataset.map(toLibraryExercise).sort((a, b) => a.name.localeCompare(b.name));
 
 fs.writeFileSync(
   'data/exercise-library.json',
@@ -33,4 +33,4 @@ fs.writeFileSync(
     1,
   )}\n`,
 );
-console.log(`Wrote ${exercises.length} of ${dataset.length} exercises (stretches left out) from ${commit}.`);
+console.log(`Wrote ${exercises.length} of ${dataset.length} exercises from ${commit}.`);

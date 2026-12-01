@@ -248,6 +248,10 @@ enum ExerciseCategory {
   // distanceM optional) and store reps = 1 / weight = 0 to keep the existing
   // NOT NULL columns untouched. They are excluded from tonnage/e1RM/PR math.
   CARDIO
+  // Stretches and other timed holds: a set is one hold, logged like a cardio
+  // set (durationSec required, reps = 1, weight = 0) without a distance. Not
+  // conditioning: the cardio stats leave it out, as tonnage and e1RM do.
+  MOBILITY
 }
 
 model Program {

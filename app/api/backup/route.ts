@@ -856,7 +856,8 @@ export async function POST(req: Request) {
             },
           });
           exerciseIdByName.set(e.name, created.id);
-          if (e.category === 'CARDIO') cardioExerciseNames.add(e.name);
+          // Cardio and timed holds keep their target duration.
+          if (e.category === 'CARDIO' || e.category === 'MOBILITY') cardioExerciseNames.add(e.name);
         }
 
         // 4. Saved gyms are recreated after exercises so per-exercise

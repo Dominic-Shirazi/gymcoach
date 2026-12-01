@@ -68,7 +68,7 @@ interface RecommendationInput {
 export function defaultIntraSetConfig(
   exercise: Pick<Exercise, 'category' | 'muscleGroup' | 'usesBodyweight'>,
 ): Omit<IntraSetConfig, 'mode'> {
-  if (exercise.category === 'CARDIO') {
+  if (exercise.category === 'CARDIO' || exercise.category === 'MOBILITY') {
     return { fatigueRate: MIN_FATIGUE_RATE, loadAdjustmentPct: 2.5 };
   }
 
@@ -121,7 +121,9 @@ export function recommendNextIntraSet({
   maxWeight = null,
   loadConstraints,
 }: RecommendationInput): IntraSetRecommendation | null {
-  if (programExercise.exercise.category === 'CARDIO') return null;
+  if (programExercise.exercise.category === 'CARDIO' || programExercise.exercise.category === 'MOBILITY') {
+    return null;
+  }
 
   const workingSets = completedSets.filter((set) => !set.isWarmup && !set.isDropSet);
   const lastSet = workingSets.at(-1);

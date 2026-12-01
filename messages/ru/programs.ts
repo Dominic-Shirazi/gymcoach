@@ -118,6 +118,8 @@ export const programs = {
     cardioDuration: 'Длительность (мин)',
     cardioDistance: 'Дистанция ({unit}, необязательно)',
     cardioDurationError: 'Введите длительность в минутах, не более 1440.',
+    holdSeconds: 'Удержание (секунды)',
+    holdSecondsError: 'Введите удержание от {min} до {max} секунд.',
     cardioDistanceError: 'Введите дистанцию до {max} {unit} или оставьте поле пустым.',
     cardioNoTarget: 'Кардио - цель не задана',
   },

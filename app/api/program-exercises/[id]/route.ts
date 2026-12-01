@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { programExerciseInputSchema } from '@/lib/schemas/program-exercise';
 import { ApiError, handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
-import { isCardioExercise } from '@/lib/cardio-target';
+import { isTimedExercise } from '@/lib/cardio-target';
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -40,9 +40,12 @@ export async function PUT(req: Request, props: Params) {
     // was replaced by a strength one). On a cardio exercise an absent field
     // is left unchanged, null clears it, and a distance needs a duration:
     // the one sent, or the one already stored.
-    const cardio = isCardioExercise(exercise);
+    const cardio = isTimedExercise(exercise);
     if (!cardio && (data.targetDurationSec != null || data.targetDistanceM != null)) {
       throw new ApiError(400, 'Only a cardio exercise takes a duration or distance target.');
+    }
+    if (exercise.category === 'MOBILITY' && data.targetDistanceM != null) {
+      throw new ApiError(400, 'A hold takes a duration target only.');
     }
     const nextDurationSec =
       data.targetDurationSec !== undefined ? data.targetDurationSec : owned.targetDurationSec;

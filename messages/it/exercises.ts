@@ -95,6 +95,7 @@ export const exercises = {
     compound: 'Multiarticolare',
     isolation: 'Isolamento',
     cardio: 'Cardio',
+    mobility: 'Mobilità',
   },
   equipmentTypes: {
     dumbbell: 'Manubri',

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isTimedCategory } from '@/lib/cardio-target';
 import { notFound } from 'next/navigation';
 import { getFormatter, getLocale, getTimeZone, getTranslations } from 'next-intl/server';
 import { ArrowLeft, Calendar, Clock, Download, Dumbbell } from 'lucide-react';
@@ -182,7 +183,7 @@ export default async function HistorySessionPage(props: Params) {
               return [
                 {
                   name: getExerciseDisplayName(entry.exercise.name, locale),
-                  isCardio: entry.exercise.category === 'CARDIO',
+                  isCardio: isTimedCategory(entry.exercise.category),
                   usesBodyweight: entry.exercise.usesBodyweight,
                   sets: entry.sets,
                 },
@@ -228,7 +229,7 @@ export default async function HistorySessionPage(props: Params) {
                 {
                   id: entry.exercise.id,
                   name: getExerciseDisplayName(entry.exercise.name, locale),
-                  isCardio: entry.exercise.category === 'CARDIO',
+                  isCardio: isTimedCategory(entry.exercise.category),
                   usesBodyweight: entry.exercise.usesBodyweight,
                   sets: entry.sets.map((s) => ({
                     weight: s.weight,
@@ -405,7 +406,7 @@ export default async function HistorySessionPage(props: Params) {
             {exerciseOrder.map((exerciseId) => {
               const entry = setsByExercise.get(exerciseId);
               if (!entry) return null;
-              const isCardio = entry.exercise.category === 'CARDIO';
+              const isCardio = isTimedCategory(entry.exercise.category);
               const enrichedExoSets = applyBodyweight(
                 entry.sets.map((s) => ({
                   weight: s.weight,

@@ -3,7 +3,7 @@ import { db } from '@/lib/db';
 import { programExerciseInputSchema } from '@/lib/schemas/program-exercise';
 import { ApiError, handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
 import { defaultIntraSetConfig } from '@/lib/intra-set-autoregulation';
-import { isCardioExercise } from '@/lib/cardio-target';
+import { isTimedExercise } from '@/lib/cardio-target';
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -37,8 +37,11 @@ export async function POST(req: Request, props: Params) {
     // Cardio target (issue #558): only a CARDIO exercise is prescribed by
     // duration and distance, and a distance needs a duration next to it.
     const hasTargetInput = data.targetDurationSec != null || data.targetDistanceM != null;
-    if (hasTargetInput && !isCardioExercise(exercise)) {
+    if (hasTargetInput && !isTimedExercise(exercise)) {
       throw new ApiError(400, 'Only a cardio exercise takes a duration or distance target.');
+    }
+    if (exercise.category === 'MOBILITY' && data.targetDistanceM != null) {
+      throw new ApiError(400, 'A hold takes a duration target only.');
     }
     if (data.targetDistanceM != null && data.targetDurationSec == null) {
       throw new ApiError(400, 'A distance target needs a duration target.');

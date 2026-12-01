@@ -12,6 +12,7 @@ import { useExerciseName } from '@/components/shared/use-exercise-name';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { isTimedCategory } from '@/lib/cardio-target';
 
 type SessionProgramExercise = ProgramExercise & { exercise: Exercise };
 // The catalog fields this menu reads. The session page selects exactly these,
@@ -49,7 +50,7 @@ function replacementPayload(
   exercise: SessionCatalogExercise,
 ) {
   const sameKind =
-    (programExercise.exercise.category === 'CARDIO') === (exercise.category === 'CARDIO');
+    isTimedCategory(programExercise.exercise.category) === isTimedCategory(exercise.category);
   return sameKind
     ? {
         exerciseId: exercise.id,

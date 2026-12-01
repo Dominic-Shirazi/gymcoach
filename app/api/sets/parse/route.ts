@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isTimedCategory } from '@/lib/cardio-target';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { ApiError, handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
 
     const { parsed, providerError } = await aiParseSetWithFailure(text, {
       exerciseName: exercise.name,
-      kind: exercise.category === 'CARDIO' ? 'cardio' : 'strength',
+      kind: isTimedCategory(exercise.category) ? 'cardio' : 'strength',
       unit: user?.unit ?? 'KG',
     });
 
