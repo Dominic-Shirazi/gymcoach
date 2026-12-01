@@ -32,6 +32,7 @@ import {
   sessionMaxHrSchema,
 } from '@/lib/schemas/watch-file';
 import { gymWeightListSchema } from '@/lib/schemas/gym';
+import { equipmentCapabilitiesSchema } from '@/lib/schemas/gym-equipment';
 import {
   GYM_EQUIPMENT_IMAGE_MIME_TYPES,
   MAX_GYM_EQUIPMENT_PER_GYM,
@@ -70,7 +71,8 @@ import {
 //   attached watch recording.
 // - Set.watchAvgHr / watchMaxHr (v13, issue #576): the heart rate of a set
 //   read from that recording.
-// - Saved Gym profiles plus physical GymEquipment, equipment-to-exercise links,
+// - Saved Gym profiles plus physical GymEquipment (with its capabilities since
+//   v16: bench angles, a pull-up bar), equipment-to-exercise links,
 //   and uploaded/external equipment images.
 // - CoachSession, ExerciseGoal, BodyweightEntry, ReadinessCheckin,
 //   Conversation / Message: all user content.
@@ -82,7 +84,7 @@ import {
 // - Program.createdAt / Program.updatedAt and Exercise.createdAt (server-side
 //   bookkeeping with no user-facing meaning; reset to the import time).
 
-const VERSION = 15;
+const VERSION = 16;
 
 // Hard cap on the import body size, enforced while reading the stream (the
 // Content-Length header is attacker-controlled). Generous: a decade of daily
@@ -244,6 +246,7 @@ export async function GET() {
           modelName: item.modelName,
           quantity: item.quantity,
           weightOptions: item.weightOptions,
+          capabilities: item.capabilities,
           imageUrl: item.imageUrl,
           imageMimeType: item.imageMimeType,
           imageBase64: item.imageData ? Buffer.from(item.imageData).toString('base64') : null,
@@ -655,6 +658,8 @@ const importSchema = z.object({
               modelName: z.string().max(120).nullable().optional(),
               quantity: z.number().int().min(1).max(100),
               weightOptions: gymWeightListSchema,
+              // Absent from backups made before #16.
+              capabilities: equipmentCapabilitiesSchema.optional(),
               imageUrl: z
                 .string()
                 .url()
@@ -898,6 +903,7 @@ export async function POST(req: Request) {
                     modelName: item.modelName ?? null,
                     quantity: item.quantity,
                     weightOptions: item.weightOptions,
+                    capabilities: item.capabilities ?? [],
                     imageUrl: decoded ? null : (item.imageUrl ?? null),
                     imageData: decoded?.bytes,
                     imageMimeType: decoded?.mimeType ?? null,

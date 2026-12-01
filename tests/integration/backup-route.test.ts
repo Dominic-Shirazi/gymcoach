@@ -123,6 +123,7 @@ async function seedFullUser(email: string) {
       modelName: 'Bench Pro',
       quantity: 2,
       weightOptions: [20, 40, 60, 80, 100],
+      capabilities: ['BENCH_FLAT'],
       imageData: EQUIPMENT_PNG,
       imageMimeType: 'image/png',
       exerciseLinks: { create: { exerciseId: bench.id } },
@@ -325,7 +326,7 @@ describe('GET /api/backup - export completeness (issue #168)', () => {
     expect(res.status).toBe(200);
     const dump = await res.json();
 
-    expect(dump.version).toBe(15);
+    expect(dump.version).toBe(16);
     expect(dump.profile).toMatchObject({
       displayName: 'Julien',
       bodyweight: 82.5,
@@ -366,6 +367,7 @@ describe('GET /api/backup - export completeness (issue #168)', () => {
             modelName: 'Bench Pro',
             quantity: 2,
             weightOptions: [20, 40, 60, 80, 100],
+            capabilities: ['BENCH_FLAT'],
             imageUrl: null,
             imageMimeType: 'image/png',
             imageBase64: EQUIPMENT_PNG_BASE64,
@@ -779,7 +781,7 @@ describe('POST /api/backup - malformed and oversized input (issue #168)', () => 
     await db.set.update({ where: { id: set.id }, data: { watchAvgHr: 131, watchMaxHr: 152 } });
     actAs(user.id);
     const dump = await (await getBackup()).json();
-    expect(dump.version).toBe(15);
+    expect(dump.version).toBe(16);
     const exportedSets = dump.sessions.flatMap(
       (s: { sets: Array<{ watchAvgHr: number | null; watchMaxHr: number | null }> }) => s.sets,
     );

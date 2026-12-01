@@ -22,7 +22,7 @@ import {
 } from '@/lib/schemas/program-generation';
 import { programInputSchema } from '@/lib/schemas/program';
 import { gymWeightListSchema } from '@/lib/schemas/gym';
-import { databaseIdSchema } from '@/lib/schemas/gym-equipment';
+import { databaseIdSchema, equipmentCapabilitiesSchema } from '@/lib/schemas/gym-equipment';
 import { bodyweightKgSchema } from '@/lib/schemas/bodyweight';
 import {
   EquipmentType,
@@ -391,6 +391,11 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         modelName: z.string().trim().max(120).nullable().optional(),
         quantity: z.number().int().min(1).max(100).optional(),
         weightOptions: gymWeightListSchema.optional(),
+        capabilities: equipmentCapabilitiesSchema
+          .optional()
+          .describe(
+            'What the item allows beyond its type: BENCH_FLAT, BENCH_INCLINE, BENCH_DECLINE (an adjustable bench lists every angle it sets), PULL_UP_BAR. Empty or omitted on a new item: read from the name and description.',
+          ),
         exerciseIds: z.array(databaseIdSchema).max(100).optional(),
         markExercisesAvailable: z.boolean().optional(),
       },

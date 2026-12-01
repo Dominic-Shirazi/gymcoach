@@ -209,6 +209,16 @@ enum EquipmentType {
   OTHER
 }
 
+// What a gym equipment item allows beyond its EquipmentType. An adjustable
+// bench is BENCH_FLAT + BENCH_INCLINE (+ BENCH_DECLINE when it declines); a
+// fixed flat bench is BENCH_FLAT alone.
+enum EquipmentCapability {
+  BENCH_FLAT
+  BENCH_INCLINE
+  BENCH_DECLINE
+  PULL_UP_BAR
+}
+
 enum MuscleGroup {
   CHEST
   BACK_WIDTH
@@ -438,6 +448,10 @@ model GymEquipment {
   modelName     String?
   quantity      Int                    @default(1)
   weightOptions Float[]                @default([])
+  // What the item allows beyond its type (additive): the angles a bench
+  // sets, a pull-up bar. Empty means "read it from the name and
+  // description" (lib/equipment-fit.ts), so existing rows keep working.
+  capabilities  EquipmentCapability[] @default([])
   imageUrl      String?
   imageData     Bytes?
   imageMimeType String?

@@ -15,6 +15,7 @@ import { getExerciseGuide } from './exercise-guide';
 const home: GymGear = {
   types: new Set(['DUMBBELL', 'OTHER', 'CARDIO', 'BODYWEIGHT']),
   names: ['Adjustable dumbbells', 'Adjustable bench', 'Stairs', 'Open floor space'],
+  capabilities: new Set(['BENCH_FLAT', 'BENCH_INCLINE']),
 };
 const lib = (id: string) => getLibraryExercise(id)!;
 

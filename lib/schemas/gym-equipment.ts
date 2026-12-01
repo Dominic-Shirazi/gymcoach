@@ -1,9 +1,16 @@
 import { z } from 'zod';
-import { EquipmentType } from '@/lib/prisma-client';
+import { EquipmentCapability, EquipmentType } from '@/lib/prisma-client';
 import { GYM_EQUIPMENT_IMAGE_MIME_TYPES } from '@/lib/gym-equipment';
 import { gymWeightListSchema } from '@/lib/schemas/gym';
 
 export const databaseIdSchema = z.string().trim().min(1).max(191);
+
+// Bench angles and a pull-up bar (lib/equipment-fit). Empty lets the
+// suggestions read them from the name and description.
+export const equipmentCapabilitiesSchema = z
+  .array(z.nativeEnum(EquipmentCapability))
+  .max(Object.keys(EquipmentCapability).length)
+  .transform((caps) => [...new Set(caps)]);
 
 export const gymEquipmentUpsertSchema = z.object({
   equipmentId: databaseIdSchema.optional(),
@@ -14,6 +21,7 @@ export const gymEquipmentUpsertSchema = z.object({
   modelName: z.string().trim().max(120).nullable().optional(),
   quantity: z.number().int().min(1).max(100).optional(),
   weightOptions: gymWeightListSchema.optional(),
+  capabilities: equipmentCapabilitiesSchema.optional(),
   exerciseIds: z.array(databaseIdSchema).max(100).optional(),
   markExercisesAvailable: z.boolean().optional(),
 });
