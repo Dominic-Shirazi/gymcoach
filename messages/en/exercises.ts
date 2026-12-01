@@ -112,4 +112,27 @@ export const exercises = {
     cardio: 'Cardio machine',
     other: 'Any equipment',
   },
+  library: {
+    browse: 'Browse the library',
+    title: 'Exercise library',
+    description:
+      'About 870 exercises you can add to your catalog, stretches included. Nothing is added until you pick one.',
+    source: 'Exercises, steps and pictures from {source} ({license}). Steps are in English.',
+    search: 'Search the library by name',
+    allMuscles: 'All muscle groups',
+    fitsGym: "Only what my gym's equipment allows",
+    results:
+      '{count, plural, =0 {No exercises.} one {# exercise.} other {# exercises, showing the first {shown}.}}',
+    noResults: 'No library exercise matches. Try fewer words or another filter.',
+    add: 'Add',
+    added: '{name} added to your catalog.',
+    inCatalog: 'In your catalog',
+    addError: 'Could not add the exercise.',
+    loadError: 'Could not load the library.',
+    steps: 'Steps',
+    level_beginner: 'Beginner',
+    level_intermediate: 'Intermediate',
+    level_expert: 'Expert',
+    back: 'Back to the catalog',
+  },
 };

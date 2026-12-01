@@ -114,4 +114,27 @@ export const exercises = {
     cardio: 'Cardio',
     other: 'Dowolny sprzęt',
   },
+  library: {
+    browse: 'Przeglądaj bibliotekę',
+    title: 'Biblioteka ćwiczeń',
+    description:
+      'Około 870 ćwiczeń, w tym rozciąganie, które możesz dodać do katalogu. Nic nie zostanie dodane, dopóki czegoś nie wybierzesz.',
+    source: 'Ćwiczenia, kroki i zdjęcia z {source} ({license}). Kroki są po angielsku.',
+    search: 'Szukaj w bibliotece po nazwie',
+    allMuscles: 'Wszystkie grupy mięśni',
+    fitsGym: 'Tylko to, na co pozwala sprzęt mojej siłowni',
+    results:
+      '{count, plural, =0 {Brak ćwiczeń.} one {# ćwiczenie.} few {# ćwiczenia, pokazano pierwsze {shown}.} many {# ćwiczeń, pokazano pierwsze {shown}.} other {# ćwiczenia, pokazano pierwsze {shown}.}}',
+    noResults: 'Żadne ćwiczenie nie pasuje. Spróbuj mniej słów lub innego filtra.',
+    add: 'Dodaj',
+    added: 'Dodano {name} do katalogu.',
+    inCatalog: 'W twoim katalogu',
+    addError: 'Nie udało się dodać ćwiczenia.',
+    loadError: 'Nie udało się wczytać biblioteki.',
+    steps: 'Kroki',
+    level_beginner: 'Początkujący',
+    level_intermediate: 'Średniozaawansowany',
+    level_expert: 'Zaawansowany',
+    back: 'Wróć do katalogu',
+  },
 } satisfies MessageShape<typeof english>;

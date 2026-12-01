@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Plus, Pencil, Search, Star } from 'lucide-react';
+import { Library, Plus, Pencil, Search, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Exercise, MuscleGroup } from '@/lib/prisma-client';
 import { Button } from '@/components/ui/button';
@@ -139,8 +140,7 @@ export function ExercisesView({ exercises }: ExercisesViewProps) {
     const q = query.trim();
     if (!q) return withFavorites;
     return withFavorites.filter(
-      (ex) =>
-        matchesSearch(ex.name, q, locale) || matchesSearch(exerciseName(ex.name), q, locale),
+      (ex) => matchesSearch(ex.name, q, locale) || matchesSearch(exerciseName(ex.name), q, locale),
     );
   }, [exerciseName, locale, withFavorites, query]);
 
@@ -158,10 +158,18 @@ export function ExercisesView({ exercises }: ExercisesViewProps) {
             {t('savedCount', { count: exercises.length })}
           </p>
         </div>
-        <Button onClick={() => setCreateOpen(true)} className="min-h-tap">
-          <Plus className="size-4" />
-          <span className="ml-2">{common('actions.add')}</span>
-        </Button>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button asChild variant="outline" className="min-h-tap">
+            <Link href="/exercises/library">
+              <Library className="size-4" />
+              <span className="ml-2">{t('library.browse')}</span>
+            </Link>
+          </Button>
+          <Button onClick={() => setCreateOpen(true)} className="min-h-tap">
+            <Plus className="size-4" />
+            <span className="ml-2">{common('actions.add')}</span>
+          </Button>
+        </div>
       </div>
 
       {exercises.length > 0 && (

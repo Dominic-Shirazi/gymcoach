@@ -116,4 +116,28 @@ export const exercises = {
     cardio: 'Cardioapparaat',
     other: 'Elk materiaal',
   },
+  library: {
+    browse: 'Bibliotheek bekijken',
+    title: 'Oefeningenbibliotheek',
+    description:
+      "Zo'n 870 oefeningen, rekoefeningen inbegrepen, die je aan je catalogus kunt toevoegen. Er wordt niets toegevoegd tot je er een kiest.",
+    source:
+      'Oefeningen, stappen en afbeeldingen van {source} ({license}). De stappen zijn in het Engels.',
+    search: 'Bibliotheek doorzoeken op naam',
+    allMuscles: 'Alle spiergroepen',
+    fitsGym: 'Alleen wat de uitrusting van mijn gym toelaat',
+    results:
+      '{count, plural, =0 {Geen oefeningen.} one {# oefening.} other {# oefeningen, de eerste {shown} worden getoond.}}',
+    noResults: 'Geen oefening komt overeen. Probeer minder woorden of een ander filter.',
+    add: 'Toevoegen',
+    added: '{name} is aan je catalogus toegevoegd.',
+    inCatalog: 'In je catalogus',
+    addError: 'Kon de oefening niet toevoegen.',
+    loadError: 'Kon de bibliotheek niet laden.',
+    steps: 'Stappen',
+    level_beginner: 'Beginner',
+    level_intermediate: 'Gemiddeld',
+    level_expert: 'Expert',
+    back: 'Terug naar de catalogus',
+  },
 } satisfies MessageShape<typeof english>;

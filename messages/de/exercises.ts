@@ -7,7 +7,8 @@ export const exercises = {
     '{count, plural, =0 {Keine Übungen gespeichert.} one {# Übung gespeichert.} other {# Übungen gespeichert.}}',
   search: 'Übungen nach Namen suchen',
   emptyTitle: 'Keine Übungen',
-  emptyDescription: 'Der Katalog ist leer. Füge deine erste Übung hinzu, damit du sie in einem Programm verwenden kannst.',
+  emptyDescription:
+    'Der Katalog ist leer. Füge deine erste Übung hinzu, damit du sie in einem Programm verwenden kannst.',
   noMatchTitle: 'Keine passenden Übungen',
   noMatchDescription: 'Keine Übung passt zu "{query}". Versuch eine andere Suche.',
   restSeconds: 'Pause {seconds}s',
@@ -112,5 +113,29 @@ export const exercises = {
     bodyweight: 'Bodyweight',
     cardio: 'Kardio-Gerät',
     other: 'Beliebig',
+  },
+  library: {
+    browse: 'Bibliothek durchsuchen',
+    title: 'Übungsbibliothek',
+    description:
+      'Rund 870 Übungen, Dehnübungen inklusive, die du deinem Katalog hinzufügen kannst. Erst wenn du eine auswählst, wird sie hinzugefügt.',
+    source:
+      'Übungen, Schritte und Bilder von {source} ({license}). Die Schritte sind auf Englisch.',
+    search: 'Bibliothek nach Namen durchsuchen',
+    allMuscles: 'Alle Muskelgruppen',
+    fitsGym: 'Nur was die Ausrüstung meines Gyms erlaubt',
+    results:
+      '{count, plural, =0 {Keine Übungen.} one {# Übung.} other {# Übungen, die ersten {shown} werden gezeigt.}}',
+    noResults: 'Keine Übung passt. Versuche weniger Wörter oder einen anderen Filter.',
+    add: 'Hinzufügen',
+    added: '{name} wurde deinem Katalog hinzugefügt.',
+    inCatalog: 'In deinem Katalog',
+    addError: 'Die Übung konnte nicht hinzugefügt werden.',
+    loadError: 'Die Bibliothek konnte nicht geladen werden.',
+    steps: 'Schritte',
+    level_beginner: 'Anfänger',
+    level_intermediate: 'Fortgeschritten',
+    level_expert: 'Experte',
+    back: 'Zurück zum Katalog',
   },
 } satisfies MessageShape<typeof english>;

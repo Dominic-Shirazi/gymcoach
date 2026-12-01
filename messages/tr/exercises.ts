@@ -113,4 +113,28 @@ export const exercises = {
     cardio: 'Kardiyo makinesi',
     other: 'Her ekipman',
   },
+  library: {
+    browse: 'Kütüphaneye göz at',
+    title: 'Egzersiz kütüphanesi',
+    description:
+      'Kataloğuna ekleyebileceğin, esneme hareketleri dahil yaklaşık 870 egzersiz. Bir tane seçene kadar hiçbir şey eklenmez.',
+    source:
+      'Egzersizler, adımlar ve görseller {source} kaynağından ({license}). Adımlar İngilizcedir.',
+    search: 'Kütüphanede ada göre ara',
+    allMuscles: 'Tüm kas grupları',
+    fitsGym: 'Yalnızca salonumun ekipmanının izin verdikleri',
+    results:
+      '{count, plural, =0 {Egzersiz yok.} one {# egzersiz.} other {# egzersiz, ilk {shown} tanesi gösteriliyor.}}',
+    noResults: 'Eşleşen egzersiz yok. Daha az kelime ya da başka bir filtre dene.',
+    add: 'Ekle',
+    added: '{name} kataloğuna eklendi.',
+    inCatalog: 'Kataloğunda',
+    addError: 'Egzersiz eklenemedi.',
+    loadError: 'Kütüphane yüklenemedi.',
+    steps: 'Adımlar',
+    level_beginner: 'Başlangıç',
+    level_intermediate: 'Orta',
+    level_expert: 'İleri',
+    back: 'Kataloğa dön',
+  },
 } satisfies MessageShape<typeof english>;
