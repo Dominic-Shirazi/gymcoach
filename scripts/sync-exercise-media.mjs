@@ -12,6 +12,9 @@ const sourceCatalog = JSON.parse(
 );
 const byId = new Map(sourceCatalog.map((exercise) => [exercise.id, exercise]));
 const destinationRoot = path.resolve('public', 'exercise-media', 'free-exercise-db');
+// Step-by-step instructions and muscles for the same exercises, read by
+// lib/exercise-guide.ts.
+const guides = {};
 fs.mkdirSync(destinationRoot, { recursive: true });
 
 for (const group of appCatalog.groups) {
@@ -20,6 +23,11 @@ for (const group of appCatalog.groups) {
   if (!Array.isArray(exercise.images) || exercise.images.length < 2) {
     throw new Error(`Exercise ${group.datasetId} does not have two frames.`);
   }
+  guides[group.datasetId] = {
+    instructions: exercise.instructions ?? [],
+    primaryMuscles: exercise.primaryMuscles ?? [],
+    secondaryMuscles: exercise.secondaryMuscles ?? [],
+  };
   const targetDirectory = path.join(destinationRoot, group.datasetId);
   fs.mkdirSync(targetDirectory, { recursive: true });
   for (const [index, relativePath] of exercise.images.slice(0, 2).entries()) {
@@ -30,6 +38,10 @@ for (const group of appCatalog.groups) {
   }
 }
 
+fs.writeFileSync(
+  'data/exercise-guides.json',
+  `${JSON.stringify({ source: appCatalog.source, guides }, null, 2)}\n`,
+);
 fs.copyFileSync(path.join(sourceRoot, 'LICENSE.md'), path.join(destinationRoot, 'LICENSE.md'));
 fs.writeFileSync(
   path.join(destinationRoot, 'README.md'),

@@ -1,7 +1,7 @@
 import type { WeightUnit } from '@/lib/prisma-client';
 import { db } from '@/lib/db';
 import { ApiError } from '@/lib/api';
-import { exerciseProgress, isStalled, STALL_LOOKBACK_SESSIONS } from '@/lib/stats';
+import { exerciseProgress, isStalled, STALL_LOOKBACK_SESSIONS, totalVolume } from '@/lib/stats';
 import { roundWeight, toDisplayWeight, unitLabel } from '@/lib/units';
 
 // One exercise's recent sessions, all-time bests and trend, in the trainee's
@@ -169,9 +169,15 @@ export async function getExerciseHistory(
     unit: unitLabel(unit),
     sessions: sessionIdsInOrder.slice(-limit).map((id) => {
       const sets = setsBySession.get(id)!;
+      let top = sets[0]!;
+      for (const s of sets) if (s.weight > top.weight || (s.weight === top.weight && s.reps > top.reps)) top = s;
       return {
         sessionStartedAt: sets[0]!.session.startedAt.toISOString(),
         sets: sets.map((s) => ({ weight: display(s.weight), reps: s.reps, rir: s.rir })),
+        // Load x reps over the working sets, like the session summary: 0
+        // for bodyweight sets with no added load.
+        totalVolume: display(totalVolume(sets)),
+        topSet: { weight: display(top.weight), reps: top.reps },
       };
     }),
     records: {

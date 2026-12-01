@@ -61,6 +61,9 @@ Read tools:
   cannot list tools; also says whether the connection has write access)
 - `get_training_context`
 - `list_exercises`
+- `get_exercise_guide` (how to do one exercise: the trainee's notes, and for
+  exercises in the built-in picture set the free-exercise-db steps, primary and
+  secondary muscles and two picture frames; `approximate` marks a close variant)
 - `list_gyms`
 - `get_gym_inventory` (shared free weights and physical equipment; per-exercise
   coverage only with `includeExerciseCoverage: true`)
@@ -79,7 +82,8 @@ Read tools:
   set's weight in kg and in the trainee's unit, reps, RIR and `toFailure`; the
   last set with the records it beat (`prs`) and the rest countdown)
 - `get_exercise_history` (one exercise, found by ID or by part of its name:
-  recent sessions in the trainee's unit, the all-time heaviest set and best
+  recent sessions in the trainee's unit with each one's total volume and top
+  set, the all-time heaviest set and best
   estimated 1RM, and the trend of that estimate; an ambiguous name returns the
   candidates)
 - `find_substitutes` (exercises that can replace the current one today: same
@@ -88,6 +92,8 @@ Read tools:
 
 Write tools:
 
+- `update_exercise_notes` (replaces one exercise's notes, such as what to focus
+  on; returns the previous notes)
 - `update_gym_free_weights` (replaces the supplied lists; returns the previous ones)
 - `upsert_gym_equipment` (overwrites an existing item's fields and exercise links;
   returns the previous values of the item and its exercise links only, not the
