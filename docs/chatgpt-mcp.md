@@ -64,6 +64,10 @@ Read tools:
 - `get_exercise_guide` (how to do one exercise: the trainee's notes, and for
   exercises in the built-in picture set the free-exercise-db steps, primary and
   secondary muscles and two picture frames; `approximate` marks a close variant)
+- `search_exercise_library` (about 750 free-exercise-db exercises the trainee can
+  add: filter by name, muscle group, category, equipment type or the dataset's
+  equipment tag such as `kettlebells` or `bands`; `fitsActiveGym` keeps what the
+  active gym's equipment allows; `inCatalog` gives the exerciseId when already added)
 - `list_gyms`
 - `get_gym_inventory` (shared free weights and physical equipment; per-exercise
   coverage only with `includeExerciseCoverage: true`)
@@ -88,12 +92,15 @@ Read tools:
   candidates)
 - `find_substitutes` (exercises that can replace the current one today: same
   muscle group, not already on the list, doable with the session gym's
-  equipment; same category, favourites and recently done first)
+  equipment; same category, favourites and recently done first; `library` adds
+  library exercises that fit the same way, to add with `add_library_exercise`)
 
 Write tools:
 
 - `update_exercise_notes` (replaces one exercise's notes, such as what to focus
   on; returns the previous notes)
+- `add_library_exercise` (copies one library exercise into the catalog and returns
+  its exerciseId; returns the existing one when the trainee already has it)
 - `update_gym_free_weights` (replaces the supplied lists; returns the previous ones)
 - `upsert_gym_equipment` (overwrites an existing item's fields and exercise links;
   returns the previous values of the item and its exercise links only, not the

@@ -146,7 +146,10 @@ describe('GymCoach MCP server', () => {
         allTools: GYMCOACH_MCP_TOOL_NAMES,
         discovery: { tools: ['get_mcp_capability_index'] },
         trainingContext: { tools: ['get_training_context'] },
-        exerciseCatalog: { read: ['list_exercises', 'get_exercise_guide'], write: ['update_exercise_notes'] },
+        exerciseCatalog: {
+          read: ['list_exercises', 'get_exercise_guide', 'search_exercise_library'],
+          write: ['update_exercise_notes', 'add_library_exercise'],
+        },
         profile: {
           write: ['update_user_properties'],
         },
@@ -201,7 +204,7 @@ describe('GymCoach MCP server', () => {
       ...(group.write ?? []).map((name) => ({ name, write: true })),
     ]);
     const groupedNames = grouped.map((entry) => entry.name);
-    expect(groupedNames).toHaveLength(39);
+    expect(groupedNames).toHaveLength(41);
     // No tool sits in two groups, and none is listed without a group.
     expect(new Set(groupedNames).size).toBe(groupedNames.length);
     expect([...allTools].sort()).toEqual([...groupedNames].sort());

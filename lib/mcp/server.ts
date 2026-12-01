@@ -54,6 +54,19 @@ import {
 import { getOwnedSessionState, type LiveSessionState } from '@/lib/live-session-state';
 import { setInputSchema, setUpdateSchema } from '@/lib/schemas/set';
 import { getExerciseGuide } from '@/lib/exercise-guide';
+import {
+  addLibraryExercise,
+  findLibrarySubstitutes,
+  getLibraryExercise,
+  gymGear,
+  LIBRARY_SEARCH_MAX,
+  LIBRARY_SOURCE,
+  libraryFrames,
+  libraryView,
+  ownedLibraryIds,
+  searchLibrary,
+} from '@/lib/exercise-library';
+import { equipmentTypeValues, exerciseCategoryValues, muscleGroupValues } from '@/lib/schemas/exercise';
 import { getExerciseHistory, HISTORY_MAX_SESSIONS } from '@/lib/exercise-history';
 import { findSubstitutes, SUBSTITUTES_MAX } from '@/lib/exercise-substitutes';
 import { resolveCalendarTimeZone } from '@/lib/history-calendar';
@@ -142,8 +155,8 @@ const MCP_CAPABILITY_GROUPS = {
     tools: ['get_training_context'],
   },
   exerciseCatalog: {
-    read: ['list_exercises', 'get_exercise_guide'],
-    write: ['update_exercise_notes'],
+    read: ['list_exercises', 'get_exercise_guide', 'search_exercise_library'],
+    write: ['update_exercise_notes', 'add_library_exercise'],
   },
   profile: {
     write: ['update_user_properties'],
@@ -600,6 +613,67 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         select: { id: true, name: true, notes: true },
       });
       return result({ ok: true, exercise, previousNotes: before.notes });
+    }),
+  );
+
+  server.registerTool(
+    'search_exercise_library',
+    {
+      title: 'Search the exercise library',
+      description:
+        "Searches the free-exercise-db library (about 750 exercises, public domain; stretches left out) that the trainee can add to their catalog with add_library_exercise. Filters: words of the name, muscleGroup, category, equipmentType, the dataset's own equipment tag (kettlebells, bands, medicine ball, exercise ball, other...), and fitsActiveGym to keep only what the active gym's equipment allows. Each hit says inCatalog (the trainee's exerciseId when they already have it). Beginner exercises first.",
+      inputSchema: {
+        query: z.string().trim().max(80).optional(),
+        muscleGroup: z.enum(muscleGroupValues).optional(),
+        category: z.enum(exerciseCategoryValues).optional(),
+        equipmentType: z.enum(equipmentTypeValues).optional(),
+        equipment: z.string().trim().max(40).optional().describe('The dataset equipment tag, e.g. "kettlebells" or "bands".'),
+        fitsActiveGym: z.boolean().default(false),
+        limit: z.number().int().min(1).max(LIBRARY_SEARCH_MAX).default(20),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+    },
+    guardToolHandler(async ({ fitsActiveGym, ...input }) => {
+      const user = fitsActiveGym
+        ? await db.user.findUnique({ where: { id: principal.userId }, select: { activeGymId: true } })
+        : null;
+      const gear = fitsActiveGym ? await gymGear(principal.userId, user?.activeGymId ?? null) : null;
+      const { total, exercises } = searchLibrary({ ...input, gear });
+      const owned = await ownedLibraryIds(principal.userId, exercises);
+      const { commit: _commit, ...source } = LIBRARY_SOURCE;
+      return result({
+        source,
+        total,
+        exercises: exercises.map((x) => ({
+          ...libraryView(x),
+          frames: libraryFrames(x).map((frame) => new URL(frame, baseUrl).toString()),
+          inCatalog: owned.get(x.id) ?? null,
+        })),
+      });
+    }),
+  );
+
+  server.registerTool(
+    'add_library_exercise',
+    {
+      title: 'Add a library exercise to the catalog',
+      description:
+        "Adds one search_exercise_library exercise to the trainee's catalog after they agreed, and returns its exerciseId for add_session_exercise, swap_exercise or a program. When the trainee already has it (same name, or the built-in exercise pictured by the same dataset entry) that one is returned with created: false.",
+      inputSchema: {
+        confirmed: explicitConfirmation,
+        libraryId: z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9_-]+$/),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    guardToolHandler(async ({ libraryId }) => {
+      requireWrite(principal);
+      if (!getLibraryExercise(libraryId)) throw new Error('Library exercise not found.');
+      return result({ ok: true, ...(await addLibraryExercise(principal.userId, libraryId)) });
     }),
   );
 
@@ -1368,7 +1442,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
     {
       title: 'Find substitutes for an exercise',
       description:
-        "Exercises that can replace the current exercise (or programExerciseId) today: same primary muscle group, not already on today's list, and doable with the session gym's equipment. Best first: same category, favourites, most recently done. Pass one to swap_exercise.",
+        "Exercises that can replace the current exercise (or programExerciseId) today: same primary muscle group, not already on today's list, and doable with the session gym's equipment. Best first: same category, favourites, most recently done. Pass one to swap_exercise. library lists exercises from the exercise library that fit the same way and are not in the catalog yet: add one with add_library_exercise first.",
       inputSchema: {
         sessionId: sessionIdSchema,
         programExerciseId: programExerciseIdSchema,
@@ -1390,7 +1464,12 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         onList: state.exercises.map((exercise) => exercise.exerciseId),
         limit,
       });
-      return result({ for: { programExerciseId: row.programExerciseId, name: row.name }, substitutes });
+      const library = await findLibrarySubstitutes(principal.userId, {
+        exerciseId: row.exerciseId,
+        gymId: session?.gymId ?? null,
+        limit: Math.min(limit ?? 5, SUBSTITUTES_MAX),
+      });
+      return result({ for: { programExerciseId: row.programExerciseId, name: row.name }, substitutes, library });
     }),
   );
 
