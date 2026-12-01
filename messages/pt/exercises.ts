@@ -116,4 +116,27 @@ export const exercises = {
     cardio: 'Cardio',
     other: 'Qualquer',
   },
+  library: {
+    browse: 'Explorar a biblioteca',
+    title: 'Biblioteca de exercícios',
+    description:
+      'Cerca de 870 exercícios, alongamentos incluídos, que pode adicionar ao seu catálogo. Nada é adicionado até escolher um.',
+    source: 'Exercícios, passos e imagens de {source} ({license}). Os passos estão em inglês.',
+    search: 'Pesquisar na biblioteca por nome',
+    allMuscles: 'Todos os grupos musculares',
+    fitsGym: 'Só o que o equipamento do meu ginásio permite',
+    results:
+      '{count, plural, =0 {Nenhum exercício.} one {# exercício.} other {# exercícios, a mostrar os primeiros {shown}.}}',
+    noResults: 'Nenhum exercício corresponde. Tente menos palavras ou outro filtro.',
+    add: 'Adicionar',
+    added: '{name} foi adicionado ao seu catálogo.',
+    inCatalog: 'No seu catálogo',
+    addError: 'Não foi possível adicionar o exercício.',
+    loadError: 'Não foi possível carregar a biblioteca.',
+    steps: 'Passos',
+    level_beginner: 'Iniciante',
+    level_intermediate: 'Intermédio',
+    level_expert: 'Avançado',
+    back: 'Voltar ao catálogo',
+  },
 } satisfies MessageShape<typeof english>;

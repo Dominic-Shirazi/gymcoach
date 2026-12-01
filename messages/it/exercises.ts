@@ -117,4 +117,27 @@ export const exercises = {
     cardio: 'Cardio',
     other: 'Qualsiasi',
   },
+  library: {
+    browse: 'Sfoglia la libreria',
+    title: 'Libreria di esercizi',
+    description:
+      'Circa 870 esercizi, stretching compreso, da aggiungere al tuo catalogo. Non viene aggiunto nulla finché non ne scegli uno.',
+    source: 'Esercizi, passaggi e immagini da {source} ({license}). I passaggi sono in inglese.',
+    search: 'Cerca nella libreria per nome',
+    allMuscles: 'Tutti i gruppi muscolari',
+    fitsGym: "Solo ciò che consente l'attrezzatura della mia palestra",
+    results:
+      '{count, plural, =0 {Nessun esercizio.} one {# esercizio.} other {# esercizi, mostrati i primi {shown}.}}',
+    noResults: 'Nessun esercizio corrisponde. Prova con meno parole o un altro filtro.',
+    add: 'Aggiungi',
+    added: '{name} aggiunto al tuo catalogo.',
+    inCatalog: 'Nel tuo catalogo',
+    addError: "Impossibile aggiungere l'esercizio.",
+    loadError: 'Impossibile caricare la libreria.',
+    steps: 'Passaggi',
+    level_beginner: 'Principiante',
+    level_intermediate: 'Intermedio',
+    level_expert: 'Esperto',
+    back: 'Torna al catalogo',
+  },
 } satisfies MessageShape<typeof english>;

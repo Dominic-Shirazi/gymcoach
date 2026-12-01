@@ -10,7 +10,8 @@ export const exercises = {
   emptyDescription:
     'Le catalogue est vide. Ajoutez votre premier exercice pour pouvoir l’utiliser dans un programme.',
   noMatchTitle: 'Aucun exercice trouvé',
-  noMatchDescription: 'Aucun nom d’exercice ne correspond à « {query} ». Essayez une autre recherche.',
+  noMatchDescription:
+    'Aucun nom d’exercice ne correspond à « {query} ». Essayez une autre recherche.',
   restSeconds: 'repos {seconds} s',
   editTitle: 'Modifier l’exercice',
   addTitle: 'Ajouter un exercice',
@@ -113,5 +114,28 @@ export const exercises = {
     bodyweight: 'Poids de corps',
     cardio: 'Machine cardio',
     other: 'Tout matériel',
+  },
+  library: {
+    browse: 'Parcourir la bibliothèque',
+    title: "Bibliothèque d'exercices",
+    description:
+      "Environ 870 exercices, étirements compris, à ajouter à votre catalogue. Rien n'est ajouté tant que vous n'en choisissez pas un.",
+    source: 'Exercices, étapes et images de {source} ({license}). Les étapes sont en anglais.',
+    search: 'Rechercher dans la bibliothèque par nom',
+    allMuscles: 'Tous les groupes musculaires',
+    fitsGym: "Seulement ce que permet l'équipement de ma salle",
+    results:
+      '{count, plural, =0 {Aucun exercice.} one {# exercice.} other {# exercices, les {shown} premiers affichés.}}',
+    noResults: 'Aucun exercice ne correspond. Essayez moins de mots ou un autre filtre.',
+    add: 'Ajouter',
+    added: '{name} a été ajouté à votre catalogue.',
+    inCatalog: 'Dans votre catalogue',
+    addError: "Impossible d'ajouter l'exercice.",
+    loadError: 'Impossible de charger la bibliothèque.',
+    steps: 'Étapes',
+    level_beginner: 'Débutant',
+    level_intermediate: 'Intermédiaire',
+    level_expert: 'Expert',
+    back: 'Retour au catalogue',
   },
 } satisfies MessageShape<typeof english>;
