@@ -43,13 +43,13 @@ describe('rankSubstitutes', () => {
         c('machine', { equipmentType: 'MACHINE' }),
         c('pushup', { equipmentType: 'BODYWEIGHT' }),
       ],
-      { ...base, gear: { types: new Set(['DUMBBELL'] as const), names: ['Dumbbells'] } },
+      { ...base, gear: { types: new Set(['DUMBBELL'] as const), names: ['Dumbbells'], capabilities: new Set<never>() } },
     );
     expect(out.map((s) => s.exerciseId).sort()).toEqual(['db', 'pushup']);
   });
 
   it('needs an item that names OTHER gear: a bench does not make kettlebell swings possible', () => {
-    const gear = { types: new Set(['DUMBBELL', 'OTHER'] as const), names: ['Dumbbells', 'Adjustable bench'] };
+    const gear = { types: new Set(['DUMBBELL', 'OTHER'] as const), names: ['Dumbbells', 'Adjustable bench'], capabilities: new Set(['BENCH_FLAT' as const]) };
     const candidates = [
       c('swing', { name: 'Kettlebell swing', equipmentType: 'OTHER' }),
       c('band', { name: 'Band chest press', equipmentType: 'OTHER' }),

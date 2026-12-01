@@ -3,7 +3,8 @@ import { ApiError } from '@/lib/api';
 import { db } from '@/lib/db';
 import { getExerciseMedia } from '@/lib/exercise-media';
 import { itemStackAppliesToExercise, itemStackStopsApplying } from '@/lib/gym-loads';
-import type { EquipmentType } from '@/lib/prisma-client';
+import { itemCapabilities } from '@/lib/equipment-fit';
+import type { EquipmentCapability, EquipmentType } from '@/lib/prisma-client';
 
 export const GYM_EQUIPMENT_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export type GymEquipmentImageMimeType = (typeof GYM_EQUIPMENT_IMAGE_MIME_TYPES)[number];
@@ -19,6 +20,7 @@ export interface UpsertGymEquipmentInput {
   modelName?: string | null;
   quantity?: number;
   weightOptions?: number[];
+  capabilities?: EquipmentCapability[];
   exerciseIds?: string[];
   markExercisesAvailable?: boolean;
 }
@@ -40,6 +42,7 @@ const equipmentSelection = {
   modelName: true,
   quantity: true,
   weightOptions: true,
+  capabilities: true,
   imageUrl: true,
   imageMimeType: true,
   createdAt: true,
@@ -111,6 +114,9 @@ export async function getOwnedGymInventory(
       },
       equipment: details.equipment.map((item) => ({
         ...item,
+        // What suggestions go by: the saved capabilities, or the ones read
+        // from the name and description while none are saved.
+        effectiveCapabilities: itemCapabilities(item),
         image: gymEquipmentImageRef(item),
         exerciseLinks: item.exerciseLinks.map((link) => link.exercise),
       })),
@@ -348,6 +354,7 @@ export async function upsertOwnedGymEquipment(
             modelName: input.modelName,
             quantity: input.quantity,
             weightOptions: input.weightOptions,
+            capabilities: input.capabilities,
           },
         })
       : await tx.gymEquipment.create({
@@ -360,6 +367,7 @@ export async function upsertOwnedGymEquipment(
             modelName: input.modelName,
             quantity: input.quantity ?? 1,
             weightOptions: input.weightOptions ?? [],
+            capabilities: input.capabilities ?? [],
           },
         });
 

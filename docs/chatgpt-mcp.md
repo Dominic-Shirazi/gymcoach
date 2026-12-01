@@ -70,7 +70,8 @@ Read tools:
   active gym's equipment allows; `inCatalog` gives the exerciseId when already added)
 - `list_gyms`
 - `get_gym_inventory` (shared free weights and physical equipment; per-exercise
-  coverage only with `includeExerciseCoverage: true`)
+  coverage only with `includeExerciseCoverage: true`; each item's
+  `effectiveCapabilities` are the bench angles and pull-up bar suggestions go by)
 - `get_gym_equipment_image`
 - `list_programs`
 - `get_program`
@@ -93,7 +94,8 @@ Read tools:
 - `find_substitutes` (exercises that can replace the current one today: same
   muscle group, not already on the list, doable with the session gym's
   equipment, where kettlebell, band and ball exercises need an item that names
-  that gear; same category, favourites and recently done first; `library` adds
+  that gear and incline, decline, bench, pull-up and hanging exercises need an
+  item with that capability; same category, favourites and recently done first; `library` adds
   library exercises that fit the same way, to add with `add_library_exercise`)
 
 Write tools:
@@ -105,7 +107,10 @@ Write tools:
 - `update_gym_free_weights` (replaces the supplied lists; returns the previous ones)
 - `upsert_gym_equipment` (overwrites an existing item's fields and exercise links;
   returns the previous values of the item and its exercise links only, not the
-  per-exercise gym configuration it also rewrites)
+  per-exercise gym configuration it also rewrites; `capabilities` lists what the
+  item allows beyond its type: `BENCH_FLAT`, `BENCH_INCLINE`, `BENCH_DECLINE`,
+  `PULL_UP_BAR`, and while none are saved they are read from the name and
+  description)
 - `set_gym_equipment_image` (uploaded JPEG/PNG/WebP bytes or clear; external image
   URLs are not accepted through MCP)
 - `create_program`

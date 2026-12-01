@@ -42,6 +42,36 @@ async function seedUser(label: string) {
 beforeEach(() => mockUserId.mockReset());
 
 describe('gym equipment REST API', () => {
+  it('saves bench capabilities, deduplicated, and refuses an unknown one', async () => {
+    const { user, gym } = await seedUser('bench');
+    mockUserId.mockResolvedValue(user.id);
+    const res = await createEquipment(
+      request(`http://test.local/api/gyms/${gym.id}/equipment`, 'POST', {
+        name: 'Bench',
+        equipmentType: 'OTHER',
+        capabilities: ['BENCH_FLAT', 'BENCH_INCLINE', 'BENCH_FLAT'],
+      }),
+      params(gym.id),
+    );
+    expect(res.status).toBe(201);
+    const { equipment } = await res.json();
+    expect(equipment.capabilities).toEqual(['BENCH_FLAT', 'BENCH_INCLINE']);
+
+    const bad = await updateEquipment(
+      request(`http://test.local/api/gym-equipment/${equipment.id}`, 'PUT', {
+        name: 'Bench',
+        equipmentType: 'OTHER',
+        capabilities: ['BENCH_SIDEWAYS'],
+      }),
+      params(equipment.id),
+    );
+    expect(bad.status).toBe(400);
+    expect((await db.gymEquipment.findUnique({ where: { id: equipment.id } }))?.capabilities).toEqual([
+      'BENCH_FLAT',
+      'BENCH_INCLINE',
+    ]);
+  });
+
   it('manages a physical station, exercise links, compatibility config, and image', async () => {
     const { user, gym } = await seedUser('owner');
     const exercise = await db.exercise.create({
