@@ -319,6 +319,11 @@ describe('GymCoach MCP live session', () => {
     const readOnly = await connect(owner.user.id, false);
     expect((await call(readOnly, 'get_session_state')).session!.id).toBe(session!.id);
     await expect(call(readOnly, 'log_set', { weight: 40, reps: 6 })).rejects.toThrow(/read-only/);
+    const exercise = await db.exercise.findFirstOrThrow({ where: { userId: owner.user.id } });
+    await expect(
+      call(readOnly, 'update_exercise_notes', { confirmed: true, exerciseId: exercise.id, notes: 'x' }),
+    ).rejects.toThrow(/read-only/);
+    await expect(call(strangerClient, 'get_exercise_guide', { exerciseId: exercise.id })).rejects.toThrow(/not found/);
     expect(await db.set.count({ where: { sessionId: session!.id } })).toBe(0);
   });
 
@@ -396,7 +401,7 @@ describe('GymCoach MCP live session', () => {
       found: boolean;
       exercise: { name: string };
       unit: string;
-      sessions: { sets: { weight: number; reps: number }[] }[];
+      sessions: { sets: { weight: number; reps: number }[]; totalVolume: number; topSet: { weight: number; reps: number } }[];
       records: { heaviest: { weight: number; reps: number } };
       trend: { trend: string };
     };
@@ -410,8 +415,40 @@ describe('GymCoach MCP live session', () => {
       ],
       [[45, 8]],
     ]);
+    expect(history.sessions.map((s) => [s.totalVolume, s.topSet])).toEqual([
+      [760, { weight: 40, reps: 10 }],
+      [360, { weight: 45, reps: 8 }],
+    ]);
     expect(history.records.heaviest).toMatchObject({ weight: 45, reps: 8 });
     expect(history.trend.trend).toBe('not_enough_data');
+
+    // How to do it: the trainee's notes, then the built-in steps and pictures.
+    const overhead = await db.exercise.findFirstOrThrow({
+      where: { userId: user.id, name: 'Seated dumbbell overhead press' },
+    });
+    const noted2 = (await call(client, 'update_exercise_notes', {
+      confirmed: true,
+      exerciseId: overhead.id,
+      notes: '  Ribs down, no back arch.  ',
+    })) as unknown as { exercise: { notes: string }; previousNotes: string };
+    expect(noted2).toMatchObject({
+      exercise: { notes: 'Ribs down, no back arch.' },
+      previousNotes: 'Brace, press straight up, no back arch.',
+    });
+    const guide = (await call(client, 'get_exercise_guide', { exerciseId: overhead.id })) as unknown as {
+      exercise: { notes: string };
+      guide: { instructions: string[]; primaryMuscles: string[]; frames: string[] };
+    };
+    expect(guide.exercise.notes).toBe('Ribs down, no back arch.');
+    expect(guide.guide.instructions.length).toBeGreaterThan(0);
+    expect(guide.guide.primaryMuscles).toContain('shoulders');
+    expect(guide.guide.frames[0]).toMatch(/^https?:\/\/.+\/exercise-media\/free-exercise-db\/.+\/0\.jpg$/);
+    const cleared = (await call(client, 'update_exercise_notes', {
+      confirmed: true,
+      exerciseId: overhead.id,
+      notes: null,
+    })) as unknown as { exercise: { notes: string | null }; previousNotes: string };
+    expect(cleared).toMatchObject({ exercise: { notes: null }, previousNotes: 'Ribs down, no back arch.' });
 
     // Several names match "er": the one in the active program with logged
     // sets wins over the one that is only in the program.

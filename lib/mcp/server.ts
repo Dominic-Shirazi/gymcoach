@@ -53,6 +53,7 @@ import {
 } from '@/lib/live-session';
 import { getOwnedSessionState, type LiveSessionState } from '@/lib/live-session-state';
 import { setInputSchema, setUpdateSchema } from '@/lib/schemas/set';
+import { getExerciseGuide } from '@/lib/exercise-guide';
 import { getExerciseHistory, HISTORY_MAX_SESSIONS } from '@/lib/exercise-history';
 import { findSubstitutes, SUBSTITUTES_MAX } from '@/lib/exercise-substitutes';
 import { resolveCalendarTimeZone } from '@/lib/history-calendar';
@@ -141,7 +142,8 @@ const MCP_CAPABILITY_GROUPS = {
     tools: ['get_training_context'],
   },
   exerciseCatalog: {
-    tools: ['list_exercises'],
+    read: ['list_exercises', 'get_exercise_guide'],
+    write: ['update_exercise_notes'],
   },
   profile: {
     write: ['update_user_properties'],
@@ -530,6 +532,74 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         },
       });
       return result({ exercises });
+    }),
+  );
+
+  server.registerTool(
+    'get_exercise_guide',
+    {
+      title: 'Get how to do an exercise',
+      description:
+        "How to do one exercise: the trainee's own notes (what to focus on), and when the exercise is in the built-in picture set, step-by-step instructions, primary and secondary muscles and two picture frames from free-exercise-db (public domain). approximate: true means the steps and pictures show a close variant, not this exact exercise. guide is null for exercises without built-in pictures.",
+      inputSchema: {
+        exerciseId: databaseIdSchema.describe('Opaque exercise ID from list_exercises or get_session_state.'),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+    },
+    guardToolHandler(async ({ exerciseId }) => {
+      const exercise = await db.exercise.findFirst({
+        where: { id: exerciseId, userId: principal.userId },
+        select: { id: true, name: true, muscleGroup: true, category: true, notes: true },
+      });
+      if (!exercise) throw new Error('Exercise not found.');
+      const guide = getExerciseGuide(exercise.name);
+      return result({
+        exercise,
+        guide: guide
+          ? {
+              instructions: guide.instructions,
+              primaryMuscles: guide.primaryMuscles,
+              secondaryMuscles: guide.secondaryMuscles,
+              frames: guide.frames.map((frame) => new URL(frame, baseUrl).toString()),
+              approximate: guide.approximate,
+              source: guide.source,
+            }
+          : null,
+      });
+    }),
+  );
+
+  server.registerTool(
+    'update_exercise_notes',
+    {
+      title: 'Update exercise notes',
+      description:
+        "Replaces one exercise's notes after the trainee confirmed the new text, for example what to focus on (\"feel it in the glutes; if the lower back takes over, shorten the range\"). The web app shows them on the exercise page and get_exercise_guide returns them. notes: null clears them. The result includes the previous notes.",
+      inputSchema: {
+        confirmed: explicitConfirmation,
+        exerciseId: databaseIdSchema.describe('Opaque exercise ID from list_exercises or get_session_state.'),
+        notes: z.string().trim().max(2000).nullable().describe('The whole new text (it replaces the old), or null to clear.'),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    guardToolHandler(async ({ exerciseId, notes }) => {
+      requireWrite(principal);
+      const before = await db.exercise.findFirst({
+        where: { id: exerciseId, userId: principal.userId },
+        select: { notes: true },
+      });
+      if (!before) throw new Error('Exercise not found.');
+      const exercise = await db.exercise.update({
+        where: { id: exerciseId, userId: principal.userId },
+        data: { notes: notes || null },
+        select: { id: true, name: true, notes: true },
+      });
+      return result({ ok: true, exercise, previousNotes: before.notes });
     }),
   );
 
@@ -1049,7 +1119,7 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
     {
       title: 'Get one exercise history',
       description:
-        "Recent sessions of one exercise (sets in the trainee's unit), its all-time heaviest set and best estimated 1RM, and the trend of the best estimated 1RM over those sessions (up, flat, down or not_enough_data, with the percent change and whether it is stalled). Find the exercise by exerciseId or by a name query; a query matching several exercises returns found: false with candidates to ask about. For \"is that a PR\" during a workout, read lastSet.prs from get_session_state instead.",
+        "Recent sessions of one exercise (sets in the trainee's unit, with each session's total volume and top set), its all-time heaviest set and best estimated 1RM, and the trend of the best estimated 1RM over those sessions (up, flat, down or not_enough_data, with the percent change and whether it is stalled). Find the exercise by exerciseId or by a name query; a query matching several exercises returns found: false with candidates to ask about. For \"is that a PR\" during a workout, read lastSet.prs from get_session_state instead.",
       inputSchema: {
         exerciseId: databaseIdSchema.describe('Opaque exercise ID from list_exercises or get_session_state.').optional(),
         query: z.string().trim().min(2).max(80).describe('Part of the exercise name, e.g. "bench" or "goblet squat".').optional(),
