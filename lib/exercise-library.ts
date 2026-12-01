@@ -2,6 +2,7 @@ import type { EquipmentType, ExerciseCategory, MuscleGroup } from '@/lib/prisma-
 import library from '@/data/exercise-library.json';
 import mediaCatalog from '@/data/exercise-media.json';
 import { db } from '@/lib/db';
+import { fitsGym, gymGear, type GymGear } from '@/lib/equipment-fit';
 import { getExerciseMedia } from '@/lib/exercise-media';
 import type { LibraryExercise } from '@/lib/exercise-library-import';
 
@@ -9,6 +10,8 @@ import type { LibraryExercise } from '@/lib/exercise-library-import';
 // exercises anyone can browse and add to their own catalog. Nothing is
 // copied into a user's exercises until they pick one, so catalogs stay
 // short and existing exercises and history are never touched.
+
+export { gymGear, type GymGear };
 
 export const LIBRARY_SOURCE = library.source;
 export const LIBRARY_SEARCH_MAX = 50;
@@ -40,43 +43,10 @@ export function libraryFrames(x: LibraryExercise): string[] {
   return Array.from({ length: x.frames }, (_, n) => `/exercise-media/${dir}/${x.id}/${n}.jpg`);
 }
 
-export interface GymGear {
-  types: Set<EquipmentType>;
-  // Item names ("Kettlebells 8-24 kg", "Resistance bands"), read for the gear
-  // that shares EquipmentType OTHER.
-  names: string[];
-}
-
-const GEAR_WORDS: Record<string, RegExp> = {
-  kettlebells: /kettle ?bells?/i,
-  bands: /\bbands?\b/i,
-  'medicine ball': /medicine ball|med ball|slam ball|wall ball/i,
-  'exercise ball': /(exercise|stability|swiss|yoga) ball/i,
-};
-
-// Whether a library exercise can be done with a gym's equipment. A gym with
-// no equipment listed allows everything, as for the built-in catalog;
-// bodyweight always fits. An OTHER exercise fits only when an item's name
-// names its gear: an "Adjustable bench" saved as OTHER does not make
-// kettlebell swings possible.
+// Whether a library exercise can be done with a gym's equipment, by the
+// rule every suggestion shares (lib/equipment-fit).
 export function libraryFitsGym(x: LibraryExercise, gear: GymGear | null): boolean {
-  if (!gear) return true;
-  if (x.equipmentType === 'BODYWEIGHT') return true;
-  if (x.equipmentType === 'OTHER') {
-    const words = x.equipment ? GEAR_WORDS[x.equipment] : undefined;
-    return words != null && gear.names.some((name) => words.test(name));
-  }
-  return gear.types.has(x.equipmentType);
-}
-
-export async function gymGear(userId: string, gymId: string | null): Promise<GymGear | null> {
-  if (!gymId) return null;
-  const items = await db.gymEquipment.findMany({
-    where: { gymId, gym: { userId } },
-    select: { name: true, equipmentType: true },
-  });
-  if (items.length === 0) return null;
-  return { types: new Set(items.map((i) => i.equipmentType)), names: items.map((i) => i.name) };
+  return fitsGym(x, gear);
 }
 
 export interface LibrarySearch {

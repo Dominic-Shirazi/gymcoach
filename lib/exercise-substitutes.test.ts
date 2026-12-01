@@ -19,7 +19,7 @@ const target = {
 const base = {
   onList: new Set<string>(),
   unavailable: new Set<string>(),
-  gymEquipmentTypes: null,
+  gear: null,
   lastDoneAt: new Map<string, Date>(),
   limit: 5,
 };
@@ -43,9 +43,21 @@ describe('rankSubstitutes', () => {
         c('machine', { equipmentType: 'MACHINE' }),
         c('pushup', { equipmentType: 'BODYWEIGHT' }),
       ],
-      { ...base, gymEquipmentTypes: new Set(['DUMBBELL'] as const) },
+      { ...base, gear: { types: new Set(['DUMBBELL'] as const), names: ['Dumbbells'] } },
     );
     expect(out.map((s) => s.exerciseId).sort()).toEqual(['db', 'pushup']);
+  });
+
+  it('needs an item that names OTHER gear: a bench does not make kettlebell swings possible', () => {
+    const gear = { types: new Set(['DUMBBELL', 'OTHER'] as const), names: ['Dumbbells', 'Adjustable bench'] };
+    const candidates = [
+      c('swing', { name: 'Kettlebell swing', equipmentType: 'OTHER' }),
+      c('band', { name: 'Band chest press', equipmentType: 'OTHER' }),
+      c('db', { equipmentType: 'DUMBBELL' }),
+    ];
+    expect(rankSubstitutes(target, candidates, { ...base, gear }).map((s) => s.exerciseId)).toEqual(['db']);
+    const more = { ...gear, names: [...gear.names, 'Kettlebells 12 and 16 kg'] };
+    expect(rankSubstitutes(target, candidates, { ...base, gear: more }).map((s) => s.exerciseId).sort()).toEqual(['db', 'swing']);
   });
 
   it('leaves out an exercise the gym marked unavailable', () => {

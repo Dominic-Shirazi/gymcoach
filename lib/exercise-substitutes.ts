@@ -1,10 +1,13 @@
 import type { EquipmentType, ExerciseCategory, MuscleGroup } from '@/lib/prisma-client';
 import { db } from '@/lib/db';
+import { fitsGym, gymGear, type GymGear } from '@/lib/equipment-fit';
+import { findLibraryExerciseByName } from '@/lib/exercise-library';
 
 // Exercises that can stand in for one in a session: same primary muscle group,
 // not already on today's list, and doable in the session's gym. A gym that
-// lists its equipment limits the choice to those equipment types (bodyweight
-// always works); an exercise the gym marked unavailable is left out. The best
+// lists its equipment limits the choice to what that equipment allows (bodyweight
+// always works, and gear saved as OTHER needs an item that names it, by the
+// rule every suggestion shares in lib/equipment-fit); an exercise the gym marked unavailable is left out. The best
 // stand-ins come first: same category (compound for compound), favourites,
 // then the ones done most recently, so a familiar lift wins over a new one.
 
@@ -35,7 +38,7 @@ export function rankSubstitutes(
   options: {
     onList: Set<string>;
     unavailable: Set<string>;
-    gymEquipmentTypes: Set<EquipmentType> | null;
+    gear: GymGear | null;
     lastDoneAt: Map<string, Date>;
     limit: number;
   },
@@ -45,9 +48,7 @@ export function rankSubstitutes(
     c.muscleGroup === target.muscleGroup &&
     !options.onList.has(c.id) &&
     !options.unavailable.has(c.id) &&
-    (options.gymEquipmentTypes == null ||
-      c.equipmentType === 'BODYWEIGHT' ||
-      options.gymEquipmentTypes.has(c.equipmentType));
+    fitsGym({ ...c, equipment: findLibraryExerciseByName(c.name)?.equipment }, options.gear);
   const done = (c: SubstituteCandidate) => options.lastDoneAt.get(c.id)?.getTime() ?? 0;
   return candidates
     .filter(fits)
@@ -84,7 +85,7 @@ export async function findSubstitutes(
     select: { id: true, muscleGroup: true, category: true },
   });
   if (!target) return [];
-  const [candidates, equipment, configs] = await Promise.all([
+  const [candidates, gear, configs] = await Promise.all([
     db.exercise.findMany({
       where: { userId, muscleGroup: target.muscleGroup },
       select: {
@@ -96,12 +97,7 @@ export async function findSubstitutes(
         isFavorite: true,
       },
     }),
-    input.gymId
-      ? db.gymEquipment.findMany({
-          where: { gymId: input.gymId, gym: { userId } },
-          select: { equipmentType: true },
-        })
-      : Promise.resolve([]),
+    gymGear(userId, input.gymId),
     input.gymId
       ? db.gymExerciseConfig.findMany({
           where: { gymId: input.gymId, gym: { userId }, isAvailable: false },
@@ -120,8 +116,7 @@ export async function findSubstitutes(
     {
       onList: new Set(input.onList),
       unavailable: new Set(configs.map((c) => c.exerciseId)),
-      gymEquipmentTypes:
-        equipment.length > 0 ? new Set(equipment.map((e) => e.equipmentType)) : null,
+      gear,
       lastDoneAt: new Map(
         lastDone.flatMap((row) =>
           row._max.completedAt ? [[row.exerciseId, row._max.completedAt]] : [],

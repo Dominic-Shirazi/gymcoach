@@ -92,7 +92,8 @@ Read tools:
   candidates)
 - `find_substitutes` (exercises that can replace the current one today: same
   muscle group, not already on the list, doable with the session gym's
-  equipment; same category, favourites and recently done first; `library` adds
+  equipment, where kettlebell, band and ball exercises need an item that names
+  that gear; same category, favourites and recently done first; `library` adds
   library exercises that fit the same way, to add with `add_library_exercise`)
 
 Write tools:
