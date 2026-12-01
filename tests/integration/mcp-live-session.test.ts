@@ -298,6 +298,61 @@ describe('GymCoach MCP live session', () => {
     expect(theirs).toEqual({ program: null, workouts: [], inProgress: null, suggestedWorkoutId: null });
   });
 
+  it('searches the exercise library and adds an exercise to the catalog once', async () => {
+    const { user } = await seed('mcp-library@test.dev');
+    const gym = await db.gym.create({ data: { userId: user.id, name: 'Home' } });
+    await db.gymEquipment.createMany({
+      data: [
+        { gymId: gym.id, name: 'Dumbbells', equipmentType: 'DUMBBELL' },
+        { gymId: gym.id, name: 'Resistance bands', equipmentType: 'OTHER' },
+      ],
+    });
+    await db.user.update({ where: { id: user.id }, data: { activeGymId: gym.id } });
+    const client = await connect(user.id);
+    type Hit = { libraryId: string; name: string; equipment: string | null; frames: string[]; inCatalog: string | null };
+    const search = async (args: Record<string, unknown>) =>
+      (await call(client, 'search_exercise_library', args)) as unknown as { total: number; exercises: Hit[] };
+
+    // Bands are in this gym, kettlebells are not.
+    expect((await search({ equipment: 'bands', fitsActiveGym: true })).total).toBeGreaterThan(0);
+    expect((await search({ equipment: 'kettlebells', fitsActiveGym: true })).total).toBe(0);
+    expect((await search({ equipment: 'kettlebells' })).total).toBeGreaterThan(0);
+
+    const [press] = (await search({ query: 'alternating kettlebell press' })).exercises;
+    expect(press).toMatchObject({ libraryId: 'Alternating_Kettlebell_Press', inCatalog: null });
+    expect(press!.frames[0]).toMatch(/\/exercise-media\/library\/Alternating_Kettlebell_Press\/0\.jpg$/);
+
+    const added = (await call(client, 'add_library_exercise', { confirmed: true, libraryId: press!.libraryId })) as unknown as {
+      created: boolean;
+      exercise: { id: string; name: string; equipmentType: string; muscleGroup: string };
+    };
+    expect(added).toMatchObject({ created: true, exercise: { name: press!.name, equipmentType: 'OTHER' } });
+    const again = (await call(client, 'add_library_exercise', { confirmed: true, libraryId: press!.libraryId })) as unknown as {
+      created: boolean;
+      exercise: { id: string };
+    };
+    expect(again).toMatchObject({ created: false, exercise: { id: added.exercise.id } });
+    expect((await search({ query: 'alternating kettlebell press' })).exercises[0]!.inCatalog).toBe(added.exercise.id);
+
+    // Its guide comes from the library.
+    const guide = (await call(client, 'get_exercise_guide', { exerciseId: added.exercise.id })) as unknown as {
+      guide: { instructions: string[]; frames: string[] };
+    };
+    expect(guide.guide.instructions.length).toBeGreaterThan(0);
+
+    // A built-in exercise pictured by the same dataset entry counts as owned.
+    const goblet = await db.exercise.create({
+      data: { userId: user.id, name: 'Goblet squat', muscleGroup: 'QUADS', category: 'COMPOUND', equipmentType: 'DUMBBELL' },
+    });
+    const viaPicture = (await call(client, 'add_library_exercise', { confirmed: true, libraryId: 'Goblet_Squat' })) as unknown as {
+      created: boolean;
+      exercise: { id: string };
+    };
+    expect(viaPicture).toMatchObject({ created: false, exercise: { id: goblet.id } });
+    await expect(call(client, 'add_library_exercise', { confirmed: true, libraryId: 'Not_A_Thing' })).rejects.toThrow(/not found/);
+    expect(await db.exercise.count({ where: { userId: user.id } })).toBe(4);
+  });
+
   it('keeps sessions private to their owner and refuses writes on a read-only token', async () => {
     const owner = await seed('mcp-live-a@test.dev');
     const stranger = await seed('mcp-live-b@test.dev');
@@ -514,6 +569,13 @@ describe('GymCoach MCP live session', () => {
     };
     expect(found.for.name).toBe('Seated dumbbell overhead press');
     expect(found.substitutes.map((x) => x.name).sort()).toEqual(['Arnold press', 'Pike push-up']);
+    // Library stand-ins fit the gym the same way.
+    const library = (found as unknown as { library: Array<{ equipmentType: string; muscleGroup: string }> }).library;
+    expect(library.length).toBeGreaterThan(0);
+    for (const x of library) {
+      expect(x.muscleGroup).toBe('SHOULDERS_FRONT');
+      expect(['DUMBBELL', 'BODYWEIGHT']).toContain(x.equipmentType);
+    }
 
     // Just today: the session runs a copy, the program keeps the press.
     const swapped = await call(client, 'swap_exercise', { exerciseId: arnold.id, scope: 'today' });
