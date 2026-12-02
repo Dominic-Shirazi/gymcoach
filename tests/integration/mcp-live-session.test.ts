@@ -227,6 +227,16 @@ describe('GymCoach MCP live session', () => {
     expect(edited.lastSet).toMatchObject({ setNumber: 2, reps: 7, rir: 2 });
     expect(edited.lastSet!.weightKg).toBeCloseTo(lbToKg(100), 5);
 
+    // An earlier set by its id ("set 1 was 9"): that set changes, the last one does not.
+    const firstId = edited.exercises[0]!.sets[0]!.setId;
+    const earlier = await call(client, 'edit_last_set', { setId: firstId, reps: 9 });
+    expect(earlier.exercises[0]!.sets.map((set) => set.reps)).toEqual([9, 7]);
+    expect(earlier.lastSet).toMatchObject({ setNumber: 2, reps: 7 });
+    const otherSession = await db.set.findFirst({ where: { NOT: { sessionId } } });
+    await expect(
+      call(client, 'edit_last_set', { setId: otherSession?.id ?? 'cxxxxxxxxxxxxxxxxxxxxxxxx', reps: 5 }),
+    ).rejects.toThrow(/not in this session/);
+
     // Deleting needs the trainee's confirmation.
     const refused = await client.callTool({ name: 'delete_last_set', arguments: {} });
     expect(refused.isError).toBe(true);

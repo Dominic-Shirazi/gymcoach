@@ -1370,9 +1370,12 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
     {
       title: 'Correct the last logged set',
       description:
-        "Corrects the weight (trainee's unit), reps, RIR or note of the session's most recent strength set. Omitted fields keep their logged value.",
+        "Corrects the weight (trainee's unit), reps, RIR or note of the session's most recent set, or of an earlier set of the session given by setId (\"set 2 was 30 for 8\"). Omitted fields keep their logged value.",
       inputSchema: {
         sessionId: sessionIdSchema,
+        setId: databaseIdSchema
+          .describe('Opaque set ID from get_session_state exercises[].sets[].setId. Omit for the last set.')
+          .optional(),
         weight: liveWeight.optional(),
         reps: z.number().int().min(0).max(100).optional(),
         rir: z.number().int().min(0).max(5).nullable().optional(),
@@ -1391,10 +1394,11 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         openWorldHint: false,
       },
     },
-    guardToolHandler(async ({ sessionId, weight, reps, rir, notes }) => {
+    guardToolHandler(async ({ sessionId, setId, weight, reps, rir, notes }) => {
       requireWrite(principal);
       const state = await liveState(sessionId);
-      const last = lastSetOf(state);
+      const last = setId ? state.exercises.flatMap((ex) => ex.sets).find((set) => set.setId === setId) : lastSetOf(state);
+      if (!last) throw new Error('That set is not in this session.');
       const unit = await liveUnit();
       const data = setUpdateSchema.parse({
         weight: weight != null ? fromDisplayWeight(weight, unit) : last.weightKg,
