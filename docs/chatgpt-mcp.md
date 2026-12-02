@@ -137,7 +137,8 @@ Write tools:
   unit and reps, or a cardio duration)
 - `log_set_from_text` (parses the trainee's words with the app's set parser and
   logs the set; the words are kept as the set note)
-- `edit_last_set` (correct weight, reps, RIR or note of the most recent set)
+- `edit_last_set` (correct weight, reps, RIR or note of the most recent set, or of an
+  earlier set of the session given by `setId`)
 - `delete_last_set` (needs `confirmed: true`)
 - `swap_exercise`, `add_session_exercise` (optionally right after the current
   exercise) and `remove_session_exercise` (needs `confirmed: true`) take a
