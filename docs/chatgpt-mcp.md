@@ -83,9 +83,13 @@ Read tools:
   when each was last done, the unfinished session, and the workout to offer
   today; pass `timeZone` so a day scheduled for a weekday counts)
 - `get_session_state` (the unfinished or given workout session: per exercise the
-  targets, form cue, sets done and completion; the current exercise; the next
-  set's weight in kg and in the trainee's unit, reps, RIR and `toFailure`; the
-  last set with the records it beat (`prs`) and the rest countdown)
+  targets, form cue, sets done (each with the records it beat, `prs`) and
+  completion, its place in the workout (`order`), the hold or cardio length
+  (`targetDurationSec`) and, while it is not complete, the coach's target for
+  its next set (`target`); the current exercise; the next set's weight in kg
+  and in the trainee's unit, reps, RIR and `toFailure`; the last set with its
+  `prs`; the rest countdown; and the rows skipped today with their targets and
+  `order`)
 - `get_exercise_history` (one exercise, found by ID or by part of its name:
   recent sessions in the trainee's unit with each one's total volume and top
   set, the all-time heaviest set and best

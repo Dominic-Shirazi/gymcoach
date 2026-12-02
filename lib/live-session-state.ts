@@ -1,9 +1,11 @@
 import type { WeightUnit } from '@/lib/prisma-client';
+import { Prisma } from '@/prisma/generated/client';
 import { isTimedCategory } from '@/lib/cardio-target';
 import { db } from '@/lib/db';
 import { ApiError } from '@/lib/api';
 import { getLastPerformances, type LastPerformance } from '@/lib/last-performance';
-import { detectPRs, type PRType } from '@/lib/records';
+import type { PRType } from '@/lib/records';
+import { estimate1RM } from '@/lib/stats';
 import { isDeloadActive } from '@/lib/deload';
 import { getReturnToTrainingRecommendations } from '@/lib/return-to-training-history';
 import { liveSessionGymInclude } from '@/lib/session-gym-selection';
@@ -51,6 +53,8 @@ export interface LiveSetView {
   isDropSet: boolean;
   notes: string | null;
   completedAt: string;
+  // Records the set beat (weight, e1rm); empty for warm-ups and timed sets.
+  prs: PRType[];
 }
 
 export interface NextSetTarget {
@@ -135,6 +139,35 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
   for (const list of setsByKey.values()) list.sort((a, b) => a.setNumber - b.setNumber);
   const rowByKey = new Map(rows.map((pe) => [rowBlockKey(pe, rowBlocks), pe]));
 
+  // Records each working set of this session beat (weight and estimated
+  // 1RM, as lib/records.ts detectPRs): the best of earlier sessions from one
+  // aggregate query, then this session's sets in the order they were done.
+  const priorBests = exerciseIds.length
+    ? await db.$queryRaw<{ exerciseId: string; maxWeight: number | null; maxE1rm: number | null }[]>`
+        SELECT s."exerciseId", MAX(s.weight) AS "maxWeight", MAX(s.weight * (1 + s.reps / 30.0::float8)) AS "maxE1rm"
+        FROM "Set" s JOIN "Session" ss ON ss.id = s."sessionId"
+        WHERE ss."userId" = ${userId} AND s."sessionId" <> ${session.id}
+          AND s."isWarmup" = false AND s."durationSec" IS NULL AND s."completedAt" <= ${now}
+          AND s."exerciseId" IN (${Prisma.join([...new Set(exerciseIds)])})
+        GROUP BY s."exerciseId"`
+    : [];
+  const bests = new Map(
+    priorBests.map((row) => [row.exerciseId, { weight: row.maxWeight ?? 0, e1rm: row.maxE1rm ?? 0 }]),
+  );
+  const prsBySet = new Map<string, PRType[]>();
+  for (const set of [...liveSets].sort((a, b) => a.createdAt - b.createdAt)) {
+    if (set.isWarmup || set.durationSec != null) continue;
+    const best = bests.get(set.exerciseId) ?? { weight: 0, e1rm: 0 };
+    const e1rm = estimate1RM(set.weight, set.reps);
+    const prs: PRType[] = [];
+    if (set.weight > 0 && set.reps > 0) {
+      if (set.weight > best.weight) prs.push('weight');
+      if (e1rm > best.e1rm) prs.push('e1rm');
+    }
+    prsBySet.set(set.id, prs);
+    bests.set(set.exerciseId, { weight: Math.max(best.weight, set.weight), e1rm: Math.max(best.e1rm, e1rm) });
+  }
+
   const view = (set: (typeof liveSets)[number]): LiveSetView => ({
     setId: set.id,
     exerciseId: set.exerciseId,
@@ -150,6 +183,7 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
     isDropSet: set.isDropSet,
     notes: set.notes,
     completedAt: set.completedAt.toISOString(),
+    prs: prsBySet.get(set.id) ?? [],
   });
 
   const lastTimeView = (perf: LastPerformance | undefined) =>
@@ -160,10 +194,44 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
         }
       : null;
 
+  // The coach's target for the next set of a row: load in kg, reps and RIR.
+  // Null for cardio and holds, which take their duration from the row.
+  const strengthTarget = (pe: (typeof rows)[number]) => {
+    if (isTimedCategory(pe.exercise.category)) return null;
+    const key = rowBlockKey(pe, rowBlocks);
+    const done = setsByKey.get(key) ?? [];
+    const loadConstraints = gymLoadConstraintsFor(session.gym, pe);
+    const recommendation = intraSetRecommendationFor({
+      pe,
+      rowKey: key,
+      keyOfSet,
+      completedSets: done,
+      sessionSets: liveSets,
+      programExerciseForKey: (k) => rowByKey.get(k),
+      atMs: now.getTime(),
+      readiness,
+      deloadActive,
+      maxWeight: returnRecommendations[pe.id]?.weightCeiling ?? null,
+      loadConstraints,
+    });
+    return initialStrengthTarget({
+      pe,
+      existingSets: done,
+      lastPerf: lastPerformances.get(key),
+      readiness,
+      deloadActive,
+      recommendation,
+      returnRecommendation: returnRecommendations[pe.id] ?? null,
+      loadConstraints,
+    });
+  };
+
   const exercises = rows.map((pe) => {
     const key = rowBlockKey(pe, rowBlocks);
     const done = setsByKey.get(key) ?? [];
     const workingDone = done.filter((set) => !set.isWarmup && !set.isDropSet).length;
+    const complete = workingDone >= pe.targetSets;
+    const target = complete || session.finishedAt ? null : strengthTarget(pe);
     return {
       programExerciseId: pe.id,
       exerciseId: pe.exerciseId,
@@ -184,7 +252,17 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
       formCue: pe.exercise.notes,
       rowNotes: pe.notes,
       workingSetsDone: workingDone,
-      complete: workingDone >= pe.targetSets,
+      complete,
+      // Position in the workout, comparable with skipped[].order.
+      order: pe.order,
+      // Hold or cardio length from the row; null for strength.
+      targetDurationSec: isTimedCategory(pe.exercise.category) ? (pe.targetDurationSec ?? null) : null,
+      // The coach's target for this row's next set while it is not complete
+      // (the current row's equals nextSet); null when complete, timed or
+      // the session is finished.
+      target: target
+        ? { weightKg: target.weight, weight: display(target.weight), reps: target.reps, rir: target.rir }
+        : null,
       // Where the next set of this row is logged: its number and, for an
       // exercise the workout repeats, its block (issue #429).
       nextSetNumber: (done.at(-1)?.setNumber ?? 0) + 1,
@@ -200,44 +278,15 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
   let nextSet: NextSetTarget | null = null;
   if (!session.finishedAt && currentIndex >= 0) {
     const pe = rows[currentIndex]!;
-    const key = rowBlockKey(pe, rowBlocks);
-    const done = setsByKey.get(key) ?? [];
-    const setNumber = (done.at(-1)?.setNumber ?? 0) + 1;
     const isCardio = isTimedCategory(pe.exercise.category);
-    let strength: { weight: number; reps: number; rir: number | null } | null = null;
-    if (!isCardio) {
-      const loadConstraints = gymLoadConstraintsFor(session.gym, pe);
-      const recommendation = intraSetRecommendationFor({
-        pe,
-        rowKey: key,
-        keyOfSet,
-        completedSets: done,
-        sessionSets: liveSets,
-        programExerciseForKey: (k) => rowByKey.get(k),
-        atMs: now.getTime(),
-        readiness,
-        deloadActive,
-        maxWeight: returnRecommendations[pe.id]?.weightCeiling ?? null,
-        loadConstraints,
-      });
-      strength = initialStrengthTarget({
-        pe,
-        existingSets: done,
-        lastPerf: lastPerformances.get(key),
-        readiness,
-        deloadActive,
-        recommendation,
-        returnRecommendation: returnRecommendations[pe.id] ?? null,
-        loadConstraints,
-      });
-    }
+    const strength = exercises[currentIndex]!.target;
     nextSet = {
       programExerciseId: pe.id,
       exerciseId: pe.exerciseId,
       exerciseName: pe.exercise.name,
-      setNumber,
-      weightKg: strength ? strength.weight : null,
-      weight: strength ? display(strength.weight) : null,
+      setNumber: exercises[currentIndex]!.nextSetNumber,
+      weightKg: strength ? strength.weightKg : null,
+      weight: strength ? strength.weight : null,
       reps: strength ? strength.reps : null,
       rir: strength ? strength.rir : null,
       toFailure: !isCardio && pe.targetRIR === 0,
@@ -248,24 +297,6 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
   }
 
   const lastSet = [...liveSets].sort((a, b) => b.createdAt - a.createdAt)[0];
-  // Records the last set beat, against every earlier working set of the
-  // exercise (all time, this session included), so a coach can say "that's
-  // a new best" or answer "is that a PR".
-  let lastSetPRs: PRType[] = [];
-  if (lastSet && !lastSet.isWarmup && lastSet.durationSec == null) {
-    const earlier = await db.set.findMany({
-      where: {
-        exerciseId: lastSet.exerciseId,
-        isWarmup: false,
-        durationSec: null,
-        id: { not: lastSet.id },
-        completedAt: { lte: lastSet.completedAt },
-        session: { userId },
-      },
-      select: { weight: true, reps: true, isWarmup: true },
-    });
-    lastSetPRs = detectPRs(lastSet, earlier);
-  }
   const restEndsAt =
     lastSet && !session.finishedAt
       ? new Date(
@@ -291,7 +322,7 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
     deloadActive,
     currentExerciseIndex: currentIndex >= 0 ? currentIndex : null,
     nextSet,
-    lastSet: lastSet ? { ...view(lastSet), prs: lastSetPRs } : null,
+    lastSet: lastSet ? view(lastSet) : null,
     rest: restEndsAt
       ? {
           endsAt: restEndsAt.toISOString(),
@@ -307,6 +338,12 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
         programExerciseId: row.id,
         exerciseId: row.exerciseId,
         name: row.exercise.name,
+        category: row.exercise.category,
+        order: row.order,
+        targetSets: row.targetSets,
+        targetRepsMin: row.targetRepsMin,
+        targetRepsMax: row.targetRepsMax,
+        targetDurationSec: row.targetDurationSec,
         skippedAt: row.skippedAt!.toISOString(),
       })),
   };

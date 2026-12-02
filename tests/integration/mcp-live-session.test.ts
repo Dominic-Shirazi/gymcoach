@@ -555,14 +555,61 @@ describe('GymCoach MCP live session', () => {
     await call(client, 'start_session', { workoutId: workout.id });
     await call(client, 'skip_exercise', {});
     await call(client, 'skip_exercise', {});
-    type Live = { nextSet: { exerciseName: string; durationSec: number | null } | null };
+    type Live = {
+      nextSet: { exerciseName: string; durationSec: number | null } | null;
+      exercises: Array<{ targetDurationSec: number | null; target: unknown }>;
+    };
     const before = (await call(client, 'get_session_state')) as unknown as Live;
     expect(before.nextSet).toMatchObject({ exerciseName: '90/90 Hamstring', durationSec: 30 });
+    expect(before.exercises[0]).toMatchObject({ targetDurationSec: 30, target: null });
 
     // A hold is a duration: a distance said with it is not kept.
     await call(client, 'log_set', { durationSec: 30, distanceM: 5 });
     const set = await db.set.findFirstOrThrow({ where: { exerciseId: added.exercise.id } });
     expect(set).toMatchObject({ durationSec: 30, distanceM: null, reps: 1, weight: 0 });
+  });
+
+  it('shows the whole plan: records per set, targets for rows not done, skipped rows in place', async () => {
+    const { user, workout } = await seed('mcp-live-plan@test.dev');
+    const client = await connect(user.id);
+    type Plan = {
+      exercises: Array<{
+        order: number;
+        target: { weight: number; weightKg: number; reps: number; rir: number | null } | null;
+        targetDurationSec: number | null;
+        sets: Array<SetView & { prs: string[] }>;
+      }>;
+      lastSet: (SetView & { prs: string[] }) | null;
+      skipped: Array<{ name: string; order: number; category: string; targetSets: number; targetRepsMin: number; targetRepsMax: number }>;
+      nextSet: State['nextSet'];
+    };
+    const start = (await call(client, 'start_session', { workoutId: workout.id })) as unknown as Plan;
+    // Every row not done has a target; the current one equals nextSet.
+    expect(start.exercises[0]!.target).toMatchObject({ weight: start.nextSet!.weight, reps: start.nextSet!.reps });
+    expect(start.exercises[1]!.target).not.toBeNull();
+    expect(start.exercises.map((e) => e.order)).toEqual([0, 1]);
+    expect(start.exercises[0]!.targetDurationSec).toBeNull();
+
+    await call(client, 'log_set', { weight: 40, reps: 10, rir: 2 });
+    await call(client, 'log_set', { weight: 40, reps: 11, rir: 1 });
+    const done = (await call(client, 'get_session_state')) as unknown as Plan;
+    // Each set's records against everything before it: the first beats both,
+    // the second only the estimated 1RM.
+    expect(done.exercises[0]!.sets.map((x) => x.prs)).toEqual([['weight', 'e1rm'], ['e1rm']]);
+    expect(done.lastSet!.prs).toEqual(['e1rm']);
+    expect(done.exercises[0]!.target).toBeNull();
+    await call(client, 'finish_session', {});
+
+    await call(client, 'start_session', { workoutId: workout.id });
+    const tie = (await call(client, 'log_set', { weight: 40, reps: 11, rir: 1 })) as unknown as Plan;
+    expect(tie.exercises[0]!.sets[0]!.prs).toEqual([]);
+    const skipped = (await call(client, 'skip_exercise', {})) as unknown as Plan;
+    expect(skipped.skipped).toEqual([
+      expect.objectContaining({ name: 'Seated dumbbell overhead press', category: 'COMPOUND', targetSets: 2, targetRepsMin: 6, targetRepsMax: 10 }),
+    ]);
+    // The skipped row keeps its place: its order sorts before the curl's.
+    expect(skipped.exercises).toHaveLength(1);
+    expect(skipped.skipped[0]!.order).toBeLessThan(skipped.exercises[0]!.order);
   });
 
   it('refuses a strength set without weight and reps instead of inventing them', async () => {
