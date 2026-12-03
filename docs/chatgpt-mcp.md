@@ -106,6 +106,12 @@ Read tools:
   that gear and incline, decline, bench, pull-up and hanging exercises need an
   item with that capability; same category, favourites and recently done first; `library` adds
   library exercises that fit the same way, to add with `add_library_exercise`)
+- `find_alternatives` (for "the bench is taken": exercises from the catalog
+  and the library ranked by shared primary and secondary muscles, then the
+  trainee's history; `without` leaves out equipment not free right now
+  (`bench`, `barbell`, `dumbbell`, `cable`, `machine`); each has a load to try,
+  `weightSource` `history` or `similar`, and `exerciseId` null for a library
+  exercise to add first)
 
 Write tools:
 
@@ -153,6 +159,9 @@ Write tools:
   today, or from now on?" first.
 - `skip_exercise` (this session only; the skip stays on record and
   `skipped: false` takes it back)
+- `reorder_session_exercises` (this session only: the rows sent move to the
+  front of the exercises not started yet, in that order; done, started and
+  skipped ones stay put. "Do this one later" sends the others, then it)
 - `finish_session` (optional session notes; a late finish is dated at the last
   set)
 - `remember` and `forget` (what the coach keeps between workouts: one short

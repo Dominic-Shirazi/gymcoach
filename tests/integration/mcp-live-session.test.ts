@@ -776,3 +776,63 @@ describe('estimated starting weights', () => {
     expect(by('One-arm dumbbell row')).toMatchObject({ weight: 0, weightSource: null, estimatedWeight: null });
   });
 });
+
+describe('alternatives and order for today', () => {
+  it('offers exercises without the taken gear with a load to try, and moves the current one later', async () => {
+    const user = await db.user.create({ data: { email: 'mcp-alternatives@test.dev', passwordHash: 'x', unit: 'LB' } });
+    const make = (name: string, equipmentType: 'DUMBBELL' | 'BARBELL', muscleGroup: 'CHEST' | 'TRICEPS' | 'BACK_THICKNESS') =>
+      db.exercise.create({ data: { userId: user.id, name, muscleGroup, category: 'COMPOUND', equipmentType } });
+    const bench = await make('Barbell Bench Press - Medium Grip', 'BARBELL', 'CHEST');
+    const row = await make('Bent Over Barbell Row', 'BARBELL', 'BACK_THICKNESS');
+    const floor = await make('Dumbbell Floor Press', 'DUMBBELL', 'TRICEPS');
+    // The floor press was done a week ago: 30 lb for 10.
+    const at = new Date(Date.now() - 7 * 86_400_000);
+    const past = await db.session.create({ data: { userId: user.id, startedAt: at, finishedAt: new Date(at.getTime() + 3_600_000) } });
+    await db.set.create({ data: { sessionId: past.id, exerciseId: floor.id, setNumber: 1, weight: lbToKg(30), reps: 10, completedAt: new Date(at.getTime() + 600_000) } });
+    const program = await db.program.create({ data: { userId: user.id, name: 'Home', phase: 'Base', isActive: true } });
+    const targets = { targetSets: 3, targetRepsMin: 8, targetRepsMax: 12, targetRIR: 2, restSec: 90 };
+    const workout = await db.workout.create({
+      data: {
+        programId: program.id,
+        name: 'Push',
+        order: 0,
+        exercises: { create: [{ exerciseId: bench.id, order: 0, ...targets }, { exerciseId: row.id, order: 1, ...targets }] },
+      },
+    });
+    const client = await connect(user.id);
+    const started = await call(client, 'start_session', { workoutId: workout.id });
+
+    const found = (await call(client, 'find_alternatives', { without: ['bench', 'barbell'] })) as unknown as {
+      for: { name: string; primary: string[] };
+      without: string[];
+      alternatives: Array<{ exerciseId: string | null; libraryId: string | null; name: string; equipmentType: string; weightSource: string | null; estimatedWeight: number | null; weightBasis: string | null; why: string }>;
+    };
+    expect(found.for).toMatchObject({ name: 'Barbell Bench Press - Medium Grip', primary: ['chest'] });
+    expect(found.alternatives.length).toBeGreaterThan(1);
+    expect(found.alternatives[0]).toMatchObject({
+      exerciseId: floor.id,
+      weightSource: 'history',
+      estimatedWeight: 30,
+      weightBasis: 'Dumbbell Floor Press',
+      why: 'works the chest, dumbbells, no bench, done before',
+    });
+    for (const x of found.alternatives) {
+      expect(x.equipmentType).not.toBe('BARBELL');
+      expect(x.name).not.toMatch(/bench|incline|decline|fly/i);
+      if (x.exerciseId == null) expect(x.libraryId).toEqual(expect.any(String));
+    }
+
+    // "Do this one later": the row first, then the bench, which stays on the list.
+    const rowId = started.exercises[1]!.programExerciseId;
+    const benchId = started.exercises[0]!.programExerciseId;
+    const later = await call(client, 'reorder_session_exercises', { programExerciseIds: [rowId, benchId] });
+    expect(later.exercises.map((e) => e.name)).toEqual(['Bent Over Barbell Row', 'Barbell Bench Press - Medium Grip']);
+    expect(later.nextSet!.exerciseName).toBe('Bent Over Barbell Row');
+
+    // A started exercise stays where it is.
+    await call(client, 'log_set', { weight: 95, reps: 8 });
+    await expect(
+      call(client, 'reorder_session_exercises', { programExerciseIds: [later.exercises[1]!.programExerciseId, later.exercises[0]!.programExerciseId] }),
+    ).rejects.toThrow(/started/);
+  });
+});
