@@ -293,6 +293,47 @@ export function addSessionExercise(
   });
 }
 
+function refuseBadRange(targets: Partial<Targets>, current: Targets) {
+  const min = targets.targetRepsMin ?? current.targetRepsMin;
+  const max = targets.targetRepsMax ?? current.targetRepsMax;
+  if (max < min) throw new ApiError(400, 'targetRepsMax must be at least targetRepsMin.');
+}
+
+// Changes one row's targets ("drop a set", "make it 12 reps"). "from now on"
+// changes the program row it came from too. Sets already logged stay as they
+// are: fewer sets than are done leaves the exercise complete.
+export function retargetSessionExercise(
+  userId: string,
+  sessionId: string,
+  input: { rowId: string; targets: Partial<Targets>; scope: PlanScope },
+): Promise<PlanChange> {
+  return db.$transaction(async (tx) => {
+    const session = await lockOpenSession(tx, userId, sessionId);
+    const scope = scopeOf(session, input.scope);
+
+    const existing = await copyRows(tx, session.id);
+    if (scope === 'program' && existing.length === 0) {
+      // No copy yet: the session reads the program, so editing it is enough.
+      const pe = await tx.programExercise.findFirst({
+        where: { id: input.rowId, workoutId: session.workoutId!, workout: { program: { userId } } },
+      });
+      if (!pe) throw new ApiError(404, 'Session exercise not found.');
+      refuseBadRange(input.targets, pe);
+      await tx.programExercise.update({ where: { id: pe.id }, data: input.targets });
+      return { rowId: pe.id, copied: false };
+    }
+
+    const { rows, copied } = await ensureCopy(tx, session);
+    const row = findRow(rows, input.rowId);
+    refuseBadRange(input.targets, row);
+    if (scope === 'program' && row.programExerciseId) {
+      await tx.programExercise.update({ where: { id: row.programExerciseId }, data: input.targets });
+    }
+    await tx.sessionExercise.update({ where: { id: row.id }, data: input.targets });
+    return { rowId: row.id, copied };
+  });
+}
+
 // Takes an exercise off the list. Sets already logged stay in the session.
 // "from now on" also deletes the program row. A session run from a workout
 // keeps at least one exercise, since the runner has no empty state for it.

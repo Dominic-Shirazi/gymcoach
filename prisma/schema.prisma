@@ -58,6 +58,7 @@ model User {
   exercises         Exercise[]
   conversations     Conversation[]
   readinessCheckins ReadinessCheckin[]
+  coachMemories     CoachMemory[]
   exerciseGoals     ExerciseGoal[]
   bodyweightEntries BodyweightEntry[]
   bodyMeasurements  BodyMeasurement[]
@@ -690,4 +691,29 @@ model ReadinessCheckin {
   createdAt    DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+// What the voice coach keeps about the lifter between workouts: injuries,
+// exercise changes, preferences ("likes Pitbull radio on chest day"). Written
+// when the lifter says "remember that..." or states a lasting preference,
+// shown and edited on the coach page, loaded into every coach turn. Short
+// lines, capped per user (lib/coach-memory.ts).
+model CoachMemory {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      CoachMemoryKind
+  text      String
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+enum CoachMemoryKind {
+  INJURY
+  EXERCISE
+  PREFERENCE
+  MUSIC
+  OTHER
 }

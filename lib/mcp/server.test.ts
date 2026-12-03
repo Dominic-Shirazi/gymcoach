@@ -153,6 +153,10 @@ describe('GymCoach MCP server', () => {
         profile: {
           write: ['update_user_properties'],
         },
+        coachMemory: {
+          read: ['list_coach_memory'],
+          write: ['remember', 'forget'],
+        },
         gyms: {
           read: ['list_gyms', 'get_gym_inventory', 'get_gym_equipment_image'],
           write: ['update_gym_free_weights', 'upsert_gym_equipment', 'set_gym_equipment_image'],
@@ -184,6 +188,7 @@ describe('GymCoach MCP server', () => {
             'swap_exercise',
             'skip_exercise',
             'add_session_exercise',
+            'update_session_exercise',
             'remove_session_exercise',
             'finish_session',
           ],
@@ -204,7 +209,7 @@ describe('GymCoach MCP server', () => {
       ...(group.write ?? []).map((name) => ({ name, write: true })),
     ]);
     const groupedNames = grouped.map((entry) => entry.name);
-    expect(groupedNames).toHaveLength(41);
+    expect(groupedNames).toHaveLength(45);
     // No tool sits in two groups, and none is listed without a group.
     expect(new Set(groupedNames).size).toBe(groupedNames.length);
     expect([...allTools].sort()).toEqual([...groupedNames].sort());
@@ -225,7 +230,7 @@ describe('GymCoach MCP server', () => {
     expect(instructions.contents[0]).toMatchObject({ text: GYMCOACH_MCP_INSTRUCTIONS });
     // Write tools are no longer program-only: the rule must name every domain.
     expect(GYMCOACH_MCP_INSTRUCTIONS).toMatch(
-      /Write tools \(programs, gym inventory, equipment history, profile properties, live sessions\) change saved data/,
+      /Write tools \(programs, gym inventory, equipment history, profile properties, coach memory, live sessions\) change saved data/,
     );
     expect(GYMCOACH_MCP_INSTRUCTIONS).toMatch(
       /Update bodyweight only through update_user_properties/,

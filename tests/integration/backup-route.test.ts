@@ -302,6 +302,7 @@ async function countsFor(userId: string) {
     goals: await db.exerciseGoal.count({ where: { userId } }),
     bodyweightEntries: await db.bodyweightEntry.count({ where: { userId } }),
     readinessCheckins: await db.readinessCheckin.count({ where: { userId } }),
+    coachMemories: await db.coachMemory.count({ where: { userId } }),
     conversations: await db.conversation.count({ where: { userId } }),
     messages: await db.message.count({ where: { conversation: { userId } } }),
     gyms: await db.gym.count({ where: { userId } }),
@@ -326,7 +327,7 @@ describe('GET /api/backup - export completeness (issue #168)', () => {
     expect(res.status).toBe(200);
     const dump = await res.json();
 
-    expect(dump.version).toBe(16);
+    expect(dump.version).toBe(17);
     expect(dump.profile).toMatchObject({
       displayName: 'Julien',
       bodyweight: 82.5,
@@ -781,7 +782,7 @@ describe('POST /api/backup - malformed and oversized input (issue #168)', () => 
     await db.set.update({ where: { id: set.id }, data: { watchAvgHr: 131, watchMaxHr: 152 } });
     actAs(user.id);
     const dump = await (await getBackup()).json();
-    expect(dump.version).toBe(16);
+    expect(dump.version).toBe(17);
     const exportedSets = dump.sessions.flatMap(
       (s: { sets: Array<{ watchAvgHr: number | null; watchMaxHr: number | null }> }) => s.sets,
     );
@@ -1160,5 +1161,38 @@ describe('POST /api/backup - gym normalization on import (issue #286)', () => {
     // The active gym still resolves to the surviving row.
     const profile = await db.user.findUnique({ where: { id: user.id } });
     expect(profile?.activeGymId).toBe(gym.id);
+  });
+
+  // v17: what the voice coach remembers rides along, both ways, and a v16
+  // backup without it still imports.
+  it('round-trips the coach memory into another account (v17)', async () => {
+    const user = await seedFullUser('memory-source@test.dev');
+    await db.coachMemory.createMany({
+      data: [
+        { userId: user.id, kind: 'INJURY', text: 'Left shoulder is cranky on overhead press' },
+        { userId: user.id, kind: 'MUSIC', text: 'Likes Pitbull radio on chest day' },
+      ],
+    });
+    actAs(user.id);
+    const dump = await (await getBackup()).json();
+    expect(dump.coachMemories.map((m: { text: string }) => m.text).sort()).toEqual([
+      'Left shoulder is cranky on overhead press',
+      'Likes Pitbull radio on chest day',
+    ]);
+
+    const target = await db.user.create({ data: { email: 'memory-target@test.dev', passwordHash: 'x' } });
+    await db.coachMemory.create({ data: { userId: target.id, kind: 'OTHER', text: 'replaced by the restore' } });
+    actAs(target.id);
+    expect((await postBackup(jsonReq({ payload: dump, confirmReplace: true }))).status).toBe(200);
+    const restored = await db.coachMemory.findMany({ where: { userId: target.id } });
+    expect(restored.map((m) => `${m.kind} ${m.text}`).sort()).toEqual([
+      'INJURY Left shoulder is cranky on overhead press',
+      'MUSIC Likes Pitbull radio on chest day',
+    ]);
+
+    delete dump.coachMemories;
+    dump.version = 16;
+    expect((await postBackup(jsonReq({ payload: dump, confirmReplace: true }))).status).toBe(200);
+    expect(await db.coachMemory.count({ where: { userId: target.id } })).toBe(0);
   });
 });

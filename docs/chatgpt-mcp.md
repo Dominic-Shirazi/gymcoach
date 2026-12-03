@@ -141,7 +141,8 @@ Write tools:
   earlier set of the session given by `setId`)
 - `delete_last_set` (needs `confirmed: true`)
 - `swap_exercise`, `add_session_exercise` (optionally right after the current
-  exercise) and `remove_session_exercise` (needs `confirmed: true`) take a
+  exercise), `update_session_exercise` (sets, rep range, RIR or rest of a row,
+  as in "drop a set") and `remove_session_exercise` (needs `confirmed: true`) take a
   `scope`: `today` changes only this session, which then runs its own copy of
   the workout; `program` changes the saved workout too. Ask the trainee "just
   today, or from now on?" first.
@@ -149,6 +150,10 @@ Write tools:
   `skipped: false` takes it back)
 - `finish_session` (optional session notes; a late finish is dated at the last
   set)
+- `remember` and `forget` (what the coach keeps between workouts: one short
+  line per fact, kind `INJURY`, `EXERCISE`, `PREFERENCE`, `MUSIC` or `OTHER`;
+  read it back with `list_coach_memory`). The trainee sees and edits the same
+  list on the Coach page.
 
 The live-session tools write through the same service as the app's session
 screens, so a voice coach and the app always agree on set numbers, goals and

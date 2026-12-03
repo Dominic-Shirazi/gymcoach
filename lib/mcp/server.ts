@@ -72,9 +72,12 @@ import { getExerciseHistory, HISTORY_MAX_SESSIONS } from '@/lib/exercise-history
 import { findSubstitutes, SUBSTITUTES_MAX } from '@/lib/exercise-substitutes';
 import { resolveCalendarTimeZone } from '@/lib/history-calendar';
 import { listWorkouts } from '@/lib/workout-list';
+import { addCoachMemory, deleteCoachMemory, listCoachMemory } from '@/lib/coach-memory';
+import { coachMemoryCreateSchema } from '@/lib/schemas/coach-memory';
 import {
   addSessionExercise,
   removeSessionExercise,
+  retargetSessionExercise,
   skipSessionExercise,
   swapSessionExercise,
 } from '@/lib/session-plan';
@@ -92,7 +95,7 @@ For MCP tool discovery, inspect the complete tool list once before guessing name
 
 Before changing gym inventory, read the saved gym first, explain the proposed additions or corrections, and require explicit confirmation. Do not guess machine identity, exercise links or selectable weights from ambiguous information.
 
-Write tools (programs, gym inventory, equipment history, profile properties, live sessions) change saved data. Explain the proposed change before calling a write tool. Update bodyweight only through update_user_properties: it appends a history entry and syncs the current value the rest of the app reads. Newly created programs are inactive so the trainee can review them. Activate a program only when the trainee explicitly asks. To add a session (for example a cardio day) to the program the trainee already follows, call add_workout on that program rather than creating a new program. Never delete, remove or undo saved data (a program exercise, an equipment image, a historical equipment backfill) without explicit confirmation.
+Write tools (programs, gym inventory, equipment history, profile properties, coach memory, live sessions) change saved data. Explain the proposed change before calling a write tool. Update bodyweight only through update_user_properties: it appends a history entry and syncs the current value the rest of the app reads. Newly created programs are inactive so the trainee can review them. Activate a program only when the trainee explicitly asks. To add a session (for example a cardio day) to the program the trainee already follows, call add_workout on that program rather than creating a new program. Never delete, remove or undo saved data (a program exercise, an equipment image, a historical equipment backfill) without explicit confirmation.
 
 During a workout, call get_session_state before speaking about the next set and announce its targets as returned. Log a set only after the trainee reported it: log_set for given numbers, log_set_from_text for their words (the text stays as the set note). Fix a misheard set with edit_last_set; delete_last_set and finish_session only on the trainee's request.`;
 
@@ -162,6 +165,10 @@ const MCP_CAPABILITY_GROUPS = {
   profile: {
     write: ['update_user_properties'],
   },
+  coachMemory: {
+    read: ['list_coach_memory'],
+    write: ['remember', 'forget'],
+  },
   gyms: {
     read: ['list_gyms', 'get_gym_inventory', 'get_gym_equipment_image'],
     write: ['update_gym_free_weights', 'upsert_gym_equipment', 'set_gym_equipment_image'],
@@ -193,6 +200,7 @@ const MCP_CAPABILITY_GROUPS = {
       'swap_exercise',
       'skip_exercise',
       'add_session_exercise',
+      'update_session_exercise',
       'remove_session_exercise',
       'finish_session',
     ],
@@ -1569,6 +1577,89 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         afterRowId: current,
       });
       return result({ ok: true, ...change, ...(await liveState(state.session.id)) });
+    }),
+  );
+
+  server.registerTool(
+    'update_session_exercise',
+    {
+      title: 'Change an exercise target in the session',
+      description:
+        "Changes the targets of the current exercise (or programExerciseId): sets, rep range, RIR, rest. scope today changes this session only; program also changes the saved workout. Sets already logged stay; fewer sets than are done leaves the exercise complete. Returns the new state; row IDs change after the first today change, so read them from it.",
+      inputSchema: {
+        sessionId: sessionIdSchema,
+        programExerciseId: programExerciseIdSchema,
+        targetSets: z.number().int().min(1).max(20).optional(),
+        targetRepsMin: z.number().int().min(1).max(50).optional(),
+        targetRepsMax: z.number().int().min(1).max(50).optional(),
+        targetRIR: z.number().int().min(0).max(5).optional(),
+        restSec: z.number().int().min(15).max(600).optional(),
+        scope: planScope,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async ({ sessionId, programExerciseId, scope, ...targets }) => {
+      requireWrite(principal);
+      if (Object.values(targets).every((v) => v === undefined)) throw new Error('Nothing to change.');
+      const state = await openLiveState(sessionId);
+      const row = liveRow(state, programExerciseId);
+      const change = await retargetSessionExercise(principal.userId, state.session.id, {
+        rowId: row.programExerciseId,
+        targets,
+        scope,
+      });
+      return result({ ok: true, ...change, ...(await liveState(state.session.id)) });
+    }),
+  );
+
+  server.registerTool(
+    'list_coach_memory',
+    {
+      title: 'What the coach remembers',
+      description:
+        'Lists what the trainee asked the coach to remember (injuries, exercise changes, preferences, music), oldest first, with opaque IDs for forget. The trainee sees and edits the same list on the coach page.',
+      inputSchema: {},
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async () => result({ memories: await listCoachMemory(principal.userId) })),
+  );
+
+  server.registerTool(
+    'remember',
+    {
+      title: 'Remember something about the trainee',
+      description:
+        'Saves one short line the coach keeps between workouts, when the trainee says "remember that..." or states a lasting preference. Write it as a plain fact in the third person ("Left shoulder is cranky on overhead press"). Never store health advice of your own. The same line twice is kept once.',
+      inputSchema: {
+        kind: coachMemoryCreateSchema.shape.kind.describe(
+          'INJURY: pain or limits. EXERCISE: changes to exercises or how to do them. PREFERENCE: how they like to train. MUSIC: what they like to hear. OTHER.',
+        ),
+        text: coachMemoryCreateSchema.shape.text,
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async (input) => {
+      requireWrite(principal);
+      return result({ ok: true, memory: await addCoachMemory(principal.userId, input) });
+    }),
+  );
+
+  server.registerTool(
+    'forget',
+    {
+      title: 'Forget a remembered line',
+      description:
+        'Deletes one line from list_coach_memory when the trainee asks the coach to forget it, or confirms it is no longer true.',
+      inputSchema: {
+        confirmed: explicitConfirmation,
+        memoryId: databaseIdSchema.describe('Opaque ID from list_coach_memory.'),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async ({ memoryId }) => {
+      requireWrite(principal);
+      await deleteCoachMemory(principal.userId, memoryId);
+      return result({ ok: true });
     }),
   );
 
