@@ -26,6 +26,7 @@ const OWNERSHIP_SUITE = 'tests/integration/route-ownership.test.ts';
 const COVERED_ELSEWHERE: Record<string, string> = {
   'app/api/bodyweight/[id]/route.ts': 'tests/integration/bodyweight-route.test.ts',
   'app/api/goals/[id]/route.ts': 'tests/integration/goals-route.test.ts',
+  'app/api/coach-memory/[id]/route.ts': 'tests/integration/coach-memory.test.ts',
   'app/api/measurements/[id]/route.ts': 'tests/integration/measurements-route.test.ts',
   'app/api/gym-equipment/[id]/route.ts': 'tests/integration/gym-equipment-api.test.ts',
   'app/api/gym-equipment/[id]/image/route.ts': 'tests/integration/gym-equipment-api.test.ts',

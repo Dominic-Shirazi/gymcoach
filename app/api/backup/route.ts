@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { Prisma } from '@/prisma/generated/client';
 import {
+  CoachMemoryKind,
   ExerciseCategory,
   EquipmentType,
   MessageRole,
@@ -26,6 +27,7 @@ import {
 } from '@/lib/cardio';
 import { MAX_SUPERSET_GROUP, MIN_SUPERSET_GROUP } from '@/lib/supersets';
 import { sorenessSchema } from '@/lib/schemas/readiness';
+import { COACH_MEMORY_MAX, COACH_MEMORY_TEXT_MAX } from '@/lib/schemas/coach-memory';
 import {
   sessionAvgHrSchema,
   sessionHrTrackSchema,
@@ -76,6 +78,7 @@ import {
 //   and uploaded/external equipment images.
 // - CoachSession, ExerciseGoal, BodyweightEntry, ReadinessCheckin,
 //   Conversation / Message: all user content.
+// - CoachMemory (v17): what the voice coach remembers, kind and text.
 //
 // Intentionally excluded:
 // - User.id / email / passwordHash / createdAt (identity + credentials of the
@@ -84,7 +87,7 @@ import {
 // - Program.createdAt / Program.updatedAt and Exercise.createdAt (server-side
 //   bookkeeping with no user-facing meaning; reset to the import time).
 
-const VERSION = 16;
+const VERSION = 17;
 
 // Hard cap on the import body size, enforced while reading the stream (the
 // Content-Length header is attacker-controlled). Generous: a decade of daily
@@ -119,6 +122,7 @@ export async function GET() {
       readinessCheckins,
       conversations,
       gyms,
+      coachMemories,
     ] = await Promise.all([
       db.user.findUnique({
         where: { id: userId },
@@ -195,6 +199,10 @@ export async function GET() {
           },
           exerciseConfigs: { include: { exercise: { select: { name: true } } } },
         },
+      }),
+      db.coachMemory.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'asc' },
       }),
     ]);
 
@@ -377,6 +385,12 @@ export async function GET() {
         weightKg: b.weightKg,
         measuredAt: b.measuredAt.toISOString(),
         note: b.note,
+      })),
+      // New in v17; absent from older backups.
+      coachMemories: coachMemories.map((m) => ({
+        kind: m.kind,
+        text: m.text,
+        createdAt: m.createdAt.toISOString(),
       })),
       readinessCheckins: readinessCheckins.map((r) => ({
         readiness: r.readiness,
@@ -711,6 +725,16 @@ const importSchema = z.object({
     )
     .max(20000)
     .optional(),
+  coachMemories: z
+    .array(
+      z.object({
+        kind: z.nativeEnum(CoachMemoryKind),
+        text: z.string().trim().min(1).max(COACH_MEMORY_TEXT_MAX),
+        createdAt: dateString,
+      }),
+    )
+    .max(COACH_MEMORY_MAX)
+    .optional(),
   readinessCheckins: z
     .array(
       z.object({
@@ -805,6 +829,7 @@ export async function POST(req: Request) {
         await tx.exerciseGoal.deleteMany({ where: { userId } });
         await tx.bodyweightEntry.deleteMany({ where: { userId } });
         await tx.readinessCheckin.deleteMany({ where: { userId } });
+        await tx.coachMemory.deleteMany({ where: { userId } });
         await tx.conversation.deleteMany({ where: { userId } });
         // workouts/programExercises cascade via Program.
         await tx.program.deleteMany({ where: { userId } });
@@ -1164,6 +1189,16 @@ export async function POST(req: Request) {
         }));
         if (readinessRows.length > 0) {
           await tx.readinessCheckin.createMany({ data: readinessRows });
+        }
+
+        const memoryRows = (payload.coachMemories ?? []).map((m) => ({
+          userId,
+          kind: m.kind,
+          text: m.text,
+          createdAt: new Date(m.createdAt),
+        }));
+        if (memoryRows.length > 0) {
+          await tx.coachMemory.createMany({ data: memoryRows });
         }
 
         for (const c of payload.conversations ?? []) {

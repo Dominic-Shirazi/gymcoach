@@ -11,13 +11,15 @@ import {
 } from '@/components/coach/coach-client';
 import { CoachContextCard } from '@/components/coach/coach-context-card';
 import { CoachNoteCard } from '@/components/coach/coach-note-card';
+import { CoachMemoryCard } from '@/components/coach/coach-memory-card';
+import { listCoachMemory } from '@/lib/coach-memory';
 import { EffortScaleProvider } from '@/components/shared/effort-scale-provider';
 
 export default async function CoachPage() {
   const t = await getTranslations('coach');
   const auth = await requireSession();
 
-  const [history, activeProgram, coachPayload, user] = await Promise.all([
+  const [history, activeProgram, coachPayload, user, memories] = await Promise.all([
     db.coachSession.findMany({
       where: { userId: auth.userId },
       orderBy: { createdAt: 'desc' },
@@ -48,6 +50,8 @@ export default async function CoachPage() {
     buildCoachPayload(auth.userId),
     // The adjustments editor follows the user's effort scale (issue #390).
     db.user.findUnique({ where: { id: auth.userId }, select: { effortScale: true } }),
+    // What the voice coach remembers, editable here.
+    listCoachMemory(auth.userId),
   ]);
 
   const coachContext = summarizeCoachPayload(coachPayload);
@@ -100,6 +104,10 @@ export default async function CoachPage() {
         <CoachContextCard summary={coachContext} />
 
         <CoachNoteCard initialNote={coachPayload.userProfile.coachNote} />
+
+        <CoachMemoryCard
+          initialMemories={memories.map((m) => ({ id: m.id, kind: m.kind, text: m.text }))}
+        />
 
         <EffortScaleProvider scale={user?.effortScale ?? 'RIR'}>
           <CoachClient
