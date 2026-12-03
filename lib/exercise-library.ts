@@ -24,6 +24,10 @@ function normalize(name: string): string {
 }
 const byName = new Map(exercises.map((x) => [normalize(x.name), x]));
 
+export function libraryExercises(): readonly LibraryExercise[] {
+  return exercises;
+}
+
 export function getLibraryExercise(id: string): LibraryExercise | null {
   return byId.get(id) ?? null;
 }

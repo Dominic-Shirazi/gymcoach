@@ -3,7 +3,11 @@ import { db } from '@/lib/db';
 import { getCurrentUserId } from '@/lib/auth';
 import { buildCurrentSessionContext } from '@/lib/coach';
 import { getOwnedSessionState } from '@/lib/live-session-state';
-import { skipSessionExercise, swapSessionExercise } from '@/lib/session-plan';
+import {
+  reorderSessionExercises,
+  skipSessionExercise,
+  swapSessionExercise,
+} from '@/lib/session-plan';
 
 // Changing a workout during a session (lib/session-plan.ts). Pinned here: the
 // first change made just for today copies the workout onto the session with
@@ -297,6 +301,58 @@ describe('skipping an exercise', () => {
       rowParams(s.session.id, s.peSquat.id),
     );
     expect(last.status).toBe(409);
+  });
+});
+
+describe('reordering for today', () => {
+  it('moves exercises not started yet and leaves done, started and skipped ones in place', async () => {
+    const s = await seed('plan-reorder@test.dev');
+    const before = await programRows(s.workout.id);
+    await db.set.create({
+      data: { sessionId: s.session.id, exerciseId: s.bench.id, setNumber: 1, weight: 60, reps: 8 },
+    });
+
+    // "Squats next": the program row ids still name the rows before the copy.
+    const change = await reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peSquat.id] });
+    expect(change.copied).toBe(true);
+    expect((await copyRows(s.session.id)).map((r) => [r.exerciseId, r.order])).toEqual([
+      [s.bench.id, 1],
+      [s.squat.id, 2],
+      [s.row.id, 3],
+    ]);
+    expect(await programRows(s.workout.id)).toEqual(before);
+
+    // Bench has a working set, so it stays first.
+    await expect(
+      reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peRow.id, s.peBench.id] }),
+    ).rejects.toMatchObject({ status: 409 });
+
+    // A skipped row keeps its place, and the others fill the movable places.
+    await skipSessionExercise(s.user.id, s.session.id, { rowId: s.peSquat.id, skipped: true });
+    await expect(
+      reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peSquat.id] }),
+    ).rejects.toMatchObject({ status: 409 });
+    await skipSessionExercise(s.user.id, s.session.id, { rowId: s.peSquat.id, skipped: false });
+
+    // "Do this one later": the named rows first, the current one last.
+    await reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peRow.id, s.peSquat.id] });
+    const state = await getOwnedSessionState(s.user.id, s.session.id);
+    expect(state!.exercises.map((e) => e.name)).toEqual(['Bench', 'Row', 'Squat']);
+    expect(state!.exercises[state!.currentExerciseIndex!]!.name).toBe('Bench');
+  });
+
+  it('makes the next exercise current when the current one, not started, moves to the end', async () => {
+    const s = await seed('plan-later@test.dev');
+    await reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peRow.id, s.peSquat.id, s.peBench.id] });
+    const state = await getOwnedSessionState(s.user.id, s.session.id);
+    expect(state!.exercises.map((e) => e.name)).toEqual(['Row', 'Squat', 'Bench']);
+    expect(state!.nextSet!.exerciseName).toBe('Row');
+    await expect(
+      reorderSessionExercises(s.user.id, s.session.id, { rowIds: [s.peRow.id, s.peRow.id] }),
+    ).rejects.toMatchObject({ status: 400 });
+    await expect(
+      reorderSessionExercises(s.user.id, s.session.id, { rowIds: ['nope'] }),
+    ).rejects.toMatchObject({ status: 404 });
   });
 });
 

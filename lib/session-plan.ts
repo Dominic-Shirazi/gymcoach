@@ -398,6 +398,47 @@ export function skipSessionExercise(
   });
 }
 
+// Moves exercises not started yet within today's list ("do this one later",
+// "pullovers next"). The rows named take the first places among the movable
+// ones, in the order sent, and the other movable rows follow in their own
+// order. Done, started and skipped rows keep their places. A row is movable
+// while no working set of its exercise is logged in this session. Today only:
+// the program keeps its order.
+export function reorderSessionExercises(
+  userId: string,
+  sessionId: string,
+  input: { rowIds: string[] },
+): Promise<PlanChange> {
+  return db.$transaction(async (tx) => {
+    const session = await lockOpenSession(tx, userId, sessionId);
+    const { rows, copied } = await ensureCopy(tx, session);
+    const worked = await tx.set.groupBy({
+      by: ['exerciseId'],
+      where: { sessionId: session.id, isWarmup: false, isDropSet: false },
+    });
+    const started = new Set(worked.map((w) => w.exerciseId));
+    const movable = rows.filter((r) => r.skippedAt == null && !started.has(r.exerciseId));
+    const named: CopyRow[] = [];
+    for (const rowId of input.rowIds) {
+      const row = findRow(rows, rowId);
+      if (!movable.includes(row)) {
+        throw new ApiError(409, `${row.exercise.name} is done, started or skipped, so it stays where it is.`);
+      }
+      if (named.includes(row)) throw new ApiError(400, 'An exercise is named twice.');
+      named.push(row);
+    }
+    const order = [...named, ...movable.filter((r) => !named.includes(r))];
+    // The movable rows' places, filled in the new order.
+    const places = movable.map((r) => r.order);
+    for (const [i, row] of order.entries()) {
+      if (row.order !== places[i]) {
+        await tx.sessionExercise.update({ where: { id: row.id }, data: { order: places[i]! } });
+      }
+    }
+    return { rowId: named[0]?.id ?? null, copied };
+  });
+}
+
 // The row a change produced, as the routes return it: a session row with its
 // exercise, or the program row when only the program changed. `copied` says
 // the workout was copied by this change, so row ids the client holds changed.

@@ -77,10 +77,12 @@ import { coachMemoryCreateSchema } from '@/lib/schemas/coach-memory';
 import {
   addSessionExercise,
   removeSessionExercise,
+  reorderSessionExercises,
   retargetSessionExercise,
   skipSessionExercise,
   swapSessionExercise,
 } from '@/lib/session-plan';
+import { ALTERNATIVES_MAX, BUSY_GEAR, findAlternatives } from '@/lib/exercise-alternatives';
 import { aiParseSetWithFailure } from '@/lib/set-parse';
 import { describeLlmFailure } from '@/lib/llm/errors';
 import { getLlmProvider } from '@/lib/llm';
@@ -190,7 +192,13 @@ const MCP_CAPABILITY_GROUPS = {
     ],
   },
   liveSession: {
-    read: ['list_workouts', 'get_session_state', 'get_exercise_history', 'find_substitutes'],
+    read: [
+      'list_workouts',
+      'get_session_state',
+      'get_exercise_history',
+      'find_substitutes',
+      'find_alternatives',
+    ],
     write: [
       'start_session',
       'log_set',
@@ -199,6 +207,7 @@ const MCP_CAPABILITY_GROUPS = {
       'delete_last_set',
       'swap_exercise',
       'skip_exercise',
+      'reorder_session_exercises',
       'add_session_exercise',
       'update_session_exercise',
       'remove_session_exercise',
@@ -1491,6 +1500,71 @@ export function createGymCoachMcpServer({ principal, baseUrl }: ServerOptions): 
         limit: Math.min(limit ?? 5, SUBSTITUTES_MAX),
       });
       return result({ for: { programExerciseId: row.programExerciseId, name: row.name }, substitutes, library });
+    }),
+  );
+
+  server.registerTool(
+    'find_alternatives',
+    {
+      title: 'Find alternatives when equipment is taken',
+      description:
+        "Exercises that can replace the current exercise (or programExerciseId) today, from the trainee's catalog and the exercise library: ranked by shared primary and secondary muscles, then the trainee's own history. Leaves out today's list, the gym's missing gear and the equipment named in without (taken right now). Each has a load to try: weightSource history (top weight last time) or similar (estimated from a similar exercise). exerciseId null means a library exercise: add it with add_library_exercise (libraryId) before swap_exercise.",
+      inputSchema: {
+        sessionId: sessionIdSchema,
+        programExerciseId: programExerciseIdSchema,
+        without: z
+          .array(z.enum(BUSY_GEAR))
+          .max(BUSY_GEAR.length)
+          .optional()
+          .describe('Equipment not free right now, e.g. ["bench"].'),
+        limit: z.number().int().min(1).max(ALTERNATIVES_MAX).optional(),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async ({ sessionId, programExerciseId, without, limit }) => {
+      const state = await liveState(sessionId);
+      const row = liveRow(state, programExerciseId);
+      const found = await findAlternatives(principal.userId, {
+        sessionId: state.session.id,
+        exerciseId: row.exerciseId,
+        reps: row.target?.reps ?? row.targetRepsMin,
+        onList: state.exercises.map((exercise) => exercise.exerciseId),
+        without,
+        limit,
+        unit: await liveUnit(),
+      });
+      return result({
+        for: { programExerciseId: row.programExerciseId, ...found.target },
+        without: without ?? [],
+        unit: state.unit,
+        alternatives: found.alternatives,
+      });
+    }),
+  );
+
+  server.registerTool(
+    'reorder_session_exercises',
+    {
+      title: "Reorder today's exercises",
+      description:
+        "Moves exercises not started yet within this session only (\"do this one later\", \"pullovers next\"): the programExerciseIds sent take the first places among the exercises not started, in that order, and the rest follow in their own order. Done, started and skipped exercises keep their places, and the first unfinished one is current. To do the current exercise later, send every other exercise not started, then it. The saved program keeps its order.",
+      inputSchema: {
+        sessionId: sessionIdSchema,
+        programExerciseIds: z
+          .array(databaseIdSchema)
+          .min(1)
+          .max(50)
+          .describe('Row IDs from get_session_state exercises[].programExerciseId, in the new order.'),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    guardToolHandler(async ({ sessionId, programExerciseIds }) => {
+      requireWrite(principal);
+      const state = await openLiveState(sessionId);
+      const change = await reorderSessionExercises(principal.userId, state.session.id, {
+        rowIds: programExerciseIds,
+      });
+      return result({ ok: true, ...change, ...(await liveState(state.session.id)) });
     }),
   );
 
