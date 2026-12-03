@@ -19,6 +19,7 @@ import {
   readinessSignalFromCheckin,
 } from '@/lib/live-session-targets';
 import { roundWeight, toDisplayWeight, unitLabel } from '@/lib/units';
+import { canEstimate, estimateFrom, estimateSources, type WeightEstimate } from '@/lib/weight-estimate';
 
 // Read model of a live session for a coach that cannot see the screen (the
 // MCP live-session tools): what is done, which exercise is current, and the
@@ -73,7 +74,18 @@ export interface NextSetTarget {
   durationSec: number | null;
   distanceM: number | null;
   restSec: number;
+  // Where a load comes from: "target" (the coach's own, from this session or
+  // last time), "similar" (no target: an estimate from a similar exercise in
+  // estimatedWeight, never the target itself) or null (no load: bodyweight,
+  // timed, or nothing to go on).
+  weightSource: WeightSource;
+  estimatedWeightKg: number | null;
+  estimatedWeight: number | null;
+  // The exercise an estimate comes from, by name.
+  weightBasis: string | null;
 }
+
+export type WeightSource = 'target' | 'similar' | null;
 
 export async function getOwnedSessionState(userId: string, sessionId?: string) {
   const session = sessionId
@@ -226,12 +238,39 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
     });
   };
 
-  const exercises = rows.map((pe) => {
+  const targets = rows.map((pe) => {
+    const done = setsByKey.get(rowBlockKey(pe, rowBlocks)) ?? [];
+    const complete = done.filter((set) => !set.isWarmup && !set.isDropSet).length >= pe.targetSets;
+    return complete || session.finishedAt ? null : strengthTarget(pe);
+  });
+  // A row with no target load (never done): an estimate to try, from a
+  // similar exercise (lib/weight-estimate.ts). Read only when one is needed.
+  const estimateRow = (pe: (typeof rows)[number], reps: number) => ({
+    exercise: pe.exercise,
+    reps,
+    loadConstraints: gymLoadConstraintsFor(session.gym, pe),
+  });
+  const needEstimate = rows.map((pe, i) => {
+    const t = targets[i];
+    return t != null && t.weight <= 0 && canEstimate(estimateRow(pe, t.reps));
+  });
+  const sources = needEstimate.some(Boolean) ? await estimateSources(userId, now) : [];
+  const estimates: (WeightEstimate | null)[] = rows.map((pe, i) =>
+    needEstimate[i] ? estimateFrom(estimateRow(pe, targets[i]!.reps), sources) : null,
+  );
+  const loadFields = (target: { weight: number } | null, estimate: WeightEstimate | null) => ({
+    weightSource: (target && target.weight > 0 ? 'target' : estimate ? 'similar' : null) as WeightSource,
+    estimatedWeightKg: estimate?.weightKg ?? null,
+    estimatedWeight: estimate ? display(estimate.weightKg) : null,
+    weightBasis: estimate?.basis.name ?? null,
+  });
+
+  const exercises = rows.map((pe, index) => {
     const key = rowBlockKey(pe, rowBlocks);
     const done = setsByKey.get(key) ?? [];
     const workingDone = done.filter((set) => !set.isWarmup && !set.isDropSet).length;
     const complete = workingDone >= pe.targetSets;
-    const target = complete || session.finishedAt ? null : strengthTarget(pe);
+    const target = targets[index] ?? null;
     return {
       programExerciseId: pe.id,
       exerciseId: pe.exerciseId,
@@ -261,7 +300,13 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
       // (the current row's equals nextSet); null when complete, timed or
       // the session is finished.
       target: target
-        ? { weightKg: target.weight, weight: display(target.weight), reps: target.reps, rir: target.rir }
+        ? {
+            weightKg: target.weight,
+            weight: display(target.weight),
+            reps: target.reps,
+            rir: target.rir,
+            ...loadFields(target, estimates[index] ?? null),
+          }
         : null,
       // Where the next set of this row is logged: its number and, for an
       // exercise the workout repeats, its block (issue #429).
@@ -293,6 +338,14 @@ export async function getOwnedSessionState(userId: string, sessionId?: string) {
       durationSec: isCardio ? (pe.targetDurationSec ?? null) : null,
       distanceM: isCardio ? (pe.targetDistanceM ?? null) : null,
       restSec: pe.restSec,
+      ...(strength
+        ? {
+            weightSource: strength.weightSource,
+            estimatedWeightKg: strength.estimatedWeightKg,
+            estimatedWeight: strength.estimatedWeight,
+            weightBasis: strength.weightBasis,
+          }
+        : { weightSource: null, estimatedWeightKg: null, estimatedWeight: null, weightBasis: null }),
     };
   }
 

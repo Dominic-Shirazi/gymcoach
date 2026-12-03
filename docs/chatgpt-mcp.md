@@ -89,7 +89,12 @@ Read tools:
   its next set (`target`); the current exercise; the next set's weight in kg
   and in the trainee's unit, reps, RIR and `toFailure`; the last set with its
   `prs`; the rest countdown; and the rows skipped today with their targets and
-  `order`)
+  `order`). The next set and each `target` carry `weightSource`: `target` for
+  the coach's own load, `similar` when there is none and `estimatedWeight` (and
+  `estimatedWeightKg`) is a load to try, estimated from `weightBasis`, the most
+  recently trained exercise of the same muscle group on the same equipment, or
+  null when there is no load (bodyweight, timed, nothing to go on). An estimate
+  is never the target: say it as "try about".
 - `get_exercise_history` (one exercise, found by ID or by part of its name:
   recent sessions in the trainee's unit with each one's total volume and top
   set, the all-time heaviest set and best
