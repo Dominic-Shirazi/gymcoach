@@ -729,3 +729,50 @@ describe('GymCoach MCP live session', () => {
     await expect(call(client, 'skip_exercise', { sessionId })).rejects.toThrow(/finished/);
   });
 });
+
+describe('estimated starting weights', () => {
+  it('estimates a never-done exercise from a similar one, apart from the target', async () => {
+    const user = await db.user.create({ data: { email: 'mcp-estimate@test.dev', passwordHash: 'x', unit: 'LB' } });
+    const make = (name: string, equipmentType: 'DUMBBELL' | 'BODYWEIGHT', muscleGroup: 'CHEST' | 'BACK_THICKNESS' = 'CHEST') =>
+      db.exercise.create({ data: { userId: user.id, name, muscleGroup, category: 'COMPOUND', equipmentType } });
+    const flat = await make('Flat dumbbell bench press', 'DUMBBELL');
+    const incline = await make('Incline dumbbell press', 'DUMBBELL');
+    const pushup = await make('Push-up', 'BODYWEIGHT');
+    const row = await make('One-arm dumbbell row', 'DUMBBELL', 'BACK_THICKNESS');
+    // History only for the flat press: 20 kg for 12, a week ago.
+    const past = await db.session.create({ data: { userId: user.id, startedAt: new Date(Date.now() - 7 * 86_400_000), finishedAt: new Date(Date.now() - 7 * 86_400_000 + 3_600_000) } });
+    await db.set.create({ data: { sessionId: past.id, exerciseId: flat.id, setNumber: 1, weight: 20, reps: 12, completedAt: new Date(Date.now() - 7 * 86_400_000 + 600_000) } });
+    const program = await db.program.create({ data: { userId: user.id, name: 'Home', phase: 'Hypertrophy', isActive: true } });
+    const targets = { targetSets: 3, targetRepsMin: 8, targetRepsMax: 12, targetRIR: 2, restSec: 90 };
+    const workout = await db.workout.create({
+      data: {
+        programId: program.id,
+        name: 'Day C',
+        order: 0,
+        exercises: {
+          create: [
+            { exerciseId: incline.id, order: 0, ...targets },
+            { exerciseId: flat.id, order: 1, ...targets },
+            { exerciseId: pushup.id, order: 2, ...targets },
+            { exerciseId: row.id, order: 3, ...targets },
+          ],
+        },
+      },
+    });
+    const client = await connect(user.id);
+    const state = (await call(client, 'start_session', { workoutId: workout.id })) as unknown as {
+      nextSet: { weight: number; reps: number; weightSource: string | null; estimatedWeight: number | null; estimatedWeightKg: number | null; weightBasis: string | null };
+      exercises: { name: string; target: { weight: number; weightSource: string | null; estimatedWeight: number | null; weightBasis: string | null } | null }[];
+    };
+    // Incline, never done: no target load, an estimate from the flat press.
+    // 20 x (1 + 12/30) x 0.8 / (1 + 10/30) = 16.8 kg, about 37 lb.
+    expect(state.nextSet).toMatchObject({ weight: 0, reps: 10, weightSource: 'similar', estimatedWeightKg: 16.8, estimatedWeight: 37, weightBasis: 'Flat dumbbell bench press' });
+    const by = (name: string) => state.exercises.find((e) => e.name === name)!.target!;
+    // The flat press has its own target; push-ups have no load; the row has
+    // nothing similar on the same equipment.
+    expect(by('Flat dumbbell bench press')).toMatchObject({ weightSource: 'target', estimatedWeight: null, weightBasis: null });
+    expect(by('Flat dumbbell bench press').weight).toBeGreaterThan(0);
+    expect(by('Push-up')).toMatchObject({ weight: 0, weightSource: null, estimatedWeight: null });
+    expect(by('One-arm dumbbell row')).toMatchObject({ weight: 0, weightSource: null, estimatedWeight: null });
+  });
+});
