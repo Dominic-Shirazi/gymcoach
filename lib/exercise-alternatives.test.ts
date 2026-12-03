@@ -50,6 +50,12 @@ describe('needsBench and busy gear', () => {
     expect(needsBench({ name: 'Seated Cable Rows', equipmentType: 'CABLE' })).toBe(false);
   });
 
+  it('reads a bench from the library steps when the name does not say it', () => {
+    expect(needsBench({ name: 'Close-Grip Dumbbell Press', equipmentType: 'DUMBBELL' })).toBe(true);
+    expect(needsBench({ name: 'Pushups', equipmentType: 'BODYWEIGHT' })).toBe(false);
+    expect(needsBench({ name: 'Mine', equipmentType: 'DUMBBELL', instructions: ['Lie back on a flat bench.'] })).toBe(true);
+  });
+
   it('blocks the equipment named as taken', () => {
     const busy = new Set(['barbell', 'bench'] as const);
     expect(busyGearBlocks({ name: 'Floor Press', equipmentType: 'BARBELL' }, busy)).toBe(true);
@@ -73,6 +79,18 @@ describe('rankAlternatives', () => {
       { ...options, onList: new Set(['incline']), busy: new Set(['bench'] as const) },
     );
     expect(ranked.map((r) => r.candidate.name)).toEqual(['Dumbbell Floor Press', 'Pushups', 'Pec Deck']);
+  });
+
+  it('breaks a tie with the same equipment as the exercise replaced', () => {
+    const ranked = rankAlternatives(
+      { ...target, equipmentType: 'DUMBBELL' },
+      [
+        candidate({ name: 'Pushups', equipmentType: 'BODYWEIGHT' }),
+        candidate({ name: 'Dumbbell Floor Press', muscles: { primary: ['triceps'], secondary: ['chest', 'shoulders'] } }),
+      ],
+      options,
+    );
+    expect(ranked.map((r) => r.candidate.name)).toEqual(['Dumbbell Floor Press', 'Pushups']);
   });
 
   it('leaves out the exercise itself, also under another id', () => {

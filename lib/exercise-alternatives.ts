@@ -68,16 +68,19 @@ export function musclesOf(x: { name: string; muscleGroup: MuscleGroup }): Muscle
 }
 
 // A bench the exercise cannot do without: one its name asks for (an incline,
-// "bench"), or one it is done lying or sitting on with free weights.
-export function needsBench(x: { name: string; equipmentType: EquipmentType }): boolean {
+// "bench"), one it is done lying or sitting on with free weights, or one the
+// library's instructions put the lifter on ("Lie down on a flat bench").
+export function needsBench(x: { name: string; equipmentType: EquipmentType; instructions?: string[] }): boolean {
   if (exerciseNeeds(x).some((need) => need.startsWith('BENCH_'))) return true;
   if (x.equipmentType === 'MACHINE' || x.equipmentType === 'CABLE' || x.equipmentType === 'CARDIO') return false;
   const name = x.name.toLowerCase();
   if (/\bfloor\b/.test(name)) return false;
+  const steps = x.instructions ?? libraryMatch(x.name)?.instructions ?? [];
+  if (steps.some((step) => /\b(flat|incline|decline|on an?|on the|onto an?|a) bench\b/i.test(step))) return true;
   return /\b(bench|lying|seated|fl(y|ye|ys|yes|ies)|skull ?crushers?|preacher|chest[- ]supported|pullovers?|hip thrusts?|bulgarian|step[- ]?ups?)\b/.test(name);
 }
 
-export function busyGearBlocks(x: { name: string; equipmentType: EquipmentType }, busy: Set<BusyGear>): boolean {
+export function busyGearBlocks(x: { name: string; equipmentType: EquipmentType; instructions?: string[] }, busy: Set<BusyGear>): boolean {
   if (busy.has('bench') && needsBench(x)) return true;
   const type: Partial<Record<EquipmentType, BusyGear>> = {
     BARBELL: 'barbell',
@@ -101,6 +104,8 @@ export interface AlternativeCandidate {
   level: string | null;
   muscles: Muscles;
   lastDoneAt: Date | null;
+  // The library's steps, when known; read for a bench.
+  instructions?: string[];
 }
 
 export interface MuscleMatch {
@@ -135,10 +140,11 @@ const LEVELS: Record<string, number> = { beginner: 0, intermediate: 1, expert: 2
 
 // Pure ranking, so the rules are tested without a database: the muscle score
 // (plus one for the same category, compound for compound), then the lifter's
-// own exercises done before (most recent first), favourites, easier library
-// ones, and the name.
+// own exercises done before (most recent first), favourites, the same
+// equipment as the exercise replaced (dumbbells for dumbbells), easier
+// library ones, and the name.
 export function rankAlternatives(
-  target: { exerciseId: string; name: string; category: ExerciseCategory; muscles: Muscles },
+  target: { exerciseId: string; name: string; category: ExerciseCategory; equipmentType?: EquipmentType; muscles: Muscles },
   candidates: AlternativeCandidate[],
   options: { onList: Set<string>; busy: Set<BusyGear>; gear: GymGear | null; unavailable: Set<string>; limit: number },
 ): RankedAlternative[] {
@@ -167,6 +173,7 @@ export function rankAlternatives(
         b.sort - a.sort ||
         done(b.candidate) - done(a.candidate) ||
         Number(b.candidate.isFavorite) - Number(a.candidate.isFavorite) ||
+        Number(b.candidate.equipmentType === target.equipmentType) - Number(a.candidate.equipmentType === target.equipmentType) ||
         Number(b.candidate.exerciseId != null) - Number(a.candidate.exerciseId != null) ||
         (LEVELS[a.candidate.level ?? ''] ?? 1) - (LEVELS[b.candidate.level ?? ''] ?? 1) ||
         a.candidate.name.localeCompare(b.candidate.name),
@@ -301,10 +308,11 @@ export async function findAlternatives(
         level: x.level,
         muscles: { primary: x.primaryMuscles, secondary: x.secondaryMuscles },
         lastDoneAt: null,
+        instructions: x.instructions,
       })),
   ];
   const busy = new Set(input.without ?? []);
-  const ranked = rankAlternatives({ exerciseId: target.id, name: target.name, category: target.category, muscles }, candidates, {
+  const ranked = rankAlternatives({ exerciseId: target.id, name: target.name, category: target.category, equipmentType: target.equipmentType, muscles }, candidates, {
     onList: new Set(input.onList),
     busy,
     gear,
